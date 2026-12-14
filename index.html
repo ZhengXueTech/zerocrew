@@ -160,7 +160,7 @@ footer a{color:var(--gold)}
     (ct.name ? '<a class="parent" href="' + esc(ct.url || '#') + '" target="_blank" rel="noopener">隸屬' +
       (ct.logo ? '<img src="' + esc(ct.logo) + '" alt="">' : '') + '<span>' + esc(ct.name) + '</span></a>' : '<span>' + esc(c.unit) + '</span>') +
     '<span class="contact"><span>' + (c.tel ? esc(c.tel) : '') + '</span>' +
-    (c.mail ? '<a href="mailto:' + esc(c.mail) + '">' + esc(c.mail) + '</a>' : '') + '</span>';
+    [].concat(c.mail || []).map(m => '<a href="mailto:' + esc(m) + '">' + esc(m) + '</a>').join('') + '</span>';
 
   // 最新公告（第 2 階段：config.js 填入 api 後自動顯示；讀不到就不顯示）
   if (SITE.api) {
