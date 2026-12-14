@@ -362,7 +362,7 @@ body.kiosk .qo button{padding:18px;font-size:18px}
     want.forEach(id => { const el = document.getElementById(id); if (el && el.tagName === 'SECTION') el.classList.add('on'); });
     if (qs.has('notitle')) document.querySelectorAll('.sec-h').forEach(h => h.classList.add('hide'));
     document.querySelectorAll('a[href^="#"]').forEach(a => a.removeAttribute('href'));
-    document.querySelectorAll('a[href]').forEach(a => { if (!a.target) a.target = '_top'; });
+    document.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });  // Sites 嵌入框不允許換掉整頁，一律開新分頁
   }
   if (qs.has('quiz')) document.body.classList.add('kiosk');
   if (qs.has('screen')) {
