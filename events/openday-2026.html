@@ -250,7 +250,7 @@ body.kiosk .qo button{padding:18px;font-size:18px}
     <div class="sec-h"><span class="eyebrow">For Parents</span><h2>給家長的話</h2></div>
     <div class="card">
       <ul>
-        <li><b>時間投入</b>：競賽隊伍每週投入超過 10 小時，會用到放學與假日；外出比賽也誠摯邀請家長一同接送。</li>
+        <li><b>時間投入</b>：週一到週五午休固定練習，一週就有 2.5 小時；賽季再加上第八、九節或週六集訓，一週常常超過 10 小時。外出比賽也誠摯邀請家長一同接送。</li>
         <li><b>陪伴與經費</b>：指導老師全程陪伴訓練與技術傳承；經費部分由學校與贊助單位支持，部分材料需自行規劃。</li>
         <li><b>心態</b>：不保證得獎，成果取決於投入程度。我們看重的是自主學習、守時，以及對隊友負責。</li>
         <li><b>社員義務</b>：每學年至少參加一場比賽或一次擺攤，把做出來的東西帶到別人面前。</li>
@@ -352,7 +352,7 @@ body.kiosk .qo button{padding:18px;font-size:18px}
   $('foot').innerHTML =
     '<a class="parentorg" href="' + esc(ct.url || '#') + '" target="_blank" rel="noopener">隸屬' +
     (ct.logo ? '<img src="../' + esc(ct.logo) + '" alt="">' : '') + '<span>' + esc(ct.name) + '</span></a>' +
-    '<span>' + esc(c.tel) + '　<a href="mailto:' + esc(c.mail) + '">' + esc(c.mail) + '</a></span>';
+    '<span>' + esc(c.tel) + [].concat(c.mail || []).map(m => '　<a href="mailto:' + esc(m) + '">' + esc(m) + '</a>').join('') + '</span>';
 
   // ---- 模式 ----
   const qs = new URLSearchParams(location.search);
