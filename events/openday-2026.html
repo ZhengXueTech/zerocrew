@@ -144,6 +144,15 @@ body.screen .qr-corner{display:flex}
 .qr-corner canvas{width:110px;height:110px}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
+
+/* ===== 嵌入 Google Sites：網址加 ?embed=區塊（paths／beyond／awards／quiz／join／parent）===== */
+body.embed{padding:0 8px}
+body.embed .wrap{padding:8px 0 4px}
+body.embed .top, body.embed footer, body.embed .hero{display:none}
+body.embed section{display:none;padding:0}
+body.embed section.on{display:block}
+body.embed .sec-h.hide{display:none}
+
 /* ===== 平板測驗：網址加 ?quiz ===== */
 body.kiosk .wrap > *:not(#quiz){display:none}
 body.kiosk #quiz{display:block;padding-top:6vh}
@@ -347,6 +356,14 @@ body.kiosk .qo button{padding:18px;font-size:18px}
 
   // ---- 模式 ----
   const qs = new URLSearchParams(location.search);
+  if (qs.has('embed')) {
+    document.body.classList.add('embed');
+    const want = (qs.get('embed') || 'awards').split(',');
+    want.forEach(id => { const el = document.getElementById(id); if (el && el.tagName === 'SECTION') el.classList.add('on'); });
+    if (qs.has('notitle')) document.querySelectorAll('.sec-h').forEach(h => h.classList.add('hide'));
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.removeAttribute('href'));
+    document.querySelectorAll('a[href]').forEach(a => { if (!a.target) a.target = '_top'; });
+  }
   if (qs.has('quiz')) document.body.classList.add('kiosk');
   if (qs.has('screen')) {
     document.body.classList.add('screen');
