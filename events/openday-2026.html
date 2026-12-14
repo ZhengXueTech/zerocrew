@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Open Day 2026｜Zero Crew 中正創客社</title>
+<meta name="description" content="中正國中 Open Day：認識 Zero Crew 中正創客社——PowerTech 機器人、無人機足球、AI 智慧小車。國小預備隊與 116 學年個人推薦資訊。">
+<meta name="theme-color" content="#24282E">
+<link rel="icon" href="../icon.png">
+<!-- 規則：本站公開，不放學生姓名、照片或個資 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/brand.css">
+<script src="../config.js"></script>
+<script>
+/* ===== Open Day 設定：只改這裡 =====
+   空白的欄位在頁面上會顯示「歡迎現場詢問」，不會露出空格。 */
+const OD = {
+  prep: {                       // 國小預備隊（Z⁰）
+    grades: '',                 // 例：'國小五、六年級'
+    desc:   '',                 // 一兩句：多久一次、做什麼、在哪裡
+    form:   ''                  // 登記表單網址（Google 表單）；空白＝不顯示按鈕
+  },
+  rec: {                        // 116 學年個人推薦
+    start: '2027-01-01',        // 116/01/01
+    end:   '2027-01-20',        // 116/01/20
+    who:   '',                  // 推薦對象與條件
+    how:   '',                  // 怎麼報名、要交什麼
+    form:  ''                   // 報名或簡章網址；空白＝不顯示按鈕
+  }
+};
+</script>
+<style>
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 0 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
+.top a{text-decoration:none}
+.wordmark{font-family:var(--f-num);font-weight:900;font-size:24px;color:var(--gold);line-height:1}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;background:var(--charcoal-2)}
+.pill:hover{border-color:var(--gray)}
+.btn{display:inline-block;background:var(--gold);color:var(--charcoal);border:0;border-radius:100px;padding:12px 22px;font-weight:900;font-size:15px;text-decoration:none;cursor:pointer;font-family:var(--f)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gray)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* 開場 */
+.hero{position:relative;border-radius:22px;background:var(--charcoal-2);padding:38px 32px 56px;overflow:hidden;margin-bottom:18px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 9px,rgba(122,128,138,.30) 9px 10px);
+  -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.hero-in{position:relative;z-index:1;display:flex;gap:28px;align-items:center}
+.hero img{width:120px;height:auto;flex:none}
+.hero h1{margin:6px 0 10px;font-size:clamp(30px,5.6vw,50px);font-weight:900;line-height:1.2}
+.hero h1 b{color:var(--gold)}
+.hero p{margin:0 0 18px;color:var(--gray-light);font-size:clamp(15px,2.2vw,18px);max-width:560px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.lineage{position:relative;z-index:1;margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--gray-light)}
+.lineage span b{font-family:var(--f-en);color:var(--ink);margin-right:6px}
+
+/* 區塊 */
+section{padding:34px 0 8px}
+.sec-h{margin:0 0 16px}
+.sec-h h2{margin:4px 0 0;font-size:clamp(22px,3.4vw,30px);font-weight:900}
+.sec-h p{margin:6px 0 0;color:var(--gray-light)}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.gA{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--charcoal-2);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;display:block}
+a.card:hover{border-color:var(--gray)}
+a.card::after{content:"看更多 →";display:block;margin-top:10px;font-size:12px;color:var(--gold)}
+.card .num{font-size:30px;line-height:1}
+.card h3{margin:8px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--gray-light);font-size:14.5px}
+
+/* 成果牆 */
+.awards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.aw{flex:0 0 230px;scroll-snap-align:start;background:var(--charcoal-2);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:16px 18px}
+.aw .y{font-family:var(--f-num);font-weight:900;color:var(--gold);font-size:22px;line-height:1}
+.aw .ev{font-size:12.5px;color:var(--gray-light);margin:8px 0 2px}
+.aw .r{font-weight:900;font-size:16px;line-height:1.45}
+.note{font-size:12.5px;color:var(--gray);margin-top:8px}
+.note a{color:var(--gold)}
+
+/* 測驗 */
+.quiz{background:var(--charcoal-2);border:1px solid var(--line);border-radius:18px;padding:28px}
+.qbar{display:flex;gap:6px;margin-bottom:22px}
+.qbar i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.qbar i.on{background:var(--gold)}
+.qt{font-size:20px;font-weight:900;margin:0 0 16px}
+.qo{display:grid;gap:9px}
+.qo button{text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:15px;cursor:pointer;font-family:var(--f)}
+.qo button:hover{border-color:var(--gold);background:rgba(232,146,46,.08)}
+.res .tag{font-family:var(--f-en);letter-spacing:.2em;font-size:12px;color:var(--gold);text-transform:uppercase}
+.res h3{font-size:26px;margin:6px 0 10px}
+.res p{color:var(--gray-light);margin:0 0 16px}
+.linkbtn{background:none;border:0;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:14px;font-family:var(--f);padding:0}
+
+/* 加入 */
+.join .card{display:flex;flex-direction:column;gap:6px}
+.join h3{font-size:21px}
+.join dl{margin:6px 0 4px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}
+.join dt{color:var(--gray)}
+.join dd{margin:0}
+.join .soon{color:var(--gray-light)}
+.join .act{margin-top:auto;padding-top:12px}
+.count{font-family:var(--f-num);font-weight:900;color:var(--gold);font-size:40px;line-height:1}
+.count small{font-family:var(--f);font-size:14px;color:var(--gray-light);font-weight:500;margin-left:6px}
+
+/* 給家長 */
+.parent li{margin-bottom:10px;color:var(--gray-light)}
+.parent li b{color:var(--ink)}
+.parent ul{margin:0;padding-left:20px}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--gray-light);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--gold)}
+.parentorg{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--gray-light)!important}
+.parentorg img{width:30px;height:30px;border-radius:50%;background:#fff}
+
+@media (max-width:720px){
+  .g3,.g2{grid-template-columns:1fr}
+  .hero{padding:28px 22px 46px}
+  .hero-in{flex-direction:column;align-items:flex-start;gap:14px}
+  .hero img{width:84px}
+  .quiz{padding:20px}
+  .qt{font-size:17px}
+}
+
+/* ===== 大螢幕輪播：網址加 ?screen ===== */
+body.screen{overflow:hidden}
+body.screen .wrap{max-width:1240px;padding-top:4vh}
+body.screen .top .pill, body.screen .acts, body.screen #quiz, body.screen footer, body.screen .note a{display:none}
+body.screen section{display:none;padding:0}
+body.screen section.show{display:block;animation:fade .7s ease}
+body.screen .hero{display:none}
+body.screen .hero.show{display:block;animation:fade .7s ease}
+body.screen .wrap{zoom:1.45}
+body.screen{font-size:1.1rem}
+body.screen .card p{font-size:1.15rem}
+body.screen .awards{flex-wrap:wrap;overflow:visible}
+body.screen .aw{flex:1 1 280px}
+body.screen .qr-corner{display:flex}
+.qr-corner{display:none;position:fixed;right:2vw;bottom:2vh;background:#fff;color:#24282E;border-radius:14px;padding:10px 12px;align-items:center;gap:10px;font-weight:900;font-size:15px}
+.qr-corner canvas{width:110px;height:110px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== 平板測驗：網址加 ?quiz ===== */
+body.kiosk .wrap > *:not(#quiz){display:none}
+body.kiosk #quiz{display:block;padding-top:6vh}
+body.kiosk .quiz{font-size:1.1rem}
+body.kiosk .qo button{padding:18px;font-size:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../"><span class="wordmark">ZERO CREW</span></a>
+    <a class="pill" href="../">社團首頁</a>
+  </div>
+
+  <header class="hero" data-slide>
+    <div class="hero-in">
+      <img src="../logo.png" alt="Zero Crew Logo">
+      <div>
+        <div class="eyebrow">Open Day 2026 · 中正 Zero 空間</div>
+        <h1>歡迎來到 <b>Zero Crew</b><br>中正創客社</h1>
+        <p>把平面的夢想，長成立體的作品。機器人、無人機、AI 智慧小車——一群願意花時間把想法做出來的人。</p>
+        <div class="acts">
+          <a class="btn" href="#join">我想加入</a>
+          <a class="btn ghost" href="#quiz">測驗我適合哪一組</a>
+        </div>
+      </div>
+    </div>
+    <div class="lineage" aria-label="沿革">
+      <span><b>2020</b>中正創客成立</span>
+      <span><b>2024</b>重整出發、開始累積競賽成績</span>
+      <span><b>2026</b>正式命名 Zero Crew</span>
+    </div>
+  </header>
+
+  <section id="paths" data-slide>
+    <div class="sec-h"><span class="eyebrow">Three Paths</span><h2>三條路線</h2></div>
+    <div class="grid g3">
+      <div class="card"><span class="num">01</span><h3>PowerTech 機器人</h3><p>三分高手、清道達人、全能組——動手組裝、調校、上場競速。2026 全國賽拿下三分高手金牌。</p></div>
+      <div class="card"><span class="num">02</span><h3>無人機足球</h3><p>操控、戰術、團隊合作缺一不可。2026 年才起步，當年就在公開賽拿下新手組優勝。</p></div>
+      <div class="card"><span class="num">03</span><h3>AI 智慧小車</h3><p>Arduino 程式加上感測器，讓小車自己循跡、判斷、完成任務。</p></div>
+    </div>
+  </section>
+
+  <section id="beyond" data-slide>
+    <div class="sec-h"><span class="eyebrow">Beyond Competition</span><h2>不只是比賽</h2></div>
+    <div class="grid gA">
+      <a class="card" href="https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/MAKER_Project/02_School-Maker" target="_blank" rel="noopener"><h3>會考祈福架</h3><p>學弟妹合力修繕祈福架、設計雷切祈福文字，送給準備會考的學長姐。</p></a>
+      <a class="card" href="https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/MAKER_Project/02_School-Maker" target="_blank" rel="noopener"><h3>市府活動擺攤</h3><p>新北家庭野餐日、母親節食農嘉年華，向來賓介紹自己的創客作品。</p></a>
+      <a class="card" href="https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/MAKER_Project/sxhsXccjh" target="_blank" rel="noopener"><h3>雙溪跨校交流</h3><p>與雙溪高中締結姊妹校超過 20 年，城市與偏鄉的孩子透過創客活動互相學習。</p></a>
+      <a class="card" href="https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/MAKER_Project/03_OpenDay" target="_blank" rel="noopener"><h3>OpenDay／校慶作品展</h3><p>機械獸、智慧小車、AI 小遊戲——不必比賽，也能做出好玩又有創意的作品。</p></a>
+    </div>
+  </section>
+
+  <section id="awards" data-slide>
+    <div class="sec-h"><span class="eyebrow">Award Wall</span><h2>近年成果</h2></div>
+    <div class="awards" id="awardList"></div>
+    <div class="note">市級、全國賽事成果。<a href="../honor">看完整榮譽榜 →</a></div>
+  </section>
+
+  <section id="quiz">
+    <div class="sec-h"><span class="eyebrow">Find Your Path</span><h2>你適合哪一組？</h2></div>
+    <div class="quiz">
+      <div class="qbar" id="qbar"></div>
+      <div id="qlive"><div class="qt" id="qt"></div><div class="qo" id="qo"></div></div>
+      <div class="res" id="res" hidden>
+        <div class="tag">你的創客類型是</div>
+        <h3 id="rt"></h3>
+        <p id="rd"></p>
+        <button class="linkbtn" id="again">再測一次</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join" data-slide>
+    <div class="sec-h"><span class="eyebrow">Join Us</span><h2>想加入？兩條路</h2></div>
+    <div class="grid g2">
+      <div class="card" id="prepCard">
+        <span class="num">Z⁰</span>
+        <h3>國小預備隊</h3>
+        <p>還在讀國小，就可以先來 Zero 空間動手做，升上中正後直接銜接。</p>
+        <dl id="prepDl"></dl>
+        <div class="act" id="prepAct"></div>
+      </div>
+      <div class="card" id="recCard">
+        <span class="num">116</span>
+        <h3>116 學年個人推薦</h3>
+        <div class="count" id="recCount"></div>
+        <dl id="recDl"></dl>
+        <div class="act" id="recAct"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parent" class="parent" data-slide>
+    <div class="sec-h"><span class="eyebrow">For Parents</span><h2>給家長的話</h2></div>
+    <div class="card">
+      <ul>
+        <li><b>時間投入</b>：競賽隊伍每週投入超過 10 小時，會用到放學與假日；外出比賽也誠摯邀請家長一同接送。</li>
+        <li><b>陪伴與經費</b>：指導老師全程陪伴訓練與技術傳承；經費部分由學校與贊助單位支持，部分材料需自行規劃。</li>
+        <li><b>心態</b>：不保證得獎，成果取決於投入程度。我們看重的是自主學習、守時，以及對隊友負責。</li>
+        <li><b>社員義務</b>：每學年至少參加一場比賽或一次擺攤，把做出來的東西帶到別人面前。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<div class="qr-corner" aria-hidden="true"><canvas id="qrc" width="220" height="220"></canvas><span>手機掃描<br>看完整內容</span></div>
+
+<script src="../lib/qrcode.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ASK = '<span class="soon">細節即將公布，歡迎現場詢問老師或社員</span>';
+
+  // ---- 成果牆（名稱照當年官方寫法）----
+  const AW = [
+    ['2026', 'iSTEAM-PowerTech青少年科技創作競賽 全國賽', '國中單項 三分高手 金牌'],
+    ['2026', 'iSTEAM-PowerTech青少年科技創作競賽 全國賽', '國中全能遙控 季軍・造型第一等'],
+    ['2026', 'iSTEAM-PowerTech青少年科技創作競賽 全國賽', '國中單項 清道達人 銅牌 ×2'],
+    ['2026', 'iSTEAM-PowerTech青少年科技創作競賽 新北市賽', '遙控組 總積分亞軍'],
+    ['2026', 'TEYI 世界青少年發明展', '金牌'],
+    ['2026', '雙北盃 AiFRC MARC 選拔賽', 'LOM B組 季軍'],
+    ['2026', 'Taiwan EdTech Cup 無人機足球新北區公開賽', '新手組 優勝'],
+    ['2025', 'START! AI 智慧小車競賽', '聯盟組 特優'],
+    ['2025', 'TEYI 世界青少年發明展', '銅牌 ×2'],
+    ['113學年', '新北市生活科技競賽', '特優（進入全國賽）']
+  ];
+  $('awardList').innerHTML = AW.map(a =>
+    '<div class="aw"><div class="y">' + esc(a[0]) + '</div><div class="ev">' + esc(a[1]) + '</div><div class="r">' + esc(a[2]) + '</div></div>').join('');
+
+  // ---- 加入：預備隊 ----
+  const p = OD.prep;
+  $('prepDl').innerHTML =
+    '<dt>對象</dt><dd>' + (p.grades ? esc(p.grades) : ASK) + '</dd>' +
+    (p.desc ? '<dt>內容</dt><dd>' + esc(p.desc) + '</dd>' : '');
+  $('prepAct').innerHTML = p.form ? '<a class="btn" href="' + esc(p.form) + '" target="_blank" rel="noopener">登記預備隊</a>' : '';
+
+  // ---- 加入：個人推薦 ----
+  const r = OD.rec;
+  const fmt = (s) => { const d = new Date(s + 'T00:00:00+08:00'); return (d.getMonth() + 1) + '/' + d.getDate(); };
+  const rs = new Date(r.start + 'T00:00:00+08:00'), end = new Date(r.end + 'T23:59:59+08:00'), now = new Date();
+  let countHtml;
+  if (now < rs) countHtml = Math.ceil((rs - now) / 86400000) + '<small>天後開始（' + fmt(r.start) + '–' + fmt(r.end) + '）</small>';
+  else if (now <= end) countHtml = '開放中<small>' + fmt(r.end) + ' 截止</small>';
+  else countHtml = '已截止<small>' + fmt(r.start) + '–' + fmt(r.end) + '</small>';
+  $('recCount').innerHTML = countHtml;
+  $('recDl').innerHTML =
+    '<dt>期間</dt><dd>2027 年（民國 116 年）' + fmt(r.start) + '–' + fmt(r.end) + '</dd>' +
+    '<dt>對象</dt><dd>' + (r.who ? esc(r.who) : ASK) + '</dd>' +
+    (r.how ? '<dt>方式</dt><dd>' + esc(r.how) + '</dd>' : '');
+  $('recAct').innerHTML = r.form ? '<a class="btn" href="' + esc(r.form) + '" target="_blank" rel="noopener">查看簡章／報名</a>' : '';
+
+  // ---- 測驗（沿用 115 招生頁）----
+  const Q = [
+    ['社團活動最後你最想帶走的是？', ['一台我親手組好、能動的東西','robot'],['操控時全場屏息的那個瞬間','drone'],['解出一段讓小車自己判斷路線的程式','car'],['跟隊友一起熬夜調整到成功的回憶','all'],['跟大家一起把一件溫暖的事做成','care']],
+    ['最忙的那一週，你比較常做的事？', ['拆了又裝、裝了又拆，調整結構','robot'],['反覆練習操控手感','drone'],['對著程式碼除錯到很晚','car'],['跟大家開會分工，確認每個人狀況','all'],['布置場地、準備物資，讓大家能專心衝刺','care']],
+    ['如果任務失敗了，你的第一反應是？', ['檢查零件跟結構哪裡出問題','robot'],['回想操作的每一步動作','drone'],['重新看一次程式邏輯','car'],['先問隊友剛剛發生了什麼事','all'],['先看看有沒有人需要幫忙','care']],
+    ['你更享受哪一種成就感？', ['東西是「我做出來」的','robot'],['是「我操控」出來的成果','drone'],['是「我寫的邏輯」在運作','car'],['是「我們一起」完成的','all'],['是「幫助別人完成」的成就感','care']]
+  ];
+  const R = {
+    robot: ['機器人系創客', '你擅長把想法變成看得見、摸得到的結構。PowerTech 機器人會是你發揮動手能力的地方。'],
+    drone: ['無人機系創客', '手感與臨場反應是你的強項。無人機足球需要精準操控與團隊戰術，很適合你。'],
+    car:   ['AI 智慧車系創客', '你喜歡用邏輯解決問題。AI 智慧小車讓你在程式與感測器的世界裡完成任務。'],
+    all:   ['全能創客', '你在意團隊與整體成果。社團會依你的表現安排最適合的位置，協調力到哪裡都很值錢。'],
+    care:  ['溫暖系創客', '你在意身邊的人過得好不好。祈福架、擺攤、校慶佈置，都是你用手藝回饋大家的舞台。']
+  };
+  let qi = 0, sc = {};
+  function bar() { $('qbar').innerHTML = Q.map((_, i) => '<i class="' + (i < qi ? 'on' : '') + '"></i>').join(''); }
+  function show() {
+    bar();
+    const q = Q[qi];
+    $('qt').textContent = q[0];
+    $('qo').innerHTML = '';
+    q.slice(1).forEach(o => {
+      const b = document.createElement('button');
+      b.textContent = o[0];
+      b.onclick = () => { sc[o[1]] = (sc[o[1]] || 0) + 1; qi++; qi >= Q.length ? done() : show(); };
+      $('qo').appendChild(b);
+    });
+  }
+  function done() {
+    bar();
+    const top = Object.keys(sc).sort((a, b) => sc[b] - sc[a])[0];
+    $('rt').textContent = R[top][0]; $('rd').textContent = R[top][1];
+    $('qlive').hidden = true; $('res').hidden = false;
+    if (document.body.classList.contains('kiosk')) { clearTimeout(window.__kt); window.__kt = setTimeout(start, 20000); }
+  }
+  function start() { qi = 0; sc = {}; $('qlive').hidden = false; $('res').hidden = true; show(); }
+  $('again').onclick = start;
+  start();
+
+  // ---- 頁尾 ----
+  const c = SITE.contact || {}, ct = SITE.center || {};
+  $('foot').innerHTML =
+    '<a class="parentorg" href="' + esc(ct.url || '#') + '" target="_blank" rel="noopener">隸屬' +
+    (ct.logo ? '<img src="../' + esc(ct.logo) + '" alt="">' : '') + '<span>' + esc(ct.name) + '</span></a>' +
+    '<span>' + esc(c.tel) + '　<a href="mailto:' + esc(c.mail) + '">' + esc(c.mail) + '</a></span>';
+
+  // ---- 模式 ----
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('quiz')) document.body.classList.add('kiosk');
+  if (qs.has('screen')) {
+    document.body.classList.add('screen');
+    const slides = Array.from(document.querySelectorAll('[data-slide]'));
+    const sec = Math.max(5, parseInt(qs.get('screen'), 10) || 12);
+    let i = 0;
+    const go = () => { slides.forEach((s, k) => s.classList.toggle('show', k === i)); i = (i + 1) % slides.length; };
+    go(); setInterval(go, sec * 1000);
+    // 角落 QR：指向這一頁的一般版
+    try {
+      const url = location.href.split('?')[0].split('#')[0];
+      const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+      const cv = $('qrc'), n = qr.getModuleCount(), s = cv.width / (n + 2), g = cv.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.width); g.fillStyle = '#24282E';
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) g.fillRect((x + 1) * s, (y + 1) * s, s + .5, s + .5);
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

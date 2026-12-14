@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>前往中…｜Zero Crew</title>
+<!-- 短網址轉址：這個網站裡找不到的路徑都會來到這頁，從 links.js 查代碼後跳轉。
+     不寫死 repo 名稱：網址第一段是 repo 名稱，後面那段才是代碼。 -->
+<script>
+  function clubCode(pathname) {
+    var parts = decodeURIComponent(pathname).split('/').filter(Boolean);
+    return (parts.length > 1 ? parts.slice(1).join('/') : '').toLowerCase();
+  }
+  function clubBase(pathname) {
+    var first = decodeURIComponent(pathname).split('/').filter(Boolean)[0] || '';
+    return '/' + first + '/';
+  }
+  document.write('<link rel="stylesheet" href="' + clubBase(location.pathname) + 'assets/brand.css">');
+  document.write('<script src="' + clubBase(location.pathname) + 'links.js"><\/script>');
+</script>
+<script>
+  (function () {
+    var code = clubCode(location.pathname);
+    var to = (typeof LINKS === 'object' && LINKS[code]) || null;
+    if (to) location.replace(to + location.search + location.hash);
+    else window.__missing = code;
+  })();
+</script>
+<style>
+  body{min-height:100vh;display:grid;place-items:center;padding:16px;text-align:center}
+  h1{font-size:22px;margin:0 0 8px} p{color:var(--mute);margin:0 0 20px}
+  a{color:var(--brand);font-weight:700} code{font-family:ui-monospace,Consolas,monospace;color:var(--brand)}
+</style>
+</head>
+<body>
+  <main id="msg"><h1>正在前往…</h1></main>
+  <script>
+    if (window.__missing !== undefined) {
+      var m = document.getElementById('msg');
+      m.innerHTML = '<h1>找不到這個網址</h1><p>代碼 <code></code> 不存在，可能打錯字或已經停用。</p><a>回到 Zero Crew 首頁</a>';
+      m.querySelector('code').textContent = window.__missing || '（空白）';
+      m.querySelector('a').href = clubBase(location.pathname);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zero Crew｜中正創客社</title>
+<meta name="description" content="Zero Crew 中正創客社（新北市立中正國中）：PowerTech、無人機足球、AI 智慧小車、生活科技競賽。招生資訊、歷年成果與公開文件。">
+<meta name="theme-color" content="#24282E">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<!-- 規則：本站公開，不放學生姓名、照片或個資 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/brand.css">
+<style>
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding:22px 0 48px}
+
+/* 頂列 */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.wordmark{font-family:var(--f-num);font-weight:900;font-size:26px;letter-spacing:.02em;color:var(--gold);line-height:1}
+
+/* 開場：下方加細層紋 */
+.hero{position:relative;display:flex;align-items:center;gap:26px;padding:34px 30px 46px;border-radius:20px;background:var(--charcoal-2);overflow:hidden;margin-bottom:22px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none}
+.hero.layers-bottom::after{background-image:repeating-linear-gradient(to bottom,transparent 0 9px,rgba(122,128,138,.30) 9px 10px);
+  -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.mark{position:relative;z-index:1;width:132px;height:168px;flex:none;border-radius:22px;background:var(--charcoal);
+  display:grid;place-items:center;overflow:hidden;padding:16px}
+.mark img{width:100%;height:100%;object-fit:contain}
+.mark .txt{font-weight:900;font-size:22px;line-height:1.12;text-align:center;color:var(--white)}
+.mark .txt b{color:var(--gold)}
+.hero .copy{position:relative;z-index:1}
+.hero h1{margin:4px 0 8px;font-size:clamp(28px,5.4vw,44px);font-weight:900;letter-spacing:.01em;line-height:1.2}
+.hero h1 .en{font-family:var(--f-en);font-weight:700}
+.hero h1 .zh{color:var(--gray-light);font-weight:700;font-size:.62em;margin-left:.3em}
+.hero h1 .zh::before{content:"｜";color:var(--gray)}
+.hero .tag{font-size:clamp(18px,2.6vw,22px);font-weight:700}
+.hero .tag-en{font-family:var(--f-en);font-weight:700;color:var(--gold);font-size:clamp(15px,2vw,18px);margin-top:2px}
+.hero .sch{margin-top:12px;font-size:13px;color:var(--gray)}
+
+/* 三個入口 */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
+.door{position:relative;display:flex;flex-direction:column;gap:2px;padding:18px 20px 20px;border-radius:16px;text-decoration:none;
+  background:var(--charcoal-2);border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.door:hover{transform:translateY(-2px);border-color:var(--gray)}
+.door .num{font-size:30px;line-height:1}
+.door b{font-size:21px;margin-top:6px}
+.door span{color:var(--gray-light);font-size:14px}
+.door.main{border-top:4px solid var(--gold);padding-top:15px}
+.door.main:hover{border-color:var(--gold)}
+.door.lock{opacity:.55;cursor:default}
+.door.lock:hover{transform:none;border-color:var(--line)}
+.door.lock .num{color:var(--gray)}
+
+/* 區塊 */
+.sec{margin-bottom:30px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.sec-h h2{margin:0;font-size:19px}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.quick a{padding:13px 15px;border-radius:12px;background:var(--charcoal-2);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.quick a:hover{border-color:var(--gray)}
+.quick small{display:block;color:var(--gray-light);font-weight:400;font-size:12px}
+
+.news{background:var(--charcoal-2);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+.news .it{padding:13px 0;border-bottom:1px solid var(--line)}
+.news .it:last-child{border-bottom:0}
+.news .meta{font-size:12px;color:var(--gray-light)}
+.news .meta .cat{color:var(--gold);margin-right:8px}
+.news .t{font-weight:700}
+.news .t a{text-decoration:none}
+.news .t a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--gray-light);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--gold)}
+.parent{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--gray-light)!important}
+.parent img{width:30px;height:30px;border-radius:50%;background:#fff}
+.parent:hover span{text-decoration:underline}
+.contact{display:flex;flex-direction:column;gap:2px;text-align:right}
+@media (max-width:640px){.contact{text-align:left}}
+@media (max-width:640px){
+  .doors{grid-template-columns:1fr}
+  .hero{flex-direction:column;align-items:flex-start;gap:16px;padding:26px 22px 40px}
+  .mark{width:100px;height:128px;border-radius:18px;padding:12px}
+}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="eyebrow">ZZZ Space</span>
+    <span class="wordmark">ZERO CREW</span>
+  </div>
+
+  <header class="hero layers-bottom">
+    <div class="mark" id="mark"><span class="txt">Zero<br><b>Crew</b></span></div>
+    <div class="copy">
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="name"></h1>
+      <div class="tag" id="tagline"></div>
+      <div class="tag-en" id="taglineEn"></div>
+      <div class="sch" id="school"></div>
+    </div>
+  </header>
+
+  <nav class="doors" aria-label="入口">
+    <a class="door main" href="join"><span class="num">01</span><b>我想報名</b><span>招生時程、甄選方式、報名表</span></a>
+    <a class="door" href="honor"><span class="num">02</span><b>我們的成果</b><span>歷年獲獎、比賽紀錄</span></a>
+    <a class="door lock" id="teamDoor" aria-disabled="true"><span class="num">03</span><b>社員專區</b><span id="teamNote">即將開放</span></a>
+  </nav>
+
+  <section class="sec" id="newsSec" hidden>
+    <div class="sec-h"><span class="eyebrow">News</span><h2>最新公告</h2></div>
+    <div class="news" id="news"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="eyebrow">Links</span><h2>快速連結</h2></div>
+    <div class="quick">
+      <a href="score">成績查詢<small>各場比賽、各校成績</small></a>
+      <a href="cal">行事曆<small>比賽與活動日期</small></a>
+      <a href="qa">升學 Q&amp;A<small>家長常見問題</small></a>
+      <a href="docs/">公開文件<small>簡章、規則、說明</small></a>
+      <a href="fb">臉書粉專<small>活動即時動態</small></a>
+      <a href="site">完整網站<small>中正創客社 Google 網站</small></a>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('name').innerHTML = '<span class="en">' + esc(SITE.name) + '</span>' + (SITE.nameZh ? '<span class="zh">' + esc(SITE.nameZh) + '</span>' : '');
+  $('eyebrow').textContent = SITE.place || '';
+  $('tagline').textContent = SITE.tagline || '';
+  $('taglineEn').textContent = SITE.taglineEn || '';
+  $('school').textContent = SITE.school || '';
+  document.title = SITE.name + (SITE.nameZh ? '｜' + SITE.nameZh : '');
+
+  // Logo：repo 裡有 logo.png 就換上；沒有就維持文字版
+  if (SITE.logo) {
+    const img = new Image();
+    img.alt = SITE.name + ' Logo';
+    img.onload = () => { const box = $('mark'); box.textContent = ''; box.appendChild(img); };
+    img.src = SITE.logo;
+  }
+
+  if (SITE.teamOpen) {
+    const d = $('teamDoor'); d.classList.remove('lock'); d.removeAttribute('aria-disabled');
+    d.href = 'team'; $('teamNote').textContent = '社員、家長、老師登入';
+  }
+
+  const c = SITE.contact || {};
+  const ct = SITE.center || {};
+  $('foot').innerHTML =
+    (ct.name ? '<a class="parent" href="' + esc(ct.url || '#') + '" target="_blank" rel="noopener">隸屬' +
+      (ct.logo ? '<img src="' + esc(ct.logo) + '" alt="">' : '') + '<span>' + esc(ct.name) + '</span></a>' : '<span>' + esc(c.unit) + '</span>') +
+    '<span class="contact"><span>' + (c.tel ? esc(c.tel) : '') + '</span>' +
+    (c.mail ? '<a href="mailto:' + esc(c.mail) + '">' + esc(c.mail) + '</a>' : '') + '</span>';
+
+  // 最新公告（第 2 階段：config.js 填入 api 後自動顯示；讀不到就不顯示）
+  if (SITE.api) {
+    fetch(SITE.api + (SITE.api.includes('?') ? '&' : '?') + 'view=news&format=json')
+      .then(r => r.json())
+      .then(d => {
+        const items = (d.items || []).slice(0, 3);
+        if (!items.length) return;
+        $('news').innerHTML = items.map(n =>
+          '<div class="it"><div class="meta">' + (n.cat ? '<span class="cat">' + esc(n.cat) + '</span>' : '') + esc(n.date) + '</div>' +
+          '<div class="t">' + (n.link ? '<a href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a>' : esc(n.title)) + '</div></div>'
+        ).join('');
+        $('newsSec').hidden = false;
+      })
+      .catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

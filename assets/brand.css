@@ -1,0 +1,36 @@
+/* 共用樣式：配色、字體、視覺元素
+   配色：炭灰為主、中灰輔助、金橘只用小面積（螢幕用深底）
+   字體：中文 Noto Sans TC；英文 Space Grotesk；編號 Big Shoulders Stencil（SIL OFL，授權檔在 assets/fonts） */
+
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url("fonts/space-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url("fonts/space-grotesk-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Big Shoulders Stencil Display";font-weight:700;font-display:swap;src:url("fonts/big-shoulders-stencil-display-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Big Shoulders Stencil Display";font-weight:900;font-display:swap;src:url("fonts/big-shoulders-stencil-display-latin-900-normal.woff2") format("woff2")}
+
+:root{
+  --charcoal:#24282E; --charcoal-2:#2F343B; --charcoal-3:#383E46;
+  --gray:#7A808A; --gray-light:#C4CBD5; --white:#FFFFFF;
+  --gold:#E8922E; --gold-text:#A85A12;
+
+  /* 各頁共用的語意變數 */
+  --bg:var(--charcoal); --paper:var(--charcoal-2); --soft:var(--charcoal-3);
+  --ink:#EEF1F4; --mute:var(--gray-light); --line:#3E444D; --brand:var(--gold);
+  --bad:#F07A6B; --ok:#7FD39B;
+
+  --f:"Noto Sans TC",system-ui,-apple-system,"Microsoft JhengHei",sans-serif;
+  --f-en:"Space Grotesk","Noto Sans TC",sans-serif;
+  --f-num:"Big Shoulders Stencil Display","Space Grotesk",sans-serif;
+  --mono:ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.7}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--charcoal)}
+
+/* Z 軸層紋：細水平線，像 3D 列印的層線 */
+.layers{background-image:repeating-linear-gradient(to bottom,transparent 0 9px,rgba(122,128,138,.28) 9px 10px)}
+/* 英文小標 */
+.eyebrow{font-family:var(--f-en);font-weight:500;letter-spacing:.28em;font-size:12px;color:var(--gray-light);text-transform:uppercase}
+/* 模板字編號 */
+.num{font-family:var(--f-num);font-weight:900;color:var(--gold);letter-spacing:.02em}

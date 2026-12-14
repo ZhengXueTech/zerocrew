@@ -1,0 +1,15 @@
+// 社團短網址清單 ─ 〔網站網址〕/代碼 會跳到後面的網址
+// 代碼只用小寫英文、數字和 -；新增一個短網址＝加一行
+// 用 links.html 管理頁可以檢查重複、產生 QR code（可加 Logo），並產生整份新清單
+// 公開檔案：不要放隊內資料夾或任何含個資的連結
+const LINKS = {
+  "join":  "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Admissions-registration",
+  "honor": "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Contest/honor",
+  "score": "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Contest/query",
+  "site":  "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/index",
+  "cal":   "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/calendar",
+  "qa":    "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/QA",
+  "fb":    "https://www.facebook.com/makerccjhs",
+  "map":   "https://zhengxuetech.github.io/ccjhs-map/",
+  "openday": "https://zhengxuetech.github.io/zerocrew/events/openday-2026.html",   // 2026 Open Day 桌牌 QR；活動後可改指向報名頁
+};
