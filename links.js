@@ -5,7 +5,7 @@
 const LINKS = {
   "join":  "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Admissions-registration",
   "honor": "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Contest/honor",
-  "score": "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Contest/query",
+  "score": "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Contest/competition-achievements",
   "site":  "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/index",
   "cal":   "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/calendar",
   "qa":    "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/QA",

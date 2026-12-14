@@ -35,3 +35,5 @@ GitHub（門面、短網址）→ GAS（資料出口、密碼）→ Google 試�
   - 平板測驗：網址後加 `?quiz`（只顯示測驗，做完 20 秒自動重來）
   - 預備隊與個人推薦的文字、表單網址：改頁面最上方的 `OD` 設定
   - 活動結束後：把 links.js 的 `openday` 改指向報名頁，桌牌可以繼續用
+  - 嵌入 Google Sites：網址後加 `?embed=區塊`，可用 paths（三條路線）、beyond（不只是比賽）、awards（成果牆）、quiz（測驗）、join（加入兩條路）、parent（給家長）；
+    多個區塊用逗號，例如 `?embed=awards,join`；加 `&notitle` 隱藏區塊標題（用 Sites 自己的標題時）
