@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Open Day 2026｜Zero Crew 中正創客社</title>
-<meta name="description" content="中正國中 Open Day：認識 Zero Crew 中正創客社——PowerTech 機器人、無人機足球、AI 智慧小車。國小預備隊與 116 學年個人推薦資訊。">
+<meta name="description" content="中正國中 Open Day：認識 Zero Crew 中正創客社——PowerTech 機器人、無人機足球、AI 智慧小車。國小預備隊、營隊與七年級招生資訊。">
 <meta name="theme-color" content="#24282E">
 <link rel="icon" href="../icon.png">
 <!-- 規則：本站公開，不放學生姓名、照片或個資 -->
@@ -17,16 +17,19 @@
    空白的欄位在頁面上會顯示「歡迎現場詢問」，不會露出空格。 */
 const OD = {
   prep: {                       // 國小預備隊（Z⁰）
-    grades: '',                 // 例：'國小五、六年級'
-    desc:   '',                 // 一兩句：多久一次、做什麼、在哪裡
-    form:   ''                  // 登記表單網址（Google 表單）；空白＝不顯示按鈕
+    grades: '',                 // 例：'國小五、六年級'；空白＝顯示「附近國小學生」
+    desc:   '無人機足球等部分賽事開放附近國小學生，跟國中隊員一起訓練、一起參賽。',
+    form:   ''                  // 登記表單網址；空白＝不顯示按鈕
   },
-  rec: {                        // 116 學年個人推薦
-    start: '2027-01-01',        // 116/01/01
-    end:   '2027-01-20',        // 116/01/20
-    who:   '',                  // 推薦對象與條件
-    how:   '',                  // 怎麼報名、要交什麼
-    form:  ''                   // 報名或簡章網址；空白＝不顯示按鈕
+  camp: {                       // 寒暑假國小營隊
+    when:   '',                 // 例：'2027/01/25–01/27'；空白＝顯示「日期公布後更新」
+    desc:   '寒暑假開設國小營隊，先動手體驗機器人與無人機。',
+    form:   ''                  // 報名表單網址；空白＝不顯示按鈕
+  },
+  g7: {                         // 升上中正七年級
+    when:   '9 月開學第一週',
+    desc:   '開學後到科技中心領報名表、填數位表單，再參加午休實作甄選。',
+    link:   'https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Admissions-registration'
   }
 };
 </script>
@@ -227,22 +230,11 @@ body.kiosk .qo button{padding:18px;font-size:18px}
   </section>
 
   <section id="join" class="join" data-slide>
-    <div class="sec-h"><span class="eyebrow">Join Us</span><h2>想加入？兩條路</h2></div>
-    <div class="grid g2">
-      <div class="card" id="prepCard">
-        <span class="num">Z⁰</span>
-        <h3>國小預備隊</h3>
-        <p>還在讀國小，就可以先來 Zero 空間動手做，升上中正後直接銜接。</p>
-        <dl id="prepDl"></dl>
-        <div class="act" id="prepAct"></div>
-      </div>
-      <div class="card" id="recCard">
-        <span class="num">116</span>
-        <h3>116 學年個人推薦</h3>
-        <div class="count" id="recCount"></div>
-        <dl id="recDl"></dl>
-        <div class="act" id="recAct"></div>
-      </div>
+    <div class="sec-h"><span class="eyebrow">Join Us</span><h2>國小生怎麼加入？</h2><p>從國小就能開始，一路銜接到中正。</p></div>
+    <div class="grid g3">
+      <div class="card"><span class="num">Z⁰</span><h3>國小預備隊</h3><p id="prepP"></p><dl id="prepDl"></dl><div class="act" id="prepAct"></div></div>
+      <div class="card"><span class="num">CAMP</span><h3>寒暑假國小營隊</h3><p id="campP"></p><dl id="campDl"></dl><div class="act" id="campAct"></div></div>
+      <div class="card"><span class="num">Z¹</span><h3>升上中正七年級</h3><p id="g7P"></p><dl id="g7Dl"></dl><div class="act" id="g7Act"></div></div>
     </div>
   </section>
 
@@ -286,27 +278,18 @@ body.kiosk .qo button{padding:18px;font-size:18px}
   $('awardList').innerHTML = AW.map(a =>
     '<div class="aw"><div class="y">' + esc(a[0]) + '</div><div class="ev">' + esc(a[1]) + '</div><div class="r">' + esc(a[2]) + '</div></div>').join('');
 
-  // ---- 加入：預備隊 ----
-  const p = OD.prep;
-  $('prepDl').innerHTML =
-    '<dt>對象</dt><dd>' + (p.grades ? esc(p.grades) : ASK) + '</dd>' +
-    (p.desc ? '<dt>內容</dt><dd>' + esc(p.desc) + '</dd>' : '');
-  $('prepAct').innerHTML = p.form ? '<a class="btn" href="' + esc(p.form) + '" target="_blank" rel="noopener">登記預備隊</a>' : '';
-
-  // ---- 加入：個人推薦 ----
-  const r = OD.rec;
-  const fmt = (s) => { const d = new Date(s + 'T00:00:00+08:00'); return (d.getMonth() + 1) + '/' + d.getDate(); };
-  const rs = new Date(r.start + 'T00:00:00+08:00'), end = new Date(r.end + 'T23:59:59+08:00'), now = new Date();
-  let countHtml;
-  if (now < rs) countHtml = Math.ceil((rs - now) / 86400000) + '<small>天後開始（' + fmt(r.start) + '–' + fmt(r.end) + '）</small>';
-  else if (now <= end) countHtml = '開放中<small>' + fmt(r.end) + ' 截止</small>';
-  else countHtml = '已截止<small>' + fmt(r.start) + '–' + fmt(r.end) + '</small>';
-  $('recCount').innerHTML = countHtml;
-  $('recDl').innerHTML =
-    '<dt>期間</dt><dd>2027 年（民國 116 年）' + fmt(r.start) + '–' + fmt(r.end) + '</dd>' +
-    '<dt>對象</dt><dd>' + (r.who ? esc(r.who) : ASK) + '</dd>' +
-    (r.how ? '<dt>方式</dt><dd>' + esc(r.how) + '</dd>' : '');
-  $('recAct').innerHTML = r.form ? '<a class="btn" href="' + esc(r.form) + '" target="_blank" rel="noopener">查看簡章／報名</a>' : '';
+  // ---- 加入：國小生的三步 ----
+  const btn = (u, t) => u ? '<a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : '';
+  const p = OD.prep, cp = OD.camp, g = OD.g7;
+  $('prepP').textContent = p.desc;
+  $('prepDl').innerHTML = '<dt>對象</dt><dd>' + esc(p.grades || '附近國小學生') + '</dd>';
+  $('prepAct').innerHTML = btn(p.form, '登記預備隊') || '<span class="soon">歡迎現場詢問老師或社員</span>';
+  $('campP').textContent = cp.desc;
+  $('campDl').innerHTML = '<dt>日期</dt><dd>' + (cp.when ? esc(cp.when) : '<span class="soon">日期公布後更新</span>') + '</dd>';
+  $('campAct').innerHTML = btn(cp.form, '報名營隊');
+  $('g7P').textContent = g.desc;
+  $('g7Dl').innerHTML = '<dt>時間</dt><dd>' + esc(g.when) + '</dd>';
+  $('g7Act').innerHTML = btn(g.link, '看招生報名頁');
 
   // ---- 測驗（沿用 115 招生頁）----
   const Q = [
