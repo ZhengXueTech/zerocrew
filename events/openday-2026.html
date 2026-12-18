@@ -131,20 +131,21 @@ footer a{color:var(--gold)}
 
 /* ===== 大螢幕輪播：網址加 ?screen ===== */
 body.screen{overflow:hidden}
-body.screen .wrap{max-width:1240px;padding-top:4vh}
+body.screen{padding:0}
+body.screen .wrap{width:960px;max-width:none;margin:0;padding:24px 0 0 32px;transform-origin:0 0}
 body.screen .top .pill, body.screen .acts, body.screen #quiz, body.screen footer, body.screen .note a{display:none}
 body.screen section{display:none;padding:0}
 body.screen section.show{display:block;animation:fade .7s ease}
 body.screen .hero{display:none}
 body.screen .hero.show{display:block;animation:fade .7s ease}
-body.screen .wrap{zoom:1.45}
 body.screen{font-size:1.1rem}
 body.screen .card p{font-size:1.15rem}
 body.screen .awards{flex-wrap:wrap;overflow:visible}
 body.screen .aw{flex:1 1 280px}
 body.screen .qr-corner{display:flex}
 .qr-corner{display:none;position:fixed;right:2vw;bottom:2vh;background:#fff;color:#24282E;border-radius:14px;padding:10px 12px;align-items:center;gap:10px;font-weight:900;font-size:15px}
-.qr-corner canvas{width:110px;height:110px}
+.qr-corner canvas{width:clamp(110px,20vh,240px);height:clamp(110px,20vh,240px)}
+body.screen .qr-corner{font-size:clamp(15px,2.2vh,26px)}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 
@@ -353,8 +354,18 @@ body.kiosk .qo button{padding:18px;font-size:18px}
     const slides = Array.from(document.querySelectorAll('[data-slide]'));
     const sec = Math.max(5, parseInt(qs.get('screen'), 10) || 12);
     let i = 0;
-    const go = () => { slides.forEach((s, k) => s.classList.toggle('show', k === i)); i = (i + 1) % slides.length; };
+    // 自動縮放：內容塞進畫面左側，右下角留給 QR，不會互相擋住
+    const wrap = document.querySelector('.wrap');
+    const fit = () => {
+      wrap.style.zoom = 1;
+      const qrW = document.querySelector('.qr-corner').getBoundingClientRect().width + 30;                                   // 右側保留給 QR 的寬度
+      const sW = (innerWidth - qrW - 40) / (wrap.scrollWidth + 32);
+      const sH = (innerHeight - 20) / (wrap.scrollHeight + 24);
+      wrap.style.zoom = Math.max(0.4, Math.min(sW, sH, 2));
+    };
+    const go = () => { slides.forEach((s, k) => s.classList.toggle('show', k === i)); i = (i + 1) % slides.length; fit(); };
     go(); setInterval(go, sec * 1000);
+    addEventListener('resize', fit);
     // 角落 QR：指向這一頁的一般版
     try {
       const url = location.href.split('?')[0].split('#')[0];
