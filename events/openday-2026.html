@@ -149,10 +149,11 @@ body.screen .qr-corner{font-size:clamp(15px,2.2vh,26px)}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 
-/* ===== 嵌入 Google Sites：網址加 ?embed=區塊（paths／beyond／awards／quiz／join／parent）===== */
+/* ===== 嵌入 Google Sites：網址加 ?embed=區塊（hero／paths／beyond／awards／quiz／join／parent）===== */
 body.embed{padding:0 8px}
 body.embed .wrap{padding:8px 0 4px}
 body.embed .top, body.embed footer, body.embed .hero{display:none}
+body.embed .hero.on{display:block;margin-top:8px}
 body.embed section{display:none;padding:0}
 body.embed section.on{display:block}
 body.embed .sec-h.hide{display:none}
@@ -196,7 +197,7 @@ body.kiosk .qo button{padding:18px;font-size:18px}
     <div class="grid g3">
       <div class="card"><span class="num">01</span><h3>PowerTech 機器人</h3><p>三分高手、清道達人、全能組——動手組裝、調校、上場競速。2026 全國賽拿下三分高手金牌。</p></div>
       <div class="card"><span class="num">02</span><h3>無人機足球</h3><p>操控、戰術、團隊合作缺一不可。2026 年才起步，當年就在公開賽拿下新手組優勝。</p></div>
-      <div class="card"><span class="num">03</span><h3>AI 智慧小車</h3><p>Arduino 程式加上感測器，讓小車自己循跡、判斷、完成任務。</p></div>
+      <div class="card"><span class="num">03</span><h3>智慧小車聯盟組</h3><p>跟隊友組成聯盟，在場上一起對戰拿分，機構、程式、默契都要顧。2025 START! AI 智慧小車競賽聯盟組特優，2026 MARC LOM B組季軍。</p></div>
     </div>
   </section>
 
@@ -271,8 +272,10 @@ body.kiosk .qo button{padding:18px;font-size:18px}
     ['2026', 'iSTEAM-PowerTech青少年科技創作競賽 新北市賽', '遙控組 總積分亞軍'],
     ['2026', 'TEYI 世界青少年發明展', '金牌'],
     ['2026', '雙北盃 AiFRC MARC 選拔賽', 'LOM B組 季軍'],
+    ['2026', 'START! AI 智慧小車競賽', '聯盟組 A組 優質構想獎'],
     ['2026', 'Taiwan EdTech Cup 無人機足球新北區公開賽', '新手組 優勝'],
     ['2025', 'START! AI 智慧小車競賽', '聯盟組 特優'],
+    ['2025', 'START! AI 智慧小車競賽', '聯盟組 優質結構獎'],
     ['2025', 'TEYI 世界青少年發明展', '銅牌 ×2'],
     ['113學年', '新北市生活科技競賽', '特優（進入全國賽）']
   ];
@@ -343,10 +346,10 @@ body.kiosk .qo button{padding:18px;font-size:18px}
   if (qs.has('embed')) {
     document.body.classList.add('embed');
     const want = (qs.get('embed') || 'awards').split(',');
-    want.forEach(id => { const el = document.getElementById(id); if (el && el.tagName === 'SECTION') el.classList.add('on'); });
+    want.forEach(id => { const el = id === 'hero' ? document.querySelector('header.hero') : document.getElementById(id); if (el && (el.tagName === 'SECTION' || el.tagName === 'HEADER')) el.classList.add('on'); });
     if (qs.has('notitle')) document.querySelectorAll('.sec-h').forEach(h => h.classList.add('hide'));
-    document.querySelectorAll('a[href^="#"]').forEach(a => a.removeAttribute('href'));
-    document.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });  // Sites 嵌入框不允許換掉整頁，一律開新分頁
+    document.querySelectorAll('a[href^="#"]').forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (!(t && t.classList.contains('on'))) a.removeAttribute('href'); });
+    document.querySelectorAll('a[href]:not([href^="#"])').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });  // Sites 嵌入框不允許換掉整頁，一律開新分頁
   }
   if (qs.has('quiz')) document.body.classList.add('kiosk');
   if (qs.has('screen')) {
