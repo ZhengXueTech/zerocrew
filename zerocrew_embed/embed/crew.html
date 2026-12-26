@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隊內中心｜Zero Crew 中正創客社</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#24282E">
+<link rel="icon" href="../icon.png">
+<!-- 規則：本站公開，不放學生姓名、照片或個資 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/brand.css">
+<script src="../config.js"></script>
+<style>
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 0 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
+.top a{text-decoration:none}
+.wordmark{font-family:var(--f-num);font-weight:900;font-size:24px;color:var(--gold);line-height:1}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;background:var(--charcoal-2)}
+.pill:hover{border-color:var(--gray)}
+.btn{display:inline-block;background:var(--gold);color:var(--charcoal);border:0;border-radius:100px;padding:12px 22px;font-weight:900;font-size:15px;text-decoration:none;cursor:pointer;font-family:var(--f)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gray)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* 開場 */
+.hero{position:relative;border-radius:22px;background:var(--charcoal-2);padding:38px 32px 56px;overflow:hidden;margin-bottom:18px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 9px,rgba(122,128,138,.30) 9px 10px);
+  -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.hero-in{position:relative;z-index:1;display:flex;gap:28px;align-items:center}
+.hero img{width:120px;height:auto;flex:none}
+.hero h1{margin:6px 0 10px;font-size:clamp(30px,5.6vw,50px);font-weight:900;line-height:1.2}
+.hero h1 b{color:var(--gold)}
+.hero p{margin:0 0 18px;color:var(--gray-light);font-size:clamp(15px,2.2vw,18px);max-width:560px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.lineage{position:relative;z-index:1;margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--gray-light)}
+.lineage span b{font-family:var(--f-en);color:var(--ink);margin-right:6px}
+
+/* 區塊 */
+section{padding:34px 0 8px}
+.sec-h{margin:0 0 16px}
+.sec-h h2{margin:4px 0 0;font-size:clamp(22px,3.4vw,30px);font-weight:900}
+.sec-h p{margin:6px 0 0;color:var(--gray-light)}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.gA{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--charcoal-2);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;display:block}
+a.card:hover{border-color:var(--gray)}
+a.card::after{content:"看更多 →";display:block;margin-top:10px;font-size:12px;color:var(--gold)}
+.card .num{font-size:30px;line-height:1}
+.card h3{margin:8px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--gray-light);font-size:14.5px}
+
+
+body.embed .wrap{padding-top:4px}
+.chip{font:inherit;font-size:13px;font-weight:700;background:var(--charcoal-2);color:var(--gray-light);border:1px solid var(--line);border-radius:100px;padding:6px 14px;cursor:pointer}
+.chip:hover{border-color:var(--gray)}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:100px;padding:2px 10px;color:var(--gray-light)}
+.tag.gold{border-color:var(--gold);color:var(--gold)}
+.muted{color:var(--gray)}
+
+
+.lock{background:var(--charcoal-2);border:1px dashed var(--line);border-radius:16px;padding:28px;color:var(--gray-light)}
+.lock b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.news{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.news li{background:var(--charcoal-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.news li.pin{border-color:var(--gold)}
+.news .d{font-size:12.5px;color:var(--gray)}
+.news h4{margin:2px 0 0;font-size:16px}
+.news p{margin:4px 0 0;color:var(--gray-light);font-size:14px}
+.grp h3{margin:26px 0 10px;font-size:16px;color:var(--gray-light);letter-spacing:.08em}
+.links{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+a.lk{display:block;background:var(--charcoal-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+a.lk:hover{border-color:var(--gold)}
+a.lk b{display:block;font-size:16.5px}
+a.lk small{display:block;color:var(--gray-light);font-size:13px;margin-top:2px}
+a.lk span{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sec-h"><span class="eyebrow">Crew Only</span><h2>隊內中心</h2><p>這頁只給 Zero Crew 隊員與老師使用，網址請勿外流。</p></div>
+  <div id="out"><div class="lock">讀取中…</div></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = (u) => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+const api = (typeof SITE !== 'undefined' && SITE.api) || '';
+const getJSON = (view, extra) => fetch(api + (api.includes('?') ? '&' : '?') + 'view=' + view + '&format=json' + (extra || '')).then(r => r.json());
+const qs = new URLSearchParams(location.search);
+if (qs.has('embed')) document.body.classList.add('embed');
+if (qs.has('notitle')) document.querySelectorAll('.wrap > .sec-h').forEach(h => h.hidden = true);   // Sites 頁首已有標題時用
+const blank = () => document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+
+
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+const kind = (u) => /drive\.google|docs\.google/.test(u) ? '雲端' : /forms\.gle|\/forms\//.test(u) ? '表單' : /calendar\.google/.test(u) ? '行事曆' : /github\.io/.test(u) ? '網頁工具' : host(u);
+function lock(msg) {
+  $('out').innerHTML = '<div class="lock"><b>這裡要從隊內中心頁進來</b>' + esc(msg || '請從社團網站的「隊內中心」頁打開。') + '</div>';
+}
+function render(d) {
+  if (!d || d.error) return lock(d && d.message);
+  let h = d.role ? '<div style="margin:-6px 0 4px"><span class="tag gold">目前身分：' + esc(d.role) + '</span></div>' : '';
+  if (d.news && d.news.length) {
+    h += '<div class="grp"><h3>隊內公告</h3><ul class="news">' + d.news.map(n =>
+      '<li class="' + (n.pinned ? 'pin' : '') + '"><div class="d">' + esc(n.date) + '</div><h4>' +
+      (safeUrl(n.link) ? '<a href="' + esc(n.link) + '" style="color:inherit">' + esc(n.title) + ' →</a>' : esc(n.title)) + '</h4>' +
+      (n.body ? '<p>' + esc(n.body) + '</p>' : '') + '</li>').join('') + '</ul></div>';
+  }
+  (d.groups || []).forEach(g => {
+    const items = g.items.filter(i => safeUrl(i.url));
+    if (!items.length) return;
+    h += '<div class="grp"><h3>' + esc(g.name) + '</h3><div class="links">' + items.map(i =>
+      '<a class="lk" href="' + esc(i.url) + '"><b>' + esc(i.name) + '</b>' + (i.note ? '<small>' + esc(i.note) + '</small>' : '') +
+      '<span>' + esc(kind(i.url)) + ' →</span></a>').join('') + '</div></div>';
+  });
+  $('out').innerHTML = h || '<div class="lock"><b>目前沒有內容</b>到中控表「連結」把「用途」填上「隊內」，就會出現在這裡。</div>';
+  blank();
+}
+const k = qs.get('k') || '';
+if (!api || !k) lock();
+else fetch(api + (api.includes('?') ? '&' : '?') + 'view=crew&k=' + encodeURIComponent(k)).then(r => r.json()).then(render).catch(() => lock('暫時讀不到資料，請稍後再試。'));
+</script>
+</body>
+</html>

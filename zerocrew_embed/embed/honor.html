@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>榮譽榜｜Zero Crew 中正創客社</title>
+<meta name="theme-color" content="#24282E">
+<link rel="icon" href="../icon.png">
+<!-- 規則：本站公開，不放學生姓名、照片或個資 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/brand.css">
+<script src="../config.js"></script>
+<style>
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 0 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
+.top a{text-decoration:none}
+.wordmark{font-family:var(--f-num);font-weight:900;font-size:24px;color:var(--gold);line-height:1}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;background:var(--charcoal-2)}
+.pill:hover{border-color:var(--gray)}
+.btn{display:inline-block;background:var(--gold);color:var(--charcoal);border:0;border-radius:100px;padding:12px 22px;font-weight:900;font-size:15px;text-decoration:none;cursor:pointer;font-family:var(--f)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gray)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* 開場 */
+.hero{position:relative;border-radius:22px;background:var(--charcoal-2);padding:38px 32px 56px;overflow:hidden;margin-bottom:18px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 9px,rgba(122,128,138,.30) 9px 10px);
+  -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.hero-in{position:relative;z-index:1;display:flex;gap:28px;align-items:center}
+.hero img{width:120px;height:auto;flex:none}
+.hero h1{margin:6px 0 10px;font-size:clamp(30px,5.6vw,50px);font-weight:900;line-height:1.2}
+.hero h1 b{color:var(--gold)}
+.hero p{margin:0 0 18px;color:var(--gray-light);font-size:clamp(15px,2.2vw,18px);max-width:560px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.lineage{position:relative;z-index:1;margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--gray-light)}
+.lineage span b{font-family:var(--f-en);color:var(--ink);margin-right:6px}
+
+/* 區塊 */
+section{padding:34px 0 8px}
+.sec-h{margin:0 0 16px}
+.sec-h h2{margin:4px 0 0;font-size:clamp(22px,3.4vw,30px);font-weight:900}
+.sec-h p{margin:6px 0 0;color:var(--gray-light)}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.gA{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--charcoal-2);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;display:block}
+a.card:hover{border-color:var(--gray)}
+a.card::after{content:"看更多 →";display:block;margin-top:10px;font-size:12px;color:var(--gold)}
+.card .num{font-size:30px;line-height:1}
+.card h3{margin:8px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--gray-light);font-size:14.5px}
+
+
+body.embed .wrap{padding-top:4px}
+.chip{font:inherit;font-size:13px;font-weight:700;background:var(--charcoal-2);color:var(--gray-light);border:1px solid var(--line);border-radius:100px;padding:6px 14px;cursor:pointer}
+.chip:hover{border-color:var(--gray)}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:100px;padding:2px 10px;color:var(--gray-light)}
+.tag.gold{border-color:var(--gold);color:var(--gold)}
+.muted{color:var(--gray)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--charcoal-2);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.stat b{display:block;font-family:var(--f-num);font-weight:900;font-size:44px;line-height:1;color:var(--gold)}
+.stat span{font-size:13.5px;color:var(--gray-light)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.yr{display:flex;align-items:center;gap:14px;margin:28px 0 12px}
+.yr b{font-family:var(--f-num);font-weight:900;font-size:40px;line-height:1;color:var(--ink)}
+.yr i{flex:1;height:22px;background-image:repeating-linear-gradient(to bottom,transparent 0 6px,rgba(122,128,138,.35) 6px 7px)}
+.ev{margin-bottom:12px}
+.ev .tags{display:flex;gap:6px;flex-wrap:wrap}
+.ev h3{margin:10px 0 12px;font-size:18px;line-height:1.5}
+.aws{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.aws li{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:center;background:var(--charcoal-3);border-radius:10px;padding:9px 14px;font-size:14.5px}
+.aws .a{font-weight:900}
+.aws li.best .a{color:var(--gold)}
+.aws .w{color:var(--gray-light)}
+.aws .tag{margin-left:8px;font-size:11px;padding:0 8px;vertical-align:2px}
+.status{padding:30px 0;color:var(--gray)}
+@media (max-width:640px){.stats{gap:8px}.stat{padding:12px 14px}.stat b{font-size:34px}.aws li{grid-template-columns:1fr;gap:2px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sec-h"><span class="eyebrow">Hall of Honor</span><h2>榮譽榜</h2><p>市級、全國、國際賽事中，本校隊伍的得獎紀錄。</p></div>
+  <div id="out"><div class="status">讀取中…</div></div>
+  <div class="note muted" id="upd" style="font-size:12.5px;margin-top:18px"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = (u) => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+const api = (typeof SITE !== 'undefined' && SITE.api) || '';
+const getJSON = (view, extra) => fetch(api + (api.includes('?') ? '&' : '?') + 'view=' + view + '&format=json' + (extra || '')).then(r => r.json());
+const qs = new URLSearchParams(location.search);
+if (qs.has('embed')) document.body.classList.add('embed');
+if (qs.has('notitle')) document.querySelectorAll('.wrap > .sec-h').forEach(h => h.hidden = true);   // Sites 頁首已有標題時用
+const blank = () => document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+
+function render(d) {
+  if (!d.events || !d.events.length) { $('out').innerHTML = '<div class="status">目前沒有得獎紀錄。</div>'; return; }
+  const stats = '<div class="stats">' +
+    '<div class="stat"><b>' + d.total + '</b><span>項得獎</span></div>' +
+    '<div class="stat"><b>' + d.national + '</b><span>項全國／國際</span></div>' +
+    '<div class="stat"><b>' + d.events.length + '</b><span>場賽事</span></div></div>';
+  const chips = '<div class="chips"><button class="chip on" data-s="">全部</button>' +
+    d.series.map(s => '<button class="chip" data-s="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>';
+  let last = '', body = '';
+  d.events.forEach(e => {
+    if (e.year !== last) { body += '<div class="yr" data-yr><b>' + esc(e.year) + '</b><i></i></div>'; last = e.year; }
+    body += '<div class="card ev" data-s="' + esc(e.series) + '"><div class="tags"><span class="tag">' + esc(e.series) + '</span>' +
+      (e.level ? '<span class="tag gold">' + esc(e.level) + '</span>' : '') + '</div><h3>' + esc(e.name) + '</h3><ul class="aws">' +
+      e.awards.map(a => '<li class="' + (a.lv <= 1 ? 'best' : '') + '"><span class="a">' + esc(a.award) +
+        (a.advance ? '<span class="tag gold">晉級</span>' : '') + (a.tentative ? '<span class="tag">推定</span>' : '') + '</span>' +
+        '<span class="w">' + esc([a.group, a.team].filter(Boolean).join('・')) + '</span></li>').join('') + '</ul></div>';
+  });
+  $('out').innerHTML = stats + chips + body;
+  $('upd').textContent = '資料更新：' + (d.updated || '');
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    const s = c.getAttribute('data-s');
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c));
+    document.querySelectorAll('.ev').forEach(e => e.hidden = !!s && e.getAttribute('data-s') !== s);
+    document.querySelectorAll('[data-yr]').forEach(h => {
+      let n = h.nextElementSibling, vis = false;
+      while (n && !n.hasAttribute('data-yr')) { if (!n.hidden) vis = true; n = n.nextElementSibling; }
+      h.hidden = !vis;
+    });
+  });
+}
+if (api) getJSON('honor').then(render).catch(() => { $('out').innerHTML = '<div class="status">暫時讀不到資料，請稍後再試。</div>'; });
+</script>
+</body>
+</html>
