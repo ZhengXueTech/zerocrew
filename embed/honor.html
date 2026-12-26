@@ -99,6 +99,7 @@ const api = (typeof SITE !== 'undefined' && SITE.api) || '';
 const getJSON = (view, extra) => fetch(api + (api.includes('?') ? '&' : '?') + 'view=' + view + '&format=json' + (extra || '')).then(r => r.json());
 const qs = new URLSearchParams(location.search);
 if (qs.has('embed')) document.body.classList.add('embed');
+if (qs.has('notitle')) document.querySelectorAll('.wrap > .sec-h').forEach(h => h.hidden = true);   // Sites 頁首已有標題時用
 const blank = () => document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
 
 function render(d) {
