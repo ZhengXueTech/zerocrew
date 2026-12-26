@@ -124,11 +124,16 @@ function build() {
   const prep = { grades: keep(j.prep && j.prep.grades, FB.prep.grades), desc: keep(j.prep && j.prep.desc, FB.prep.desc), form: keep(j.prep && j.prep.form, FB.prep.form) };
   const campH = j.camp || {};
   const g7H = j.g7 || {};
-  const find = (kw) => rec.find(c => c.name.indexOf(kw) >= 0);
-  const campC = find('營隊'), g7C = find('七年級'), recC = find('個人推薦') || find('推薦');
+  const find = (kw) => rec.find(c => c.name.indexOf(kw) >= 0 && c.steps.some(s => s.state !== 'done'));
+  const campC = find('營隊'), g7C = find('七年級'), recC = find('推薦');
 
   const stepsOf = (c) => c.steps.map(s => ({ t: s.item, d: span(s.start, s.end), s: [s.time, s.place, s.note].filter(Boolean).join('・'), st: s.state }));
-  const btn = (c) => safeUrl(c && c.btnLink) && !/\/zerocrew\/join\/?$/.test(c.btnLink) ? { t: c.btnText || '看詳情', u: c.btnLink } : null;
+  const okLink = (u) => safeUrl(u) && !/\/zerocrew\/join\/?$/.test(u);
+  const btns = (c, ghostFirst) => !c ? [] : [
+    okLink(c.btnLink) && { t: c.btnText || '看詳情', u: c.btnLink, ghost: ghostFirst },
+    okLink(c.btn2Link) && { t: c.btn2Text || '下載', u: c.btn2Link, ghost: 1 }].filter(Boolean);
+  const tagOf = (c, idle) => !c ? idle : c.active ? '招生中' : '即將開始';
+  const nowOf = (c) => !!(c && c.active);
 
   const Z0 = {
     id: 'z0', num: 'Z⁰', title: '國小生・家長', sub: '還沒進中正，想先體驗',
@@ -137,28 +142,26 @@ function build() {
     lead: '對象：' + prep.grades + '。' + prep.desc,
     steps: [{ t: '國小預備隊（Z⁰）登記', d: '隨時可登記', s: '', st: 'now' }].concat(
       campC ? stepsOf(campC) : (campH.when ? [{ t: '寒暑假國小營隊', d: campH.when, s: keep(campH.desc, ''), st: 'next' }] : [{ t: '寒暑假國小營隊', d: '日期公布後更新', s: '', st: 'next' }])),
-    acts: [safeUrl(prep.form) && { t: '填預備隊登記表', u: prep.form }, btn(campC) || (safeUrl(campH.form) && { t: campH.btnText || '營隊報名', u: campH.form, ghost: 1 })].filter(Boolean)
+    acts: [safeUrl(prep.form) && { t: '填預備隊登記表', u: prep.form }].concat(btns(campC, 1)).filter(Boolean)
   };
   const Z1 = {
     id: 'z1', num: 'Z¹', title: '升上中正七年級', sub: '新生正式入社',
-    sum: '開學第一週報名・午休實作甄選',
-    live: !!(g7C && g7C.steps.some(s => s.state === 'now')), cd: g7C && g7C.countdown,
-    tag: g7C && g7C.steps.some(s => s.state === 'now') ? '招生中' : '9 月開放',
-    lead: keep(g7H.desc, FB.g7.desc),
+    sum: g7C ? g7C.name.replace(/^\d+\s*/, '') : '開學後報名・午休實作甄選',
+    live: nowOf(g7C), cd: g7C && g7C.countdown, tag: tagOf(g7C, '9 月開放'),
+    lead: keep(g7H.desc, FB.g7.desc) + ' 線上表單和紙本資料都要交；甄選不等於入社，以實作結果為準。',
     steps: g7C ? stepsOf(g7C) : [
-      { t: '到科技中心領報名表', d: keep(g7H.when, FB.g7.when), s: '', st: 'next' },
-      { t: '填數位表單', d: '', s: '', st: 'next' },
+      { t: '填數位報名表', d: '', s: '', st: 'next' },
+      { t: '交紙本學生資料表', d: keep(g7H.when, FB.g7.when), s: '科技中心', st: 'next' },
       { t: '午休實作甄選', d: '', s: '', st: 'next' }],
-    acts: [btn(g7C) || (safeUrl(g7H.link) && !/\/zerocrew\/join\/?$/.test(g7H.link) && { t: '看報名方式', u: g7H.link })].filter(Boolean)
+    acts: btns(g7C)
   };
-  const recLive = !!(recC && recC.steps.some(s => s.state !== 'done'));
   const Z2 = {
     id: 'zp', num: 'Z⁺', title: '我已經在中正', sub: '七、八年級，下學期加入',
     sum: recC ? recC.name.replace(/^\d+\s*/, '') : '個人推薦',
-    live: recLive, cd: recLive && recC.countdown, tag: recLive ? (recC.steps.some(s => s.state === 'now') ? '招生中' : '即將開始') : '未開放',
-    lead: recC && recC.who ? '對象：' + recC.who + '。' : '本校七、八年級，下學期加入。',
+    live: nowOf(recC), cd: recC && recC.countdown, tag: tagOf(recC, '未開放'),
+    lead: (recC && recC.who ? '對象：' + recC.who + '。' : '本校七、八年級，下學期加入。') + ' 線上表單和紙本資料都要交。',
     steps: recC ? stepsOf(recC) : [{ t: '個人推薦報名', d: '公告後更新', s: '每學年開放時間會公告在最新消息', st: 'next' }],
-    acts: [btn(recC)].filter(Boolean)
+    acts: btns(recC)
   };
   const all = [Z0, Z1, Z2];
   all.forEach(z => z.acts.push({ t: '常見問題', u: FB.qa, ghost: 1 }));
@@ -188,7 +191,7 @@ function draw() {
 }
 
 draw();
-if (api) Promise.all([getJSON('home').catch(() => null), getJSON('recruit', '&all=1').catch(() => null)]).then(([h, r]) => {
+if (api) Promise.all([getJSON('home').catch(() => null), getJSON('recruit', '&every=1').catch(() => null)]).then(([h, r]) => {
   home = h; rec = (r && r.cards) || []; draw();
 });
 </script>
