@@ -10,7 +10,7 @@ const SITE = {
   base:      '',            // 網站網址，例如 https://zhengxuetech.github.io/repo名稱/ ；留空＝自動判斷（在電腦上直接開檔案時才需要填）
   logo:      'logo.png',    // 首頁用：主 Logo 深底用（網站是深色背景）
   logoQR:    'logo-qr.png', // QR Code 中間用：精簡版立體 Z 淺底用（QR 是白底、尺寸小）
-  api:       '',            // 第 2 階段：填入 GAS 網頁應用程式網址（…/exec），首頁就會自動顯示最新公告
+  api:       'https://script.google.com/macros/s/AKfycbxpl7ITHOO5RzJQEphRgsEWwMFXRtIwcXt7jSKYFw9kYPGW7b0i8ERZZFYTl0hnTLux/exec',   // Zero Crew GAS（讀中控表），首頁自動顯示最新公告
   contact: { mail: ['vvv9509@ccjhs.ntpc.edu.tw', 'vvv9509@apps.ntpc.edu.tw'],   // 可放一個或多個信箱；只留一個就刪掉另一個
              tel: '(02)2262-8456 分機 862', unit: '新北市立中正國中 自造教育及科技中心' },
   center:  { name: '中正自造教育及科技中心', logo: 'assets/center-logo.png', url: 'https://sites.google.com/ccjhs.ntpc.edu.tw/makerccjhs/' },  // 頁尾「隸屬」用

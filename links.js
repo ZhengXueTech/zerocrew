@@ -6,9 +6,12 @@ const LINKS = {
   "join":  "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Admissions-registration",
   "honor": "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Contest/honor",
   "score": "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Contest/competition-achievements",
-  "site":  "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/index",
+  "site":  "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/",   // 網站首頁（根網址，搬頁面也不會變）
   "cal":   "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/calendar",
-  "qa":    "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/QA",
+  "qa":    "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Admissions-registration/QA",
+  "camp":  "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Admissions-registration/summer-camp",   // 營隊
+  "news":  "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/Admissions-registration/index",   // 公告與行事曆
+  "photo": "https://sites.google.com/ccjhs.ntpc.edu.tw/ccjhsmaker/MAKER_Project/photo",   // 相簿區
   "fb":    "https://www.facebook.com/makerccjhs",
   "map":   "https://zhengxuetech.github.io/ccjhs-map/",
   "prep":  "https://docs.google.com/forms/d/e/1FAIpQLScc6i1ZzCMqWxA8rgTb7a-sBrv24TKU4N-q3N92NSnWn1nnXw/viewform",   // 國小預備隊登記表（學校帳號；回覆勿共用）
