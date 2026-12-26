@@ -309,12 +309,14 @@ body.kiosk .qo button{padding:18px;font-size:18px}
     ['2025', 'TEYI 世界青少年發明展', '銅牌 ×2'],
     ['113學年', '新北市生活科技競賽', '特優（進入全國賽）']
   ];
-  $('awardList').innerHTML = AW.map(a =>
-    '<div class="aw"><div class="y">' + esc(a[0]) + '</div><div class="ev">' + esc(a[1]) + '</div><div class="r">' + esc(a[2]) + '</div></div>').join('');
+  // 上面是備用清單：讀不到中控表（GAS）時才顯示；正常情況改讀成績資料庫勾「首頁精選」的成績
+  const renderAwards = (list) => { $('awardList').innerHTML = list.map(a =>
+    '<div class="aw"><div class="y">' + esc(a[0]) + '</div><div class="ev">' + esc(a[1]) + '</div><div class="r">' + esc(a[2]) + '</div></div>').join(''); };
+  renderAwards(AW);
 
   // ---- 加入：國小生的三步 ----
   const btn = (u, t) => u ? '<a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : '';
-  const p = OD.prep, cp = OD.camp, g = OD.g7;
+  const renderJoin = (p, cp, g) => {
   $('prepP').textContent = p.desc;
   $('prepDl').innerHTML = '<dt>對象</dt><dd>' + esc(p.grades || '附近國小學生') + '</dd>';
   $('prepAct').innerHTML = btn(p.form, '登記預備隊') || '<span class="soon">歡迎現場詢問老師或社員</span>';
@@ -324,6 +326,8 @@ body.kiosk .qo button{padding:18px;font-size:18px}
   $('g7P').textContent = g.desc;
   $('g7Dl').innerHTML = '<dt>時間</dt><dd>' + esc(g.when) + '</dd>';
   $('g7Act').innerHTML = btn(g.link, '看招生報名頁');
+  };
+  renderJoin(OD.prep, OD.camp, OD.g7);   // 先用檔案裡的備用內容，讀到中控表後再換
 
   // ---- 測驗（沿用 115 招生頁）----
   const Q = [
@@ -370,6 +374,19 @@ body.kiosk .qo button{padding:18px;font-size:18px}
   const md = (d) => { const p = String(d).split('/'); return p.length === 3 ? Number(p[1]) + '/' + Number(p[2]) : d; };
   const getJSON = (view, extra) => fetch(api + (api.includes('?') ? '&' : '?') + 'view=' + view + '&format=json' + (extra || '')).then(r => r.json());
   if (api) {
+    // 首頁內容：開場小字、近年成果、國小生怎麼加入（中控表＋成績資料庫）
+    getJSON('home').then(h => {
+      if (h.eyebrow) $('heroEb').textContent = h.eyebrow;
+      if (h.awards && h.awards.length) renderAwards(h.awards.map(a => [a.year, a.event, a.result]));
+      if (h.join) {
+        const j = h.join, keep = (v, d) => (v === undefined || v === null || v === '') ? d : v;
+        renderJoin(
+          { grades: keep(j.prep.grades, OD.prep.grades), desc: keep(j.prep.desc, OD.prep.desc), form: keep(j.prep.form, OD.prep.form) },
+          { when: keep(j.camp.when, OD.camp.when), desc: keep(j.camp.desc, OD.camp.desc), form: keep(j.camp.form, OD.camp.form) },
+          { when: keep(j.g7.when, OD.g7.when), desc: keep(j.g7.desc, OD.g7.desc), link: keep(j.g7.link, OD.g7.link) });
+        document.querySelectorAll('#join a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      }
+    }).catch(() => {});
     getJSON('recruit', '&all=1').then(d => {
       if (!d.cards || !d.cards.length) return;
       $('nowList').innerHTML = d.cards.map(c => {
