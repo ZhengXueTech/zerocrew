@@ -16,6 +16,7 @@
 /* ===== Open Day 設定：只改這裡 =====
    空白的欄位在頁面上會顯示「歡迎現場詢問」，不會露出空格。 */
 const OD = {
+  eyebrow: '中正 Zero 空間 · ZZZ SPACE',   // 開場小字；辦活動時可改成例如 'DAY ZERO 2027 · 中正 Zero 空間'
   prep: {                       // 國小預備隊（Z⁰）
     grades: '國小五、六年級為主',  // 空白＝顯示「附近國小學生」
     desc:   '無人機足球等部分賽事開放附近國小學生，跟國中隊員一起訓練、一起參賽。',
@@ -110,6 +111,24 @@ a.card::after{content:"看更多 →";display:block;margin-top:10px;font-size:12
 .count{font-family:var(--f-num);font-weight:900;color:var(--gold);font-size:40px;line-height:1}
 .count small{font-family:var(--f);font-size:14px;color:var(--gray-light);font-weight:500;margin-left:6px}
 
+/* 現在招生／最新公告（讀 Zero Crew GAS） */
+.nowcard{background:var(--charcoal-2);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:20px 22px;margin-bottom:12px}
+.nowcard h3{margin:4px 0 2px;font-size:22px;font-weight:900}
+.nowcard .who{color:var(--gray-light);font-size:14px;margin-bottom:10px}
+.nowcard .cd{color:var(--gray-light);font-size:14px;margin:0 0 12px}
+.nowcard .cd b{font-family:var(--f-num);font-size:30px;color:var(--gold);margin:0 4px}
+.nowcard ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.nowcard li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 10px;border-radius:10px;background:var(--charcoal)}
+.nowcard li.done{opacity:.5}.nowcard li.now{outline:1px solid var(--gold)}
+.nowcard li .d{font-size:13px;color:var(--gray-light)}.nowcard li.now .d{color:var(--gold)}
+.nowcard li .t{font-weight:700}.nowcard li .s{display:block;font-size:12.5px;color:var(--gray-light);font-weight:400}
+.newslist{display:grid;gap:10px}
+.newsit{display:block;background:var(--charcoal-2);border:1px solid var(--line);border-left:3px solid var(--gray);border-radius:12px;padding:14px 16px;text-decoration:none}
+.newsit.pin{border-left-color:var(--gold)}a.newsit:hover{border-color:var(--gold)}
+.newsit .meta{font-size:12.5px;color:var(--gray-light)}.newsit .meta b{color:var(--gold);font-weight:500;margin-right:8px}
+.newsit h4{margin:4px 0 2px;font-size:17px}.newsit p{margin:0;color:var(--gray-light);font-size:14px}
+@media (max-width:720px){.nowcard li{grid-template-columns:1fr}}
+
 /* 給家長 */
 .parent li{margin-bottom:10px;color:var(--gray-light)}
 .parent li b{color:var(--ink)}
@@ -156,6 +175,7 @@ body.embed .top, body.embed footer, body.embed .hero{display:none}
 body.embed .hero.on{display:block;margin-top:8px}
 body.embed section{display:none;padding:0}
 body.embed section.on{display:block}
+section[hidden]{display:none!important}
 body.embed .sec-h.hide{display:none}
 
 /* ===== 平板測驗：網址加 ?quiz ===== */
@@ -176,7 +196,7 @@ body.kiosk .qo button{padding:18px;font-size:18px}
     <div class="hero-in">
       <img src="../logo.png" alt="Zero Crew Logo">
       <div>
-        <div class="eyebrow">Open Day 2026 · 中正 Zero 空間</div>
+        <div class="eyebrow" id="heroEb">中正 Zero 空間 · ZZZ SPACE</div>
         <h1>歡迎來到 <b>Zero Crew</b><br>中正創客社</h1>
         <p>把平面的夢想，長成立體的作品。機器人、無人機、AI 智慧小車——一群願意花時間把想法做出來的人。</p>
         <div class="acts">
@@ -191,6 +211,16 @@ body.kiosk .qo button{padding:18px;font-size:18px}
       <span><b>2026</b>正式命名 Zero Crew</span>
     </div>
   </header>
+
+  <section id="now" hidden>
+    <div class="sec-h"><span class="eyebrow">Now Open</span><h2>現在招生</h2></div>
+    <div id="nowList"></div>
+  </section>
+
+  <section id="news" hidden>
+    <div class="sec-h"><span class="eyebrow">News</span><h2>最新公告</h2></div>
+    <div class="newslist" id="newsList"></div>
+  </section>
 
   <section id="paths" data-slide>
     <div class="sec-h"><span class="eyebrow">Three Paths</span><h2>三條路線</h2></div>
@@ -333,6 +363,38 @@ body.kiosk .qo button{padding:18px;font-size:18px}
   function start() { qi = 0; sc = {}; $('qlive').hidden = false; $('res').hidden = true; show(); }
   $('again').onclick = start;
   start();
+
+  // ---- 現在招生／最新公告：讀 Zero Crew GAS（config.js 的 SITE.api）；讀不到就整區不顯示 ----
+  if (OD.eyebrow) $('heroEb').textContent = OD.eyebrow;
+  const api = (typeof SITE !== 'undefined' && SITE.api) || '';
+  const md = (d) => { const p = String(d).split('/'); return p.length === 3 ? Number(p[1]) + '/' + Number(p[2]) : d; };
+  const getJSON = (view, extra) => fetch(api + (api.includes('?') ? '&' : '?') + 'view=' + view + '&format=json' + (extra || '')).then(r => r.json());
+  if (api) {
+    getJSON('recruit', '&all=1').then(d => {
+      if (!d.cards || !d.cards.length) return;
+      $('nowList').innerHTML = d.cards.map(c => {
+        const cd = c.countdown ? '<div class="cd">' + esc(c.countdown.label) + (c.countdown.days === 0 ? '　<b>就是今天</b>' : '　還有<b>' + c.countdown.days + '</b>天') + '</div>' : '';
+        const steps = '<ul>' + c.steps.map(st => {
+          const dt = st.start === st.end ? md(st.start) : md(st.start) + '–' + md(st.end);
+          const sub = [st.time, st.place, st.note].filter(Boolean).join('・');
+          return '<li class="' + esc(st.state) + '"><span class="d">' + esc(dt) + '</span><span class="t">' + esc(st.item) + (sub ? '<span class="s">' + esc(sub) + '</span>' : '') + '</span></li>';
+        }).join('') + '</ul>';
+        const b = /^https?:/.test(c.btnLink || '') ? '<a class="btn" href="' + esc(c.btnLink) + '" target="_blank" rel="noopener">' + esc(c.btnText || '看詳情') + ' →</a>' : '';
+        return '<div class="nowcard"><h3>' + esc(c.name) + '</h3>' +
+          (c.who ? '<div class="who">對象：' + esc(c.who) + '</div>' : '') + cd + steps + b + '</div>';
+      }).join('');
+      if (d.mode === 'upcoming') { $('now').querySelector('.eyebrow').textContent = 'Coming Soon'; $('now').querySelector('h2').textContent = '下一場招生'; }
+      $('now').hidden = false;
+    }).catch(() => {});
+    getJSON('news', '&n=3').then(d => {
+      if (!d.items || !d.items.length) return;
+      $('newsList').innerHTML = d.items.map(n => {
+        const inner = '<div class="meta">' + (n.category ? '<b>' + esc(n.category) + '</b>' : '') + esc(n.date) + '</div><h4>' + esc(n.title) + '</h4>' + (n.body ? '<p>' + esc(n.body) + '</p>' : '');
+        return /^https?:/.test(n.link || '') ? '<a class="newsit' + (n.pinned ? ' pin' : '') + '" href="' + esc(n.link) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="newsit' + (n.pinned ? ' pin' : '') + '">' + inner + '</div>';
+      }).join('');
+      $('news').hidden = false;
+    }).catch(() => {});
+  }
 
   // ---- 頁尾 ----
   const c = SITE.contact || {}, ct = SITE.center || {};
