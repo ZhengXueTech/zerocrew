@@ -106,7 +106,7 @@ function lock(msg) {
 }
 function render(d) {
   if (!d || d.error) return lock(d && d.message);
-  let h = '';
+  let h = d.role ? '<div style="margin:-6px 0 4px"><span class="tag gold">目前身分：' + esc(d.role) + '</span></div>' : '';
   if (d.news && d.news.length) {
     h += '<div class="grp"><h3>隊內公告</h3><ul class="news">' + d.news.map(n =>
       '<li class="' + (n.pinned ? 'pin' : '') + '"><div class="d">' + esc(n.date) + '</div><h4>' +
