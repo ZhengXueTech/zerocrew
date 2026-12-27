@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>鑽床安全任務</title>
+<meta name="description" content="桌上型鑽床（Makita TB131）的 3D 互動安全教學。太空人小零和阿Z 帶學生認識機器、穿戴檢查、開機前檢查、練習拉把手鑽孔和退屑、處理鑽頭卡住、收工清潔，最後做安全小考並拿到通過卡。手機和電腦都能玩，淺灰舞台配炭灰面板與金橘色。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#24282E;--deep:#1B1F24;--line:#4A515C;--gray:#B4BAC3;--o:#E8922E;--stage:#E6E9EE}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+#app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 440px}
+#stage{position:relative;background:var(--stage);color:var(--ink);overflow:hidden}
+#stage canvas{display:block;position:absolute;inset:0;touch-action:none}
+.head{position:absolute;left:20px;right:20px;top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;pointer-events:none}
+.head>*{pointer-events:auto}
+h1{background:#E6E9EED9;border-radius:8px;padding:2px 10px;margin-left:-10px;font-size:28px;font-weight:900;line-height:1.2}
+.icon{flex:none;min-width:44px;height:44px;padding:0 12px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;padding:20px}
+#num{position:absolute;inset:0;display:grid;place-content:center;font:900 min(44vh,44vw)/1 "Big Shoulders Stencil Display",sans-serif;color:var(--o);opacity:0;pointer-events:none}
+#num.hit{animation:n .8s ease-out}@keyframes n{0%{opacity:0;transform:scale(1.5)}25%{opacity:.85}100%{opacity:0;transform:scale(.8)}}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--ink);background:var(--o);color:#1B1F24;font-weight:700;white-space:nowrap}
+.tagline{position:absolute;left:0;top:0;padding:4px 12px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;white-space:nowrap;pointer-events:none}
+.tagline::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:var(--ink)}
+#panel{display:flex;flex-direction:column;background:var(--ink);height:100%;overflow:hidden}
+#steps{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px 14px 0}
+#steps button{border:0;background:none;padding:0 0 6px;min-height:44px;font-size:13px;color:var(--gray);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;align-items:stretch;text-align:center;white-space:nowrap}
+#steps i{height:7px;border-radius:4px;background:#4A5058}
+#steps .ok i{background:var(--o);box-shadow:0 0 10px #E8922E99}#steps [aria-current]{color:#fff;font-weight:700}#steps [aria-current]:not(.ok) i{background:#fff}
+#body{flex:1;overflow-y:auto;padding:16px 20px 12px;overscroll-behavior:contain}
+.talk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.talk canvas{width:92px;height:92px;border-radius:12px;background:var(--stage)}
+.talk b{display:block;color:var(--o);line-height:1.3;margin-bottom:2px}.talk p{font-size:17px}
+.talk.bad canvas{background:#F0C9BE}.talk.good canvas{background:#F6DDBB}
+#ctrl{margin-top:16px;display:grid;gap:10px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts.one{grid-template-columns:1fr}
+.opt{min-height:52px;padding:8px 12px;border:1px solid #6A727D;border-radius:8px;background:none;text-align:left;line-height:1.35;font-weight:700}
+.opt small{display:block;font-size:14px;font-weight:400;color:var(--gray)}
+.opt:hover{background:#2F353D}.opt[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}.opt[aria-pressed=true] small{color:#4A515C}
+.opt:disabled{opacity:.5;cursor:default}
+.opt.right{border-color:var(--o);box-shadow:inset 0 0 0 1px var(--o)}
+label.sl{display:grid;gap:4px;font-weight:700}label.sl small{font-weight:400;color:var(--gray);font-size:14px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
+#go{flex:none;padding:10px 20px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.go{min-height:52px;border:0;border-radius:10px;background:var(--o);color:#1B1F24;font-weight:900;font-size:18px;padding:0 16px}.go:hover{background:#F2A448}.go:disabled{background:#4A5058;color:#B4BAC3;cursor:default}
+.link{background:none;border:0;min-height:44px;text-decoration:underline;color:var(--gray);text-underline-offset:3px}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
+.meter{font-weight:700;font-size:15px}.meter div{height:14px;border-radius:7px;background:#4A5058;overflow:hidden;margin:4px 0 12px}.meter div i{display:block;height:100%;width:0;background:#fff;border-radius:7px}.meter div i.hot{background:#F0704E}.meter .p i{background:var(--o)}
+#pad{position:relative;width:150px;height:150px;border-radius:20px;background:var(--deep);border:2px solid var(--line);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#pad i{position:absolute;left:47px;top:47px;width:52px;height:52px;border-radius:50%;background:var(--o);pointer-events:none}
+#pad span{position:absolute;font-size:13px;color:var(--gray);left:0;right:0;text-align:center;top:6px;pointer-events:none}
+.pass{border-radius:14px;background:#fff;color:var(--ink);padding:18px 20px;border-top:10px solid var(--o)}
+.pass h2{font-size:26px;font-weight:900;line-height:1.25}.pass dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.pass dt{color:#5B626C}.pass dd{margin:0;font-weight:700}
+.pass p{margin-top:12px;font-size:15px}
+#info{position:fixed;inset:0;margin:auto;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:14px;padding:22px;background:#fff;color:var(--ink);overflow-y:auto}
+#info::backdrop{background:#0009}#info h2{font-size:24px;font-weight:900}#info h3{font-size:17px;margin:18px 0 4px}#info ul{margin:0;padding-left:1.3em}#info a{color:#A85A12}#info .go{margin-top:18px;width:100%}
+@media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#panel{height:auto;max-height:56dvh}.head{left:14px;right:14px;top:10px}h1{font-size:21px}#body{padding:12px 16px 6px}#go{padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+.talk{grid-template-columns:68px minmax(0,1fr);gap:12px}.talk canvas{width:68px;height:68px}.talk p{font-size:16px;line-height:1.5}#ctrl{margin-top:12px;gap:8px}#steps{padding:4px 10px 0}.opt{min-height:48px;padding:6px 10px}}
+@media(max-width:860px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:1fr}#panel{height:100%;max-height:none}}
+@media(prefers-reduced-motion:reduce){#num.hit{animation-duration:.8s;transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"../lib/three.js","three/addons/environments/RoomEnvironment.js":"../lib/RoomEnvironment.js","three/addons/controls/OrbitControls.js":"../lib/OrbitControls.js"}}</script>
+</head><body>
+<div id="app">
+<section id="stage" aria-label="鑽床 3D 舞台">
+<div id="wait">正在把鑽床搬上桌…</div>
+<div id="pins"></div><div id="num" aria-hidden="true"></div>
+<div class="head"><h1>鑽床安全任務</h1><button class="icon" id="snd" aria-pressed="false">聲音：關</button></div>
+</section>
+<section id="panel"><nav id="steps" aria-label="關卡"></nav>
+<div id="body"><div class="talk" id="talk"><canvas id="av" width="184" height="184"></canvas><div aria-live="polite"><b id="who"></b><p id="txt"></p></div></div><div id="ctrl"></div></div>
+<div id="go"></div></section>
+</div>
+<dialog id="info" aria-labelledby="ih">
+<h2 id="ih">給老師：內容來源與待確認</h2>
+<p>這是試玩版，給學生使用前請老師先看過。它是課前練習，通過不代表可以自己操作機器。</p>
+<h3>照 TB131 官方手冊寫的</h3>
+<ul><li>戴護目鏡、包好長髮、不穿寬鬆衣服和戴飾品；操作中不戴棉手套這類會被捲入的手套</li><li>開機前拿下夾頭鑰匙；材料用虎鉗或夾具固定；插電前確認開關在 0；換鑽頭前關開關、拔插頭</li><li>手和臉不靠近鑽頭和鑽屑；不硬壓；不讓機器自己轉著就離開；剛用完的鑽頭和鑽屑很燙</li><li>機器怪怪的或有異常聲音，馬上關開關、停止使用</li></ul>
+<p>來源：<a href="https://www.makita.co.jp/product/files/TB131.pdf" target="_blank" rel="noopener">TB131 官方日文手冊</a>，第 2 到 15 頁。</p>
+<h3>請先確認電源</h3>
+<ul><li>手冊標示單相 100 V，並警告電壓超過標示時，轉速會異常變快，可能造成受傷。請對照機身銘牌和教室插座的電壓。</li><li>手冊要求一定要接地。接地線從插頭側邊接出，要夾在接地端子上。</li></ul>
+<h3>沒有虎鉗的時候</h3>
+<ul><li>TB131 手冊寫：用夾具或虎鉗固定材料，比用手拿安全。所以沒有虎鉗時，網頁教用兩個夾具夾在工作台上。</li><li>墊板、夾不住就不鑽，參考別的資料：<a href="https://www.osha.gov/sites/default/files/2021-04/Drill%20Press%20-%20Trainer%20Script.pdf" target="_blank" rel="noopener">美國 OSHA 鑽床訓練教材</a>（材料一定要夾在工作台上，不然會轉起來傷人）、<a href="https://www.manualslib.com/manual/1136255/Ridgid-Dp1550.html?page=31" target="_blank" rel="noopener">Ridgid 鑽床手冊</a>（下面要墊木板；小到夾不住的要用虎鉗）。</li><li>長木板也可以讓一端靠在立柱左側來擋住旋轉，網頁沒有做這種方法。</li></ul>
+<h3>一般安全原則，手冊沒有逐條寫</h3>
+<ul><li>鑽一段就抬起來退鑽屑；木板被帶著轉時不伸手抓；等鑽頭停了才拔插頭；用刷子清鑽屑；出狀況告訴老師</li></ul>
+<h3>機型資料</h3>
+<ul><li>鑽孔能力：鐵工 13 mm、木工 24 mm；主軸最多往下 52 mm；檯面 160×155 mm；重 20 kg</li><li>轉速有五段，要打開皮帶蓋換皮帶。60 Hz 時約 690 到 3,200 轉，鑽頭越粗要越慢。網頁沒有做換皮帶，建議由老師處理。</li><li>虎鉗是另購品。沒有虎鉗時，網頁教用教室現有的 C 型夾或 F 型夾固定。請先試夾一次，確認開口夠大，也不會擋到夾頭。</li></ul>
+<h3>模型</h3>
+<ul><li>外形和開關位置照手冊第 9 到 14 頁的圖畫。手冊是黑白的，顏色是猜的；沒標尺寸的零件大小是估的。</li></ul>
+<h3>需要老師補充</h3>
+<ul><li>學生可以自己操作到哪一步、換鑽頭和換皮帶由誰做、受傷時找誰</li></ul>
+<button class="go" id="close">關閉</button>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>

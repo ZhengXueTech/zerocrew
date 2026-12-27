@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>尺規畫線任務</title>
+<meta name="description" content="尺規畫線的 3D 互動教學。太空人小零和阿Z 帶學生在木板上畫一個吊牌：找基準邊、用直尺量尺寸、用直角規畫垂直線、用圓規畫圓弧，再照著工作線決定先鑽洞、鋸線外、磨到線，最後做小考並拿到通過卡。手機和電腦都能玩，淺灰舞台配炭灰面板與金橘色。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#24282E;--deep:#1B1F24;--line:#4A515C;--gray:#B4BAC3;--o:#E8922E;--stage:#E6E9EE}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+#app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 440px}
+#stage{position:relative;background:var(--stage);color:var(--ink);overflow:hidden}
+#stage canvas{display:block;position:absolute;inset:0;touch-action:none}
+.head{position:absolute;left:20px;right:20px;top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;pointer-events:none}
+.head>*{pointer-events:auto}
+h1{background:#E6E9EED9;border-radius:8px;padding:2px 10px;margin-left:-10px;font-size:28px;font-weight:900;line-height:1.2}
+.icon{flex:none;min-width:44px;height:44px;padding:0 12px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;padding:20px}
+#num{position:absolute;inset:0;display:grid;place-content:center;font:900 min(44vh,44vw)/1 "Big Shoulders Stencil Display",sans-serif;color:var(--o);opacity:0;pointer-events:none}
+#num.hit{animation:n .8s ease-out}@keyframes n{0%{opacity:0;transform:scale(1.5)}25%{opacity:.85}100%{opacity:0;transform:scale(.8)}}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--ink);background:var(--o);color:#1B1F24;font-weight:700;white-space:nowrap}
+.tagline{position:absolute;left:0;top:0;padding:4px 12px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;white-space:nowrap;pointer-events:none}
+.tagline::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:var(--ink)}
+.tagline.flat::after{display:none}
+#panel{display:flex;flex-direction:column;background:var(--ink);height:100%;overflow:hidden}
+#steps{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px 14px 0}
+#steps button{border:0;background:none;padding:0 0 6px;min-height:44px;font-size:13px;color:var(--gray);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;align-items:stretch;text-align:center;white-space:nowrap}
+#steps i{height:7px;border-radius:4px;background:#4A5058}
+#steps .ok i{background:var(--o);box-shadow:0 0 10px #E8922E99}#steps [aria-current]{color:#fff;font-weight:700}#steps [aria-current]:not(.ok) i{background:#fff}
+#body{flex:1;overflow-y:auto;padding:16px 20px 12px;overscroll-behavior:contain}
+.talk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.talk canvas{width:92px;height:92px;border-radius:12px;background:var(--stage)}
+.talk b{display:block;color:var(--o);line-height:1.3;margin-bottom:2px}.talk p{font-size:17px}
+.talk.bad canvas{background:#F0C9BE}.talk.good canvas{background:#F6DDBB}
+#ctrl{margin-top:16px;display:grid;gap:10px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts.one{grid-template-columns:1fr}
+.opt{min-height:52px;padding:8px 12px;border:1px solid #6A727D;border-radius:8px;background:none;text-align:left;line-height:1.35;font-weight:700}
+.opt small{display:block;font-size:14px;font-weight:400;color:var(--gray)}
+.opt:hover{background:#2F353D}.opt[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}.opt[aria-pressed=true] small{color:#4A515C}
+.opt:disabled{opacity:.5;cursor:default}
+.opt.right{border-color:var(--o);box-shadow:inset 0 0 0 1px var(--o)}
+label.sl{display:grid;gap:4px;font-weight:700}label.sl small{font-weight:400;color:var(--gray);font-size:14px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
+#go{flex:none;padding:10px 20px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.go{min-height:52px;border:0;border-radius:10px;background:var(--o);color:#1B1F24;font-weight:900;font-size:18px;padding:0 16px}.go:hover{background:#F2A448}.go:disabled{background:#4A5058;color:#B4BAC3;cursor:default}
+.link{background:none;border:0;min-height:44px;text-decoration:underline;color:var(--gray);text-underline-offset:3px}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
+.meter{font-weight:700;font-size:15px}.meter div{height:14px;border-radius:7px;background:#4A5058;overflow:hidden;margin:4px 0 12px}.meter div i{display:block;height:100%;width:0;background:#fff;border-radius:7px}.meter div i.hot{background:#F0704E}.meter .p i{background:var(--o)}
+#pad{position:relative;width:150px;height:150px;border-radius:20px;background:var(--deep);border:2px solid var(--line);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#pad i{position:absolute;left:47px;top:47px;width:52px;height:52px;border-radius:50%;background:var(--o);pointer-events:none}
+#pad span{position:absolute;font-size:13px;color:var(--gray);left:0;right:0;text-align:center;top:6px;pointer-events:none}
+#loupe{position:absolute;left:16px;bottom:16px;width:170px;height:170px;border:3px solid var(--o);border-radius:4px;pointer-events:none}#loupe span{position:absolute;left:-3px;bottom:100%;background:var(--o);color:#1B1F24;font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px 4px 0 0}#loupe.tip::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#E0402A;box-shadow:0 0 0 2px #fff}#stage.drag canvas{cursor:grab}
+.nudge{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.nudge .opt{text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}.tip{font-size:15px;color:var(--gray)}
+.pass{border-radius:14px;background:#fff;color:var(--ink);padding:18px 20px;border-top:10px solid var(--o)}
+.pass h2{font-size:26px;font-weight:900;line-height:1.25}.pass dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.pass dt{color:#5B626C}.pass dd{margin:0;font-weight:700}
+.pass p{margin-top:12px;font-size:15px}
+#info{position:fixed;inset:0;margin:auto;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:14px;padding:22px;background:#fff;color:var(--ink);overflow-y:auto}
+#info::backdrop{background:#0009}#info h2{font-size:24px;font-weight:900}#info h3{font-size:17px;margin:18px 0 4px}#info ul{margin:0;padding-left:1.3em}#info a{color:#A85A12}#info .go{margin-top:18px;width:100%}
+@media(max-width:860px){#loupe{width:112px;height:112px;left:10px;bottom:10px}#app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#panel{height:auto;max-height:56dvh}.head{left:14px;right:14px;top:10px}h1{font-size:21px}#body{padding:12px 16px 6px}#go{padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+.talk{grid-template-columns:68px minmax(0,1fr);gap:12px}.talk canvas{width:68px;height:68px}.talk p{font-size:16px;line-height:1.5}#ctrl{margin-top:12px;gap:8px}#steps{padding:4px 10px 0}.opt{min-height:48px;padding:6px 10px}}
+@media(max-width:860px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:1fr}#panel{height:100%;max-height:none}}
+@media(prefers-reduced-motion:reduce){#num.hit{animation-duration:.8s;transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"../lib/three.js","three/addons/environments/RoomEnvironment.js":"../lib/RoomEnvironment.js","three/addons/controls/OrbitControls.js":"../lib/OrbitControls.js"}}</script>
+</head><body>
+<div id="app">
+<section id="stage" aria-label="畫線工作台 3D 舞台">
+<div id="wait">正在把工具擺上桌…</div>
+<div id="pins"></div><div id="loupe" hidden><span>放大鏡</span></div><div id="num" aria-hidden="true"></div>
+<div class="head"><h1>尺規畫線任務</h1><button class="icon" id="snd" aria-pressed="false">聲音：關</button></div>
+</section>
+<section id="panel"><nav id="steps" aria-label="關卡"></nav>
+<div id="body"><div class="talk" id="talk"><canvas id="av" width="184" height="184"></canvas><div aria-live="polite"><b id="who"></b><p id="txt"></p></div></div><div id="ctrl"></div></div>
+<div id="go"></div></section>
+</div>
+<dialog id="info" aria-labelledby="ih">
+<h2 id="ih">給老師：內容來源與待確認</h2>
+<p>這是試玩版，給學生使用前請老師先看過。它教的是畫線和加工的關係，實際畫線還是要拿真的工具練習。</p>
+<h3>這一課在教什麼</h3>
+<ul><li>從基準邊量起，用兩點畫直線、用直角規畫垂直線、用圓規畫圓弧、用十字找洞的中心</li><li>畫完要看得懂線：圓心給鑽床，外形線給線鋸機，最後用砂帶圓盤機磨到線</li><li>順序做成先鑽洞、再鋸外形、最後磨邊。鋸的時候留在線外大約 1 公釐</li></ul>
+<h3>有資料可以對照的</h3>
+<ul><li>先決定兩個基準面再量；直角規可以幫忙對齊；從廢料那一側下手，讓鋸子走在線的廢料側：<a href="https://knowledge.axminster.co.uk/the-dos-donts-of-measuring-marking/" target="_blank" rel="noopener">Axminster 量測與畫線要點</a>（英文）</li><li>加工前先畫記號；以板邊當基準，不平就先刨平；用直角規確認直角；金屬鑽孔前先打中心點，鑽頭才不會滑開：<a href="https://ja.wikibooks.org/wiki/%E4%B8%AD%E5%AD%A6%E6%A0%A1%E6%8A%80%E8%A1%93/%E6%9D%90%E6%96%99%E3%81%A8%E5%8A%A0%E5%B7%A5%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E6%8A%80%E8%A1%93%E3%82%92%E5%88%A9%E7%94%A8%E3%81%97%E3%81%9F%E8%A3%BD%E4%BD%9C%E5%93%81%E3%81%AE%E8%A8%AD%E8%A8%88%E3%83%BB%E8%A3%BD%E4%BD%9C" target="_blank" rel="noopener">日本中學技術科維基教科書</a>（日文）</li></ul>
+<h3>一般木工做法，沒有逐條找到出處</h3>
+<ul><li>鋸路大約 1 公釐、先鑽洞再鋸外形、眼睛在刻度正上方、鉛筆削尖輕輕畫、木板用錐子壓凹點</li><li>網頁裡鋸條沿著線走，是為了看清楚位置。真的線鋸機是鋸條不動、手推木板</li></ul>
+<h3>老師已確認（2026/12/27）</h3>
+<ul><li>工作線沒有特別固定的畫法；鋸的時候留 1 公釐；作品用吊牌（100×50 公釐、右邊半圓、一個直徑 10 公釐的洞）</li></ul>
+<h3>需要老師補充</h3>
+<ul><li>教室的直尺 0 前面有沒有空白、有沒有直角規、圓規和錐子</li></ul>
+<button class="go" id="close">關閉</button>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>
