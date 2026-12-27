@@ -67,6 +67,7 @@ body.embed .wrap{padding-top:4px}
 
 .lock{background:var(--charcoal-2);border:1px dashed var(--line);border-radius:16px;padding:28px;color:var(--gray-light)}
 .lock b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.who-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-6px 0 4px;font-size:13px}
 .news{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
 .news li{background:var(--charcoal-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 .news li.pin{border-color:var(--gold)}
@@ -80,6 +81,18 @@ a.lk:hover{border-color:var(--gold)}
 a.lk b{display:block;font-size:16.5px}
 a.lk small{display:block;color:var(--gray-light);font-size:13px;margin-top:2px}
 a.lk span{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold)}
+.lk{display:block;background:var(--charcoal-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink)}
+.lk b{display:block;font-size:16.5px}.lk small{display:block;color:var(--gray-light);font-size:13px;margin-top:2px}.lk span{display:inline-block;margin-top:10px;font-size:12px}
+.me{background:var(--charcoal-2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0 4px}
+.me h3{margin:0 0 10px;font-size:15px;color:var(--gray-light);letter-spacing:.08em}
+.me .gr{font-family:var(--f-num);font-weight:900;font-size:30px;color:var(--gold);margin-right:6px}
+.sk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sk span{font-size:13px;font-weight:700;border-radius:100px;padding:4px 12px;border:1px solid var(--line);color:var(--gray)}
+.sk span.on{border-color:var(--gold);color:var(--gold)}
+.lk.off{opacity:.55;cursor:default;border-style:dashed}
+.lk.off:hover{border-color:var(--line)}
+.lk.off span{color:var(--gray-light)}
+
 </style>
 </head>
 <body>
@@ -106,7 +119,16 @@ function lock(msg) {
 }
 function render(d) {
   if (!d || d.error) return lock(d && d.message);
-  let h = d.role ? '<div style="margin:-6px 0 4px"><span class="tag gold">目前身分：' + esc(d.role) + '</span></div>' : '';
+  let h = d.role ? '<div class="who-bar"><span class="tag gold">目前身分：' + esc(d.role) + '</span>' +
+    '</div>' : '';
+  if (d.me) {
+    const gname = ['', '', '', '', '', '', '', '七', '八', '九'][d.me.grade] || '';
+    const sk = d.me.skills || [];
+    h += '<div class="me"><h3>我的本事</h3>' + (gname ? '<span class="gr">' + gname + '</span>年級　' : '') +
+      '已取得 <b style="color:var(--gold)">' + sk.filter(x => x.have).length + '</b> / ' + sk.length + ' 項' +
+      '<div class="sk">' + sk.map(x => '<span class="' + (x.have ? 'on' : '') + '" title="' + esc(x.how ? '取得方式：' + x.how : '') + '">' +
+        (x.have ? '● ' : '○ ') + esc(x.name) + (x.type ? '・' + esc(x.type) : '') + '</span>').join('') + '</div></div>';
+  }
   if (d.news && d.news.length) {
     h += '<div class="grp"><h3>隊內公告</h3><ul class="news">' + d.news.map(n =>
       '<li class="' + (n.pinned ? 'pin' : '') + '"><div class="d">' + esc(n.date) + '</div><h4>' +
@@ -114,18 +136,46 @@ function render(d) {
       (n.body ? '<p>' + esc(n.body) + '</p>' : '') + '</li>').join('') + '</ul></div>';
   }
   (d.groups || []).forEach(g => {
-    const items = g.items.filter(i => safeUrl(i.url));
+    const items = g.items.filter(i => i.locked || safeUrl(i.url));
     if (!items.length) return;
     h += '<div class="grp"><h3>' + esc(g.name) + '</h3><div class="links">' + items.map(i =>
-      '<a class="lk" href="' + esc(i.url) + '"><b>' + esc(i.name) + '</b>' + (i.note ? '<small>' + esc(i.note) + '</small>' : '') +
-      '<span>' + esc(kind(i.url)) + ' →</span></a>').join('') + '</div></div>';
+      (i.locked
+        ? '<div class="lk off"><b>🔒 ' + esc(i.name) + '</b>' + (i.note ? '<small>' + esc(i.note) + '</small>' : '') + '<span>需要：' + esc(i.need.join('、')) + '</span></div>'
+        : '<a class="lk" href="' + esc(i.url) + '"><b>' + esc(i.name) + '</b>' + (i.note ? '<small>' + esc(i.note) + '</small>' : '') + '<span style="color:var(--gold)">' + esc(kind(i.url)) + ' →</span></a>')
+      ).join('') + '</div></div>';
   });
-  $('out').innerHTML = h || '<div class="lock"><b>目前沒有內容</b>到中控表「連結」把「用途」填上「隊內」，就會出現在這裡。</div>';
+  $('out').innerHTML = (h || '') + ((d.groups || []).length || (d.news || []).length ? '' : '<div class="lock"><b>目前沒有內容</b>到中控表「連結」把「用途」填上「隊內」，就會出現在這裡。</div>');
   blank();
 }
 const k = qs.get('k') || '';
-if (!api || !k) lock();
-else fetch(api + (api.includes('?') ? '&' : '?') + 'view=crew&k=' + encodeURIComponent(k)).then(r => r.json()).then(render).catch(() => lock('暫時讀不到資料，請稍後再試。'));
+let inFrame = false; try { inFrame = window.top !== window.self; } catch (e) { inFrame = true; }
+const cfgUrl = api + (api.includes('?') ? '&' : '?') + 'view=crewcfg';
+let formUrl = '';
+fetch(cfgUrl).then(r => r.json()).then(c => { formUrl = c.formUrl || ''; showAsk(); }).catch(() => {});
+
+/* 最下面的「索取專屬連結」提示（有表單網址才顯示） */
+function showAsk() {
+  if (!safeUrl(formUrl) || document.getElementById('ask')) return;
+  const box = document.createElement('p');
+  box.id = 'ask'; box.className = 'muted'; box.style.cssText = 'margin-top:22px;font-size:13px';
+  box.innerHTML = k ? '老師、家長請 <a href="' + esc(formUrl) + '" style="color:var(--gold)">用登記的信箱索取專屬連結 ↗</a>' : '';
+  if (box.innerHTML) { $('out').appendChild(box); blank(); }
+}
+function askOnly(msg) {
+  $('out').innerHTML = '<div class="lock"><b>用登記的信箱索取專屬連結</b>' + (msg ? esc(msg) + '<br>' : '') +
+    '填表單輸入你登記在隊內名單的信箱，系統會把專屬連結寄給你。<br><br>' +
+    (safeUrl(formUrl) ? '<a class="btn" href="' + esc(formUrl) + '">填表索取連結 ↗</a>' : '<span class="muted">（索取表單還沒設定，請洽何老師）</span>') + '</div>';
+  blank();
+}
+
+if (!api) lock();
+else if (k) {
+  fetch(api + (api.includes('?') ? '&' : '?') + 'view=crew&k=' + encodeURIComponent(k)).then(r => r.json())
+    .then(d => { if (d && d.error) return askOnly('這個連結已失效或停用。'); render(d); showAsk(); })
+    .catch(() => lock('暫時讀不到資料，請稍後再試。'));
+} else {
+  fetch(cfgUrl).then(r => r.json()).then(c => { formUrl = c.formUrl || ''; askOnly(); }).catch(() => askOnly());
+}
 </script>
 </body>
 </html>
