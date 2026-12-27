@@ -65,6 +65,12 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
 .talk{grid-template-columns:68px minmax(0,1fr);gap:12px}.talk canvas{width:68px;height:68px}.talk p{font-size:16px;line-height:1.5}#ctrl{margin-top:12px;gap:8px}#steps{padding:4px 10px 0}.opt{min-height:48px;padding:6px 10px}}
 @media(max-width:860px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:1fr}#panel{height:100%;max-height:none}}
 @media(prefers-reduced-motion:reduce){#num.hit{animation-duration:.8s;transform:none}}
+.back{display:flex;align-items:center;justify-content:center;white-space:pre;text-decoration:none}.head h1{margin:0 auto 0 0}
+.again{display:none;flex:none;margin:0 20px calc(14px + env(safe-area-inset-bottom));min-height:48px;align-items:center;justify-content:center;border:2px solid #6A727D;border-radius:10px;color:#fff;font-weight:700;text-decoration:none}
+#panel:has(.pass) .again{display:flex}#panel:has(.pass) #go{padding-bottom:10px}
+@media(max-width:860px){.head{gap:6px}.back{padding:0;font-size:20px}.back span{display:none}.again{margin-inline:16px}#panel:has(.pass){max-height:66dvh}}
+@media(max-width:860px) and (orientation:landscape){#panel:has(.pass){max-height:none}}
+#contact{display:none;margin-top:12px;flex-direction:column;align-items:center;font-size:14px;color:var(--gray)}#body:has(.link) #contact:not([hidden]){display:flex}#contact a{display:inline-flex;align-items:center;min-height:36px;color:var(--o);overflow-wrap:anywhere}
 </style>
 <script type="importmap">{"imports":{"three":"../lib/three.js","three/addons/environments/RoomEnvironment.js":"../lib/RoomEnvironment.js","three/addons/controls/OrbitControls.js":"../lib/OrbitControls.js"}}</script>
 </head><body>
@@ -72,11 +78,11 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
 <section id="stage" aria-label="畫線工作台 3D 舞台">
 <div id="wait">正在把工具擺上桌…</div>
 <div id="pins"></div><div id="loupe" hidden><span>放大鏡</span></div><div id="num" aria-hidden="true"></div>
-<div class="head"><h1>尺規畫線任務</h1><button class="icon" id="snd" aria-pressed="false">聲音：關</button></div>
+<div class="head"><a class="icon back" href="../" aria-label="回任務選單">←<span> 任務選單</span></a><h1>尺規畫線任務</h1><button class="icon" id="snd" aria-pressed="false">聲音：關</button></div>
 </section>
 <section id="panel"><nav id="steps" aria-label="關卡"></nav>
-<div id="body"><div class="talk" id="talk"><canvas id="av" width="184" height="184"></canvas><div aria-live="polite"><b id="who"></b><p id="txt"></p></div></div><div id="ctrl"></div></div>
-<div id="go"></div></section>
+<div id="body"><div class="talk" id="talk"><canvas id="av" width="184" height="184"></canvas><div aria-live="polite"><b id="who"></b><p id="txt"></p></div></div><div id="ctrl"></div><p id="contact" hidden></p></div>
+<div id="go"></div><a class="again" href="../">← 回任務選單，選下一個</a></section>
 </div>
 <dialog id="info" aria-labelledby="ih">
 <h2 id="ih">給老師：內容來源與待確認</h2>
@@ -88,10 +94,20 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
 <h3>一般木工做法，沒有逐條找到出處</h3>
 <ul><li>鋸路大約 1 公釐、先鑽洞再鋸外形、眼睛在刻度正上方、鉛筆削尖輕輕畫、木板用錐子壓凹點</li><li>網頁裡鋸條沿著線走，是為了看清楚位置。真的線鋸機是鋸條不動、手推木板</li></ul>
 <h3>老師已確認（2026/12/27）</h3>
-<ul><li>工作線沒有特別固定的畫法；鋸的時候留 1 公釐；作品用吊牌（100×50 公釐、右邊半圓、一個直徑 10 公釐的洞）</li></ul>
+<ul><li>工作線沒有特別固定的畫法；鋸的時候留 1 公釐；作品用吊牌（100×50 公釐、右邊半圓、一個直徑 10 公釐的洞）；教室有直角規、圓規和錐子</li></ul>
 <h3>需要老師補充</h3>
-<ul><li>教室的直尺 0 前面有沒有空白、有沒有直角規、圓規和錐子</li></ul>
+<ul><li>教室的直尺 0 前面有沒有空白。網頁裡的尺有 5 公釐空白</li></ul>
 <button class="go" id="close">關閉</button>
 </dialog>
+<script src="../../config.js"></script>
+<script>
+// 聯絡資料讀社團首頁的 config.js，只在開場畫面顯示；讀不到就不顯示。
+{
+  const c = typeof SITE == 'undefined' ? {} : SITE.contact || {}, box = document.getElementById('contact');
+  if (c.tel) { const s = document.createElement('span'); s.textContent = c.tel; box.append(s); }
+  for (const m of [].concat(c.mail || []).filter(Boolean)) { const a = document.createElement('a'); a.href = 'mailto:' + m; a.textContent = m; box.append(a); }
+  box.hidden = !box.childNodes.length;
+}
+</script>
 <script type="module" src="app.js"></script>
 </body></html>
