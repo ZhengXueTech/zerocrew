@@ -71,7 +71,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
 #panel:has(.pass) .again{display:flex}#panel:has(.pass) #go{padding-bottom:10px}
 @media(max-width:860px){.head{gap:6px}.back{padding:0;font-size:20px}.back span{display:none}.again{margin-inline:16px}#panel:has(.pass){max-height:66dvh}}
 @media(max-width:860px) and (orientation:landscape){#panel:has(.pass){max-height:none}}
-#contact{display:none;margin-top:12px;flex-direction:column;align-items:center;font-size:14px;color:var(--gray)}#body:has(.link) #contact:not([hidden]){display:flex}#contact a{display:inline-flex;align-items:center;min-height:36px;color:var(--o);overflow-wrap:anywhere}
+.credit{display:none;margin-top:12px;text-align:center;font-size:14px;color:#fff}.credit span{display:inline-block}#body:has(.link) .credit{display:block}
+#contact{display:none;margin-top:4px;flex-direction:column;align-items:center;font-size:14px;color:var(--gray)}#body:has(.link) #contact:not([hidden]){display:flex}#contact a{display:inline-flex;align-items:center;min-height:36px;color:var(--o);overflow-wrap:anywhere}
 </style>
 <script type="importmap">{"imports":{"three":"../lib/three.js","three/addons/environments/RoomEnvironment.js":"../lib/RoomEnvironment.js","three/addons/controls/OrbitControls.js":"../lib/OrbitControls.js"}}</script>
 </head><body>
@@ -82,7 +83,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
 <div class="head"><a class="icon back" href="../" aria-label="回任務選單">←<span> 任務選單</span></a><h1>手工具安全任務</h1><button class="icon" id="snd" aria-pressed="false">聲音：關</button></div>
 </section>
 <section id="panel"><nav id="steps" aria-label="關卡"></nav>
-<div id="body"><div class="talk" id="talk"><canvas id="av" width="184" height="184"></canvas><div aria-live="polite"><b id="who"></b><p id="txt"></p></div></div><div id="ctrl"></div><p id="contact" hidden></p></div>
+<div id="body"><div class="talk" id="talk"><canvas id="av" width="184" height="184"></canvas><div aria-live="polite"><b id="who"></b><p id="txt"></p></div></div><div id="ctrl"></div><p class="credit"><span>開發：何政學（新北市立中正國中）</span></p><p id="contact" hidden></p></div>
 <div id="go"></div><a class="again" href="../">← 回任務選單，選下一個</a></section>
 </div>
 <dialog id="info" aria-labelledby="ih">

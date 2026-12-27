@@ -43,6 +43,7 @@ dialog .q{height:min(90vh,52vw);aspect-ratio:1}.q svg{display:block;width:100%;h
 @media(max-width:699px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:8px;padding-block:14px}header p{font-size:16px;margin-top:8px}header button{display:none}.brand{padding-top:10px}.brand b{font-size:20px}h2{margin-top:20px;font-size:20px}.g{gap:10px}.t{padding:10px 12px 12px}h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.pic img{transition:none}}
 .brand{padding-block:8px 0}.home{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-left:-8px;padding:4px 14px 4px 8px;border-radius:10px;color:var(--ink);text-decoration:none;letter-spacing:0}.home svg{height:40px;width:auto;flex:none}.home b{display:block}.home small{display:block;font-size:13px;line-height:1.3;font-weight:700;margin-top:3px;text-decoration:underline;text-underline-offset:3px}.home:hover{background:#fff}.home:active{background:var(--o)}
+.credit{font-size:14px;color:#fff}.credit span{display:inline-block}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}#contact:not([hidden]){display:flex;flex-direction:column;font-size:14px;text-align:right}#contact a{display:inline-flex;align-items:center;justify-content:flex-end;min-height:32px;color:var(--o);overflow-wrap:anywhere}
 @media(max-width:699px){.brand{padding-top:4px}#contact:not([hidden]){text-align:left}#contact a{justify-content:flex-start;min-height:44px}.home svg{height:36px}}
 </style></head><body>
@@ -56,7 +57,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}#
 <h2>基本功</h2><div class="g basic" id="basic"></div>
 <h2>機器</h2><div class="g mach" id="mach"></div>
 </main>
-<footer class="in"><p>玩過任務，還是要等老師說可以，才能動手操作。</p><p id="contact" hidden></p></footer>
+<footer class="in"><p>玩過任務，還是要等老師說可以，才能動手操作。</p><p class="credit"><span>開發：何政學（新北市立中正國中）</span></p><p id="contact" hidden></p></footer>
 <script src="../config.js"></script>
 <dialog id="qr" aria-label="入口頁 QR code"><div class="q" id="code" role="img" aria-label="科技教室安全任務入口頁的 QR code"></div><div class="side"><span class="dz">ZERO CREW</span><img src="img/fly.webp" alt=""><div class="cnt" aria-hidden="true"><i>3</i><i>2</i><i>1</i></div><strong>先過關，<br>再開機。</strong><p>掃 QR code，選一個任務</p><button id="shut" type="button">關閉</button></div></dialog>
 <script type="module">
