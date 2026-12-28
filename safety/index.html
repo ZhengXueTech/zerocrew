@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>科技教室安全任務</title>
-<meta name="description" content="科技教室安全互動教學的入口頁。學生掃 QR code 進來，從六個 3D 教學裡選一個：尺規畫線、手工具、線鋸機、鑽床、砂帶圓盤機、3D 列印機。老師可以按按鈕把 QR code 放大投影。炭灰底、淺灰圖卡、金橘色，有太空人小零和阿Z。">
+<meta name="description" content="科技教室安全互動教學的入口頁。學生掃 QR code 進來，從七個 3D 教學裡選一個：尺規畫線、手工具、組裝工具、線鋸機、鑽床、砂帶圓盤機、3D 列印機。老師可以按按鈕把 QR code 放大投影。炭灰底、淺灰圖卡、金橘色，有太空人小零和阿Z。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
@@ -39,7 +39,8 @@ dialog .q{height:min(90vh,52vw);aspect-ratio:1}.q svg{display:block;width:100%;h
 .dz{color:var(--o);font-size:34px}.cnt{display:flex;gap:18px;font:900 clamp(40px,6vw,84px)/1 "Big Shoulders Stencil Display",sans-serif;margin-top:auto;color:#fff}.cnt i{font-style:normal}.cnt i:nth-child(1){color:#4A515C}.cnt i:nth-child(2){color:#7A808A}
 .side strong{font-size:clamp(32px,5vw,76px);font-weight:900;line-height:1.18;margin-top:10px}.side p{font-size:clamp(17px,1.9vw,28px);margin:10px 0 24px}.side img{position:absolute;right:0;top:0;height:42%;width:auto}
 .side button{align-self:start;background:none;color:#fff;border-color:#6A727D}
-@media(min-width:900px){.basic{grid-template-columns:repeat(2,minmax(0,1fr))}.basic a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.basic .t{display:grid;align-content:center;padding:20px}.basic .pic{display:grid;align-items:center}.mach{grid-template-columns:repeat(4,minmax(0,1fr))}.basic h3{font-size:26px}.basic p{font-size:17px}}
+@media(min-width:900px){.basic{grid-template-columns:repeat(3,minmax(0,1fr))}.mach{grid-template-columns:repeat(4,minmax(0,1fr))}.basic h3{font-size:24px}.basic p{font-size:17px}}
+@media(max-width:899px){.basic a:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.basic a:nth-child(3) .t{display:grid;align-content:center}}
 @media(max-width:699px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:8px;padding-block:14px}header p{font-size:16px;margin-top:8px}header button{display:none}.brand{padding-top:10px}.brand b{font-size:20px}h2{margin-top:20px;font-size:20px}.g{gap:10px}.t{padding:10px 12px 12px}h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.pic img{transition:none}}
 .brand{padding-block:8px 0}.home{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-left:-8px;padding:4px 14px 4px 8px;border-radius:10px;color:var(--ink);text-decoration:none;letter-spacing:0}.home svg{height:40px;width:auto;flex:none}.home b{display:block}.home small{display:block;font-size:13px;line-height:1.3;font-weight:700;margin-top:3px;text-decoration:underline;text-underline-offset:3px}.home:hover{background:#fff}.home:active{background:var(--o)}
@@ -67,6 +68,7 @@ const card = ([id, name, text]) => `<a href="${id}/index.html"><div class="pic">
 document.getElementById('basic').innerHTML = [
   ['marking', '尺規畫線', '量尺寸、畫工作線，再照線加工'],
   ['handtools', '手工具', '圍裙、美工刀、手鋸、熱熔膠槍、電烙鐵'],
+  ['assembly', '組裝工具', '起子、鎚子、鉗子、六角板手'],
 ].map(card).join('');
 document.getElementById('mach').innerHTML = [
   ['scrollsaw', '線鋸機', '推木板，切出曲線'],

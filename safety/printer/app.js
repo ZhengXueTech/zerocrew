@@ -53,9 +53,10 @@ hands.rotation.y = -Math.PI / 2;
 let sweep = null, mode = '', pad = 0, bend = null, hp = 'out', goalP = 1, speed = 0, onDone = null, spag = false;
 const hv = [[-1, 2, 5], [1, 2, 5]];
 /* 手：plate 是兩手捏住板子左右兩邊，板子彎的時候跟著往下轉；in 是把手伸進機器（錯的示範，只有右手） */
+const tilt = new T.Quaternion(), AZ = new T.Vector3(0, 0, 1), SLOPE = .74; // SLOPE：板子邊緣到指尖這一段的平均斜度，用邊緣的斜度指尖會穿出板面
 function poseHands(e) {
-  const b = bend?.b || 0, p = m.plate.position, hold = hp == 'plate', tg = hold ? [-1, 1].map(k => [k * (1.27 - b * .12), p.y - .02 - b * .68, p.z + .35]) : [null, [.3, 2.55, 1.15]];
-  hands.children.forEach((h, i) => { h.visible = !!tg[i]; if (!tg[i]) return; const k = i ? -1 : 1; for (let j = 0; j < 3; j++) hv[i][j] = lerp(hv[i][j], tg[i][j], e); const [x, y, z] = hv[i]; h.pose(hold ? 'pinch' : 'flat'); h.position.set(z, y, -x); h.rotation.set(hold ? k * Math.atan(.98 * b) : 0, hold ? -k * .8 : 0, 0); h.aim(hold ? V(.9, -.12, k * .42) : V(.8, -.32, -.55)); });
+  const b = bend?.b || 0, p = m.plate.position, hold = hp == 'plate', tg = hold ? [-1, 1].map(k => [k * (1.27 - b * .12), p.y - .025 - b * .68 - .35 * Math.sin(m.plate.rotation.x), p.z + .35]) : [null, [.3, 2.55, 1.15]];
+  hands.children.forEach((h, i) => { h.visible = !!tg[i]; if (!tg[i]) return; const k = i ? -1 : 1; for (let j = 0; j < 3; j++) hv[i][j] = lerp(hv[i][j], tg[i][j], e); const [x, y, z] = hv[i]; h.pose(hold ? 'pinch' : 'flat'); h.position.set(z, y, -x); h.rotation.set(hold ? k * Math.atan(SLOPE * b) : 0, hold ? -k * .8 : 0, 0); if (hold) h.quaternion.premultiply(tilt.setFromAxisAngle(AZ, -m.plate.rotation.x)); h.aim(hold ? V(.9, -.12, k * .42) : V(.8, -.32, -.55)); });
 }
 
 /* 常用鏡頭 */
