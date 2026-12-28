@@ -97,7 +97,7 @@ const m = makeTools(), S = m.S, A = m.all, D = [.12, 1, .85]; let knob = null, g
 const at = (x, y, z, w, h, d = D) => look(V(x, TY + y, z), w, h, d), anim = (sec, f, done) => anims.push({ t: 0, sec, f, done }), ease = k => k * k * (3 - 2 * k);
 const ask = (list, next, show) => ctrl(opts(list.map(([t, ok, why, k]) => btn(t, () => { show?.(k); if (!ok) return bad(why); ctrl(); good('c', why); next(); })), true));
 /* 左手（平放壓著），模型在 tools.js 的 flatHand */
-const hp = V(0, 0, 0), palm = (x, y, z, snap) => { if (!m.left.visible) snap = true; m.left.visible = true; hp.set(x, y, z); if (snap) m.left.position.copy(hp); };
+const hp = V(0, 0, 0), palm = (x, y, z, snap, press = false) => { m.left.flat.visible = !press; m.left.press.visible = press; if (!m.left.visible) snap = true; m.left.visible = true; hp.set(x, y, z); if (snap) m.left.position.copy(hp); };
 /* 檢查清單：每一項點一下就改好（或弄壞），全部對了才能往下 */
 function checklist(items, next) {
   const draw = () => ctrl(opts(items.map(q => btn(q.name, () => { if (q.once && q.ok) return; q.ok = !q.ok; q.set(q.ok); q.cam?.(); if (q.ok && q.say) say('c', 'happy', q.say, 'good'); beep(q.ok ? 700 : 300); draw(); }, q.ok ? q.good : q.wrong, q.ok))));
@@ -132,10 +132,10 @@ function tie(next) { say('c', 'normal', '該穿的都穿對了！圍裙還有兩
 
 /* ---------- 美工刀 ---------- */
 const flatKnife = on => { m.kIn.rotation.z = on ? -Math.PI / 2 : 0; };   // 平放在桌上的時候，看得到刀片的側面
-const knifeAt = (z, up = 0) => { flatKnife(false); m.lay(m.knife, LINE + .012, TY + .09 + up, z, 0, -.6); };
+const knifeAt = (z, up = 0) => { flatKnife(false); m.lay(m.knife, LINE + .014, TY + .09 + up, z, 0, -.6); };
 function cutter() {
   put('back'); m.ready(); m.show('steel', 'plastic', 'card', 'knife', 'mat'); m.lay(A.mat, 0, TY + .025, 0); m.cardAt(0, 0); m.cutLen = 0; m.cutCard(0); m.lay(A.steel, LINE, TY + .11, 0); m.lay(A.plastic, LINE, TY + .11, 0); flatKnife(true); m.lay(m.knife, 1.4, TY + .18, -.2, -.2); m.blade(1, true);
-  const ALL = () => at(.1, 0, 0, 4.4, 3.2); ALL(); say('a', 'normal', '我要沿著線，把厚紙板割開。先看看桌上，有三個地方要改。');
+  const ALL = () => at(.1, 0, 0, 4.4, 3.2), VIEW = () => at(.05, .1, .1, 3.5, 2.7, [-.48, 1, .6]); ALL(); say('a', 'normal', '我要沿著線，把厚紙板割開。先看看桌上，有三個地方要改。');
   checklist([
     { name: '桌面', ok: false, wrong: '直接在桌上割', good: '墊了切割墊', why: '沒有墊切割墊，桌子會割壞，紙板也會滑。', set: v => { A.mat.visible = v; }, cam: ALL },
     { name: '尺', ok: false, wrong: '塑膠尺', good: '鐵尺', why: '塑膠尺會被刀子削進去，刀子就會爬到手上。要用鐵尺。', set: v => { A.steel.visible = v; A.plastic.visible = !v; }, cam: ALL },
@@ -146,9 +146,9 @@ function cutter() {
     const read = el('small'), s = el('input', { type: 'range', min: 0, max: 8, step: 1, value: 0, id: 'len', ariaLabel: '刀片推出幾格' }), f = () => { n = +s.value; m.blade(n); read.textContent = n ? `推出 ${n} 格` : '刀片收在裡面'; beep(500 + n * 40, .04, .05); }; s.oninput = f; f(); ctrl(el('label', { className: 'sl' }, '刀片長度', s, read));
     go('這樣就好', () => { if (!n) return bad('刀片還在裡面，沒辦法割。'); if (n > 2) { crack(); return bad(`推出 ${n} 格太長了。刀片會彎、會斷，斷掉的碎片會彈到臉上。`); } ctrl(); good('c', '對，1 到 2 格就夠了。短短的，刀片不容易斷。'); go('壓住尺', where2); });
   }
-  function where2() { ALL(); go(); say('a', 'normal', '右手拿刀，左手要壓住尺。手要放在哪裡？'); knifeAt(-1.1); m.knife.fist.visible = true; ask(PRESS, () => go('開始割', cut), k => palm(k[0], TY + .21, k[1])); }
+  function where2() { VIEW(); go(); say('a', 'normal', '右手拿刀，左手要壓住尺。手要放在哪裡？'); knifeAt(-1.1); m.knife.fist.visible = true; ask(PRESS, () => go('開始割', cut), k => palm(k[0], TY + .1375, k[1], false, true)); }
   function cut() {
-    let z = -1.1, pass = 0, lock = false; at(.2, 0, .1, 3.9, 3); palm(-.2, TY + .21, 0); knifeAt(z); go(); say('a', 'focus', '刀子貼著尺，慢慢往自己的方向拉。輕輕割，紙板厚，要割三次。');
+    let z = -1.1, pass = 0, lock = false; VIEW(); palm(-.2, TY + .1375, 0, false, true); knifeAt(z); go(); say('a', 'focus', '刀子貼著尺，慢慢往自己的方向拉。輕輕割，紙板厚，要割三次。');
     const show = () => { fill('mP', (pass + (z + 1.1) / 2.2) / 3); }, begin = () => { watch(5, slip); drag(d => { if (lock || d <= 0) return; z = Math.min(1.1, z + d); speed.m += d; m.cutLen = pass ? 2.2 : z + 1.1; m.cutCard(pass * .5 + .3); knifeAt(z); show(); if (z >= 1.1) next(); }, [['往自己拉', 'ArrowDown', .07]], '按住畫面往下拖，或按住按鈕。鍵盤用向下鍵。', [el('div', { className: 'two' }, meter('速度', 'mS'), meter('割開多少', 'mP', 'p'))]); show(); };
     const next = () => { pass++; beep(880); if (pass == 3) { drop(); watch(0); ctrl(); return open(); } lock = true; anim(.5, k => { z = 1.1 - 2.2 * ease(k); knifeAt(z, Math.sin(k * Math.PI) * .5); }, () => { lock = false; z = -1.1; show(); }); say('a', 'happy', pass == 1 ? '第一次只有淺淺的線，這樣就對了。同一條線再割一次。' : '快割開了，最後一次也一樣輕。', 'good'); };
     const slip = () => { drop(); ctrl(); lock = true; crack(); const z0 = z; anim(.35, k => m.lay(m.knife, LINE - k * .22, TY + .15, z0 + k * .35, k * .35, -.5)); bad('太快、太用力，刀子滑出去了！刀子會爬過尺，割到壓尺的手。'); go('換一張紙板再試', () => { m.cutLen = 0; m.cutCard(0); cut(); }); };
@@ -165,14 +165,14 @@ function sawing() {
   let bump = 0; const still = () => { A.board.position.set(0, 0, 0); A.board.rotation.set(0, 0, 0); };
   ask(FIX, () => go('拿起鋸子', side), k => { m.left.visible = false; A.clamps.visible = k == 'clamp'; still(); if (k == 'hand') palm(-2.5, TY + .3, 1.35, true); if (k != 'clamp') { crack(); const id = ++bump; anim(.9, q => { if (id != bump) return; const s = Math.sin(q * Math.PI); A.board.rotation.y = -s * .1; A.board.position.set(-s * .1, s * .12, s * .25); }); } });
   function side() { go(); still(); m.flip(0); m.saw.position.set(-3, TY + .55, 1.1); m.saw.rotation.set(0, Math.PI / 2, 0); at(-1.7, .85, 1.1, 4.8, 2.4, [0, .12, 1]); say('c', 'normal', '雙面鋸有兩種鋸齒，一邊粗、一邊細。我們要橫著把木紋切斷，哪一邊朝下？'); ask(SIDE, () => go('對準線', begin), k => m.flip(k)); }
-  function begin() { go(); m.flip(0); m.saw.fist.visible = true; sawAt(-.3, 0, .02); CUT(); say('a', 'normal', '鋸子放在線的外側。第一下要怎麼開始？'); ask(START, () => { palm(-3.95, TY + .3, 1.4); m.sawn(.06); sawAt(-.3, .06); go('開始鋸', () => work(.06)); }, k => { if (k == 'under') { palm(CUTX, TY + .3, 1.75, true); return; } m.left.visible = false; if (k == 'jump') { crack(); anim(.7, q => sawAt(-.3 + q * .5, 0, Math.sin(q * Math.PI) * .45, CUTX + Math.sin(q * Math.PI) * .4), () => sawAt(-.3, 0, .02)); } }); }
+  function begin() { go(); m.flip(0); m.saw.fist.visible = true; sawAt(-.3, 0, .02); CUT(); say('a', 'normal', '鋸子放在線的外側。第一下要怎麼開始？'); ask(START, () => { palm(-4.1, TY + .3, 1.4); m.sawn(.06); sawAt(-.3, .06); go('開始鋸', () => work(.06)); }, k => { if (k == 'under') { palm(CUTX, TY + .3, 1.75, true); return; } m.left.visible = false; if (k == 'jump') { crack(); anim(.7, q => sawAt(-.3 + q * .5, 0, Math.sin(q * Math.PI) * .45, CUTX + Math.sin(q * Math.PI) * .4), () => sawAt(-.3, 0, .02)); } }); }
   function work(d0) {
-    let d = d0, p = -.3, end = d0 >= .8; go(); if (end) palm(-3.95, TY + .3, 1.4); else m.left.visible = false; CUT(); say(end ? 'c' : 'a', 'focus', end ? '左手扶好了。現在放輕、放慢，把最後一點鋸完。' : '木板有夾具夾著，左手離開。往回拉的時候用力，往前推的時候放鬆。');
+    let d = d0, p = -.3, end = d0 >= .8; go(); if (end) palm(-4.1, TY + .3, 1.4); else m.left.visible = false; CUT(); say(end ? 'c' : 'a', 'focus', end ? '左手扶好了。現在放輕、放慢，把最後一點鋸完。' : '木板有夾具夾著，左手離開。往回拉的時候用力，往前推的時候放鬆。');
     watch(end ? 4.5 : 9, () => { drop(); ctrl(); crack(); const p0 = p; if (end) { m.off.rotation.z = .3; m.off.position.y -= .1; bad('太快了！木板突然斷開，邊邊裂掉，鋸子也衝出去。最後一定要慢。'); } else { anim(.5, q => sawAt(p0 + q * .4, d, Math.sin(q * Math.PI) * .4, CUTX + q * .35)); bad('太快了，鋸子從溝裡跳出來！慢慢拉長長的一下，比快快鋸更省力。'); } go('重新對準，再鋸', () => { m.sawn(d); work(d0); }); });
     drag(z => { const n = clamp(p + z, -.85, .85); if (n == p) return; const dz = n - p; p = n; speed.m += Math.abs(dz); if (dz > 0) { d = Math.min(1, d + dz * .085); if (Math.random() < .6) m.spit(CUTX, TY + .12, 1.65); } sawAt(p, d); m.sawn(d); fill('mP', d); if (!end && d >= .8) { drop(); ctrl(); watch(0); return ending(); } if (d >= 1) { drop(); ctrl(); watch(0); off(); } }, [['往回拉', 'ArrowDown', .1], ['往前推', 'ArrowUp', -.1]], '按住畫面，上下來回拖。鍵盤用向下鍵拉、向上鍵推。', [el('div', { className: 'two' }, meter('速度', 'mS'), meter('鋸了多少', 'mP', 'p'))]); fill('mP', d);
   }
-  function ending() { say('a', 'wow', '只剩一點點就斷了！最後這一點，要怎麼鋸？'); ask(ENDING, () => { palm(-3.95, TY + .3, 1.4); go('慢慢鋸完', () => work(.8)); }); }
-  function off() { const f = m.off; anim(1, k => { f.position.set(CUTX - .475 - ease(k) * .3, TY + .1 - ease(k) * .05, 1.15 + ease(k) * .1); palm(-3.95 - ease(k) * .3, TY + .28, 1.4); }, () => { m.left.visible = false; m.saw.fist.visible = false; A.board.visible = A.clamps.visible = false; lay('mid'); at(.4, -.1, .6, 6, 4); good('a', '漂亮，沒有裂開！鋸子用完了，要放在哪裡？'); ask(PUTSAW, () => finish(3, 'a', '手鋸記三件事：先夾緊、先鋸一條淺溝、最後扶著慢慢鋸。'), lay); }); }
+  function ending() { say('a', 'wow', '只剩一點點就斷了！最後這一點，要怎麼鋸？'); ask(ENDING, () => { palm(-4.1, TY + .3, 1.4); go('慢慢鋸完', () => work(.8)); }); }
+  function off() { const f = m.off; anim(1, k => { f.position.set(CUTX - .475 - ease(k) * .3, TY + .1 - ease(k) * .05, 1.15 + ease(k) * .1); palm(-4.1 - ease(k) * .3, TY + .28, 1.4); }, () => { m.left.visible = false; m.saw.fist.visible = false; A.board.visible = A.clamps.visible = false; lay('mid'); at(.4, -.1, .6, 6, 4); good('a', '漂亮，沒有裂開！鋸子用完了，要放在哪裡？'); ask(PUTSAW, () => finish(3, 'a', '手鋸記三件事：先夾緊、先鋸一條淺溝、最後扶著慢慢鋸。'), lay); }); }
   function lay(k) { m.flip(0); m.sheath.visible = k == 'in'; m.sIn.rotation.z = Math.PI / 2; m.sIn.position.y = 0; if (k == 'leg') { m.saw.position.set(1.7, 1.02, 2.05); m.saw.rotation.set(Math.PI / 2 - .25, 0, 0); m.saw.rotation.x = -(Math.PI / 2 - .3); return; } m.saw.rotation.set(0, k == 'edge' ? 0 : Math.PI / 2, 0); m.saw.position.set(k == 'edge' ? 1.2 : -1, TY + .02, k == 'edge' ? 1.3 : 0); }
 }
 

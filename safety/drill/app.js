@@ -170,8 +170,8 @@ function tidy() {
 const LEFT_HAND = { vise: [DX, TT + .28, 1.42], hand: [DX + .5, WY + .08, .42], near: [DX + .74, WY + .08, .02], flat: [DX + .4, TT + BK + WT + .08, .55] }, HB = new T.Matrix4(), HU = V(0, 0, 0), HN = V(0, 0, 0);
 function poseHands(e) {
   const [L, Rh] = hands.children, tg = LEFT_HAND[hp], k = m.knob(), a = m.part.handle.rotation.z; L.visible = !!tg;
-  if (tg) { for (let j = 0; j < 3; j++) hv[0][j] = lerp(hv[0][j], tg[j], e); L.pose(hp == 'vise' ? 'grip' : 'flat').rotation.set(0, 0, hp == 'vise' ? Math.PI + .9 : 0); L.position.set(...hv[0]); L.aim(hp == 'vise' ? V(.88, .3, .4) : V(.55, .42, .75)); }
-  HU.set(Math.cos(a), Math.sin(a), 0); HN.set(-HU.y, HU.x, 0); Rh.pose('grip').quaternion.setFromRotationMatrix(HB.makeBasis(V(0, 0, -1), HN, HU)); Rh.rotateZ(.85); Rh.position.set(k.x, k.y, k.z); Rh.aim(V(.82, HU.y * .25, -.5));
+  if (tg) { for (let j = 0; j < 3; j++) hv[0][j] = lerp(hv[0][j], tg[j], e); L.pose(hp == 'vise' ? 'grip' : 'flat').rotation.set(0, 0, hp == 'vise' ? -1.2 : 0); L.position.set(...hv[0]); L.aim(hp == 'vise' ? V(.88, .3, .4) : V(.55, .42, .75)); }
+  HU.set(Math.cos(a), Math.sin(a), 0); HN.set(-HU.y, HU.x, 0); Rh.pose('grip').quaternion.setFromRotationMatrix(HB.makeBasis(V(0, 0, -1), HN, HU)); Rh.rotateZ(.1); Rh.position.set(k.x, k.y, k.z); Rh.aim(V(.8, .5, -.3));
 }
 
 /* ---------- 每一格畫面 ---------- */
