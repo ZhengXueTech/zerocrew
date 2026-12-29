@@ -17,5 +17,6 @@ const LINKS = {
   "prep":  "https://docs.google.com/forms/d/e/1FAIpQLScc6i1ZzCMqWxA8rgTb7a-sBrv24TKU4N-q3N92NSnWn1nnXw/viewform",   // 國小預備隊登記表（學校帳號；回覆勿共用）
   "lab": "https://zhengxuetech.github.io/Powertech-Lab/",   // PowerTech 研發站（模擬器、製作圖、齒輪盒教學）
   "home": "https://zhengxuetech.github.io/zerocrew/home.html",   // 社團首頁（Sites 首頁嵌入用）
+  "crew": "https://forms.gle/RqGu3TE9pMzcpXaM7",   // 隊內中心：索取專屬連結（學生、家長、老師都填這張）
   "openday": "https://zhengxuetech.github.io/zerocrew/events/openday-2026.html",   // 2026 Open Day 桌牌 QR；活動後可改指向報名頁
 };
