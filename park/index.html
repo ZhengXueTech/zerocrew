@@ -2,25 +2,28 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>Zero Crew 虛擬園區</title>
 <meta name="description" content="Zero Crew｜中正創客社的虛擬園區。用太空人分身逛榮譽館、任務區和發射台，也可以直接查比賽成績。">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="../icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261228">
 <script type="importmap">{"imports":{"three":"./lib/three.js","three/addons/environments/RoomEnvironment.js":"./lib/RoomEnvironment.js","three/addons/controls/OrbitControls.js":"./lib/OrbitControls.js"}}</script>
 </head><body>
 <main id="stage" aria-label="虛擬園區"><div id="wait">園區正在亮燈…</div><div id="num" aria-hidden="true"></div></main>
 <header>
-  <div class="t"><a class="home" href="../" aria-label="Zero Crew，回社團首頁"><svg aria-hidden="true" viewBox="0 0 200 310"><path fill="#7A808A" d="M36 170 8 236l32-16zM164 170l28 66-32-16z"/><rect x="34" y="20" width="132" height="220" rx="66" fill="none" stroke="#fff" stroke-width="24"/><path fill="#8A4F12" d="M76 86h64v18l-42 68h42v18H76v-18l42-68H76z"/><path fill="#E8922E" d="M68 78h64v18l-42 68h42v18H68v-18l42-68H68z"/><path fill="#E8922E" d="M76 256q24 60 48 0-24 20-48 0z"/></svg><span>回首頁</span></a><div><h1>Zero Crew 虛擬園區</h1><p>開發：何政學（新北市立中正國中）</p></div></div>
+  <div class="t"><a class="home" href="../" aria-label="Zero Crew，回社團首頁"><svg aria-hidden="true" viewBox="0 0 200 310"><path fill="#7A808A" d="M36 170 8 236l32-16zM164 170l28 66-32-16z"/><rect x="34" y="20" width="132" height="220" rx="66" fill="none" stroke="#fff" stroke-width="24"/><path fill="#8A4F12" d="M76 86h64v18l-42 68h42v18H76v-18l42-68H76z"/><path fill="#E8922E" d="M68 78h64v18l-42 68h42v18H68v-18l42-68H68z"/><path fill="#E8922E" d="M76 256q24 60 48 0-24 20-48 0z"/></svg><span>回首頁</span></a><div><h1>Zero Crew 虛擬園區</h1><p id="sub">開發：何政學（新北市立中正國中）</p></div></div>
   <div class="r">
+    <button class="btn" id="login">隊員登入</button>
     <button class="btn" id="dress">我的分身</button><button class="btn go" id="find">直接查資料</button>
   </div>
 </header>
+<div id="fade" aria-hidden="true"></div>
 <p id="say" role="status"></p>
 <button class="btn go" id="enter" hidden></button>
 <div id="pad" aria-label="移動搖桿"><i></i></div><button id="fly">噴射</button>
 <nav id="go" aria-label="帶我去"></nav>
 <aside id="panel" hidden aria-label="資料"><div class="top"><div class="tabs" id="tabs" role="tablist"></div><button id="x" aria-label="關閉，回園區">關閉</button></div><div id="pb"></div></aside>
 <script src="../config.js"></script>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=20261228"></script>
 </body></html>

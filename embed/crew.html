@@ -129,6 +129,9 @@ function render(d) {
       '<div class="sk">' + sk.map(x => '<span class="' + (x.have ? 'on' : '') + '" title="' + esc(x.how ? '取得方式：' + x.how : '') + '">' +
         (x.have ? '● ' : '○ ') + esc(x.name) + (x.type ? '・' + esc(x.type) : '') + '</span>').join('') + '</div></div>';
   }
+  if (d.me || (/^z[0-9a-f]{15}$/.test(k) && /^(老師|管理)$/.test(d.role))) {   // 個人專屬連結才能進虛擬園區
+    h += '<p style="margin:14px 0 4px"><a class="btn" id="park" target="_blank" rel="noopener" href="../park/#k=' + encodeURIComponent(k) + '">' + (d.me ? '進我的小艙' : '參觀隊員小艙') + '</a></p>';
+  }
   if (d.news && d.news.length) {
     h += '<div class="grp"><h3>隊內公告</h3><ul class="news">' + d.news.map(n =>
       '<li class="' + (n.pinned ? 'pin' : '') + '"><div class="d">' + esc(n.date) + '</div><h4>' +

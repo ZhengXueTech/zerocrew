@@ -1,7 +1,7 @@
-// 園區場景：地面、夜空、三個展館。只負責「長什麼樣子」和碰撞；走路與資料在 main.js。
+// 園區場景：地面、夜空、四個展館。只負責「長什麼樣子」和碰撞；走路與資料在 main.js。
 import * as T from 'three';
-import * as Z from './zzz-model.js';
-import * as D from './data.js';
+import * as Z from './zzz-model.js?v=20261228';
+import * as D from './data.js?v=20261228';
 const V = Z.V, M = Z.mats, RAD = 31;
 export const TC = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', ST = '"Big Shoulders Stencil Display","Arial Narrow",sans-serif';
 export const glowM = new T.MeshBasicMaterial({ color: '#FFB24D', toneMapped: false }), offM = Z.mat ? new T.MeshStandardMaterial({ color: '#4A5058', roughness: .7 }) : null;
@@ -15,11 +15,26 @@ export const fit = (q, t, max, size, font = TC, wt = 900) => { do q.font = `${wt
 const sign = (g, text, w, x, y, z) => { const h = w * .22; box(g, w + .2, h + .2, .2, darkM, x, y, z - .12); pic(g, w, h, canvasTex(1024, 225, q => { q.fillStyle = '#24282E'; q.fillRect(0, 0, 1024, 225); q.fillStyle = '#E8922E'; q.fillRect(0, 209, 1024, 16); q.fillStyle = '#fff'; q.textAlign = 'center'; fit(q, text, 940, 150); q.fillText(text, 512, 158); }), x, y, z); };
 export const label = (text, sub) => { const s = new T.Sprite(new T.SpriteMaterial({ map: canvasTex(512, 128, q => { q.font = '700 58px ' + TC; const w = Math.min(500, q.measureText(text).width + 64); q.fillStyle = '#181C21dd'; q.beginPath(); q.roundRect(256 - w / 2, 18, w, 92, 22); q.fill(); q.fillStyle = sub || '#fff'; q.textAlign = 'center'; q.fillText(text, 256, 85); }), depthWrite: false, toneMapped: false })); s.scale.set(3, .75, 1); return s; };
 
-/* ---------- 三個展館：位置、入口、資料分頁 ---------- */
+/* ---------- 作品模型（作品架和面板縮圖共用） ---------- */
+export function work(kind) {
+  const g = new T.Group();
+  if (kind == 'z') { const z = Z.layeredZ(1); z.position.y = .52; z.position.z = -.25; g.add(z); }
+  if (kind == 'stand') { box(g, 1, .1, .8, M.O, 0, .05, 0); const b = box(g, 1, 1.1, .08, M.W, 0, .55, -.15); b.rotation.x = -.3; box(g, 1, .16, .07, M.O, 0, .15, .3); const p = box(g, .5, .95, .07, M.D, 0, .62, .02); p.rotation.x = -.3; }
+  if (kind == 'gear') for (const [x, y, r, m, n] of [[-.3, .48, .42, M.O, 10], [.42, .8, .3, M.G, 7]]) { const k = new T.Group(); k.name = 'gear'; const c = mesh(k, new T.CylinderGeometry(r, r, .16, 32), m); c.rotation.x = Math.PI / 2; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, t = box(k, .13, .15, .16, m, Math.cos(a) * (r + .04), Math.sin(a) * (r + .04), 0); t.rotation.z = a - Math.PI / 2; } const h = mesh(k, new T.CylinderGeometry(.08, .08, .2, 16), M.W); h.rotation.x = Math.PI / 2; k.position.set(x, y + .05, 0); g.add(k); }
+  if (kind == 'gear') { box(g, 1.3, .08, .5, M.D, 0, .04, -.05); box(g, .12, .9, .08, M.D, .42, .45, -.16); }
+  if (kind == 'lamp') { mesh(g, new T.CylinderGeometry(.34, .38, .1, 32), M.D, 0, .05, 0); mesh(g, new T.CylinderGeometry(.04, .04, .7, 12), M.G, 0, .4, 0); mesh(g, new T.CylinderGeometry(.22, .46, .46, 32, 1, true), new T.MeshStandardMaterial({ color: '#F4F1EA', side: T.DoubleSide, emissive: '#FFB24D', emissiveIntensity: .45 }), 0, .86, 0); mesh(g, new T.SphereGeometry(.13, 16, 12), glowM, 0, .78, 0); }
+  if (kind == 'box') { const w = new T.MeshStandardMaterial({ color: '#D9A566', roughness: .8 }); box(g, 1.1, .08, .8, w, 0, .04, 0); for (const s of [-1, 1]) { box(g, 1.1, .5, .07, w, 0, .27, s * .37); box(g, .07, .5, .8, w, s * .52, .27, 0); } box(g, .06, .44, .7, w, 0, .25, 0); box(g, .3, .3, .3, M.O, -.26, .3, 0).rotation.y = .4; mesh(g, new T.CylinderGeometry(.13, .13, .5, 20), M.G, .25, .33, 0); }
+  if (kind == 'bridge') { box(g, 1.7, .08, .5, M.W, 0, .4, 0); for (const z of [-.22, .22]) { box(g, 1.7, .07, .07, M.O, 0, .95, z); for (let i = 0; i < 6; i++) { const b = box(g, .06, .66, .06, M.O, -.7 + i * .28, .68, z); b.rotation.z = i % 2 ? .45 : -.45; } } for (const s of [-1, 1]) box(g, .2, .4, .5, M.D, s * .75, .2, 0); }
+  return g;
+}
+
+/* ---------- 四個展館和小艙區：位置、入口、資料分頁 ---------- */
 export const HALLS = [
-  { id: 'missions', name: '任務區', tab: 'missions', at: [-15.5, -14], tip: '六個設備安全教學' },
-  { id: 'honor', name: '榮譽館', tab: 'results', at: [0, -21], tip: '看我們的比賽成績' },
-  { id: 'launch', name: '發射台', tab: 'launch', at: [15.5, -14], tip: '倒數到 0，就出發' }
+  { id: 'missions', name: '任務區', tab: 'missions', at: [-19.2, -8.5], tip: '七個設備安全教學' },
+  { id: 'honor', name: '榮譽館', tab: 'results', at: [-7.9, -19.5], tip: '看我們的比賽成績' },
+  { id: 'launch', name: '發射台', tab: 'launch', at: [7.9, -19.5], tip: '倒數到 0，就出發' },
+  { id: 'medals', name: '勳章牆', tab: 'medals', at: [19.2, -8.5], tip: '十五枚勳章，拿到的會亮' },
+  { id: 'cabins', name: '小艙區', tab: 'cabin', at: [0, 21], tip: '每個隊員一間，可以串門子' }
 ];
 export function makePark(S) {
   const g = new T.Group(); S.add(g); const sky = new T.Group(); S.add(sky); const P = { group: g, sky, RAD, solids: [], halls: {}, hits: [], spin: [] };
@@ -41,11 +56,11 @@ export function makePark(S) {
     const toW = (a, b) => k.localToWorld(V(a, 0, b)); h.group = k; h.ry = ry; h.solid = (a, b, r) => { const w = toW(a, b); P.solids.push([w.x, w.z, r]); };
     const front = toW(0, 6.4); h.front = [front.x, front.z]; P.halls[h.id] = h;
     const r = mesh(g, new T.RingGeometry(1.05, 1.22, 48), glowM, front.x, .03, front.z); r.rotation.x = -Math.PI / 2; r.castShadow = r.receiveShadow = false;
-    build[h.id](k, h, P);
+    if (h.id == 'cabins') continue; build[h.id](k, h, P);
     const hb = new T.Mesh(new T.BoxGeometry(11, 7, 6), new T.MeshBasicMaterial()); hb.visible = false; hb.position.y = 3.5; hb.userData.hall = h.id; k.add(hb); hb.updateMatrixWorld(true); P.hits.push(hb);
   }
   P.wall = (a, r) => { for (const [x, z, q] of P.solids) { const dx = a.x - x, dz = a.z - z, d = Math.hypot(dx, dz) || .01, m = q + r; if (d < m) { a.x = x + dx / d * m; a.z = z + dz / d * m; } } const d = Math.hypot(a.x, a.z); if (d > RAD - 1.2) { a.x *= (RAD - 1.2) / d; a.z *= (RAD - 1.2) / d; } };
-  P.show = () => { for (const h of HALLS) h.show?.(); };
+  P.show = person => { for (const h of HALLS) h.show?.(person); };
   return P;
 }
 export const flatZ = new T.ShapeGeometry(new T.Shape(Z.Zp.map(([x, y]) => new T.Vector2((x - 100) * .0068, (130 - y) * .0062))));
@@ -65,14 +80,25 @@ const build = {
     h.show = () => { wipe(bd); D.HONOR.events.filter(e => e.awards.length).slice(0, 2).forEach((e, i) => { pic(bd, 2.55, 2.73, canvasTex(580, 620, q => { q.fillStyle = '#F4F1EA'; q.fillRect(0, 0, 580, 620); q.fillStyle = '#24282E'; q.textAlign = 'center'; fit(q, e.series, 520, 76); q.fillText(e.series, 290, 105); q.font = '400 38px ' + TC; q.fillText([e.year, e.level].filter(Boolean).join(' '), 290, 165);
       const best = [...e.awards].sort((a, b) => a.lv - b.lv).slice(0, 2); best.forEach((x, j) => { const y = best.length > 1 ? 295 + j * 205 : 380; q.fillStyle = '#A85A12'; fit(q, x.award, 500, 104); q.fillText(x.award, 290, y); const n = x.group || x.team; q.fillStyle = '#24282E'; fit(q, n, 530, 46, TC, 700); q.fillText(n, 290, y + 66); }); }), i ? 3.4 : -3.4, 2.75, -3.17).userData.own = true; }); };
   },
-  /* 任務區：開放式工坊，工作桌加六格任務板 */
+  /* 勳章牆：微彎的深色牆，十五個六角勳章 */
+  medals(k, h) {
+    const wall = new T.Mesh(new T.CylinderGeometry(12, 12, 6, 48, 1, true, Math.PI - .5, 1), darkM); wall.castShadow = wall.receiveShadow = true; wall.material = new T.MeshStandardMaterial({ color: '#343A43', roughness: .8, side: T.DoubleSide }); wall.position.set(0, 3, 10.4); k.add(wall);
+    const at = (a, y, d = 0) => V(Math.sin(a) * (12 - d), y, 10.4 - Math.cos(a) * (12 - d));
+    for (let i = -5; i <= 5; i++) { const p = at(i * .095, 0); h.solid(p.x, p.z, .7); const c = box(k, 1.25, .3, .6, wallM, p.x, 6.05, p.z); c.rotation.y = -i * .095; const b = box(k, 1.25, .3, .8, wallM, p.x, .15, p.z); b.rotation.y = -i * .095; }
+    sign(k, '勳章牆', 4, 0, 6.75, -1.3);
+    const slots = new T.Group(); k.add(slots); const hx = new T.CylinderGeometry(.62, .62, .2, 6), all = D.MEDALS.flatMap(([c, , , l]) => l.map(n => [c, n]));
+    // 三排：上排五枚、中排五枚、下排五枚
+    h.show = p => { wipe(slots); all.forEach(([c, n], i) => { const on = !!p?.medals.includes(n), a = (i % 5 - 2) * .185, q = new T.Group(); q.position.copy(at(a, 5 - Math.floor(i / 5) * 1.75, .16)); q.rotation.y = -a; const b = mesh(q, hx, on ? { skill: M.O, match: M.PW, help: M.G }[c] : offM); b.rotation.x = Math.PI / 2; if (on) { const r = mesh(q, new T.TorusGeometry(.72, .035, 8, 6), glowM); r.rotation.z = Math.PI / 6; r.castShadow = false; mesh(q, flatZ, c == 'match' ? M.O : M.PW, 0, 0, .13).castShadow = false; }
+      const t = pic(q, 1.9, .42, canvasTex(456, 100, g => { g.fillStyle = on ? '#fff' : '#D3D8DF'; g.textAlign = 'center'; fit(g, n, 446, 66, TC, 700); g.fillText(n, 228, 74); }), 0, -.9, .02); t.userData.own = true; slots.add(q); }); };
+  },
+  /* 任務區：開放式工坊，工作桌加七格任務板 */
   missions(k, h) {
     const wood = new T.MeshStandardMaterial({ color: '#C99A62', roughness: .75 });
     for (const x of [-5, 5]) for (const z of [-2.6, 2]) { box(k, .3, 5, .3, wallM, x, 2.5, z); h.solid(x, z, .4); } const roof = box(k, 11.4, .25, 6.2, wallM, 0, 5.35, -.3); roof.rotation.x = .09; box(k, 11.4, .07, .07, glowM, 0, 5.02, 2.72); sign(k, '任務區', 4, 0, 5.9, 2.4);
     box(k, 9.6, 3.9, .2, darkM, 0, 2.95, -2.6); box(k, 5.6, .2, 1.7, wood, 0, 1.25, .2); for (const x of [-2.5, 2.5]) for (const z of [-.4, .8]) box(k, .2, 1.2, .2, darkM, x, .6, z); for (let x = -2.4; x <= 2.4; x += 1.2) h.solid(x, .2, 1.05); for (let x = -4; x <= 4; x += 1.6) h.solid(x, -2.6, .8);
-    [['hammer', -1.7, .5], ['wrench', -.3, .1], ['pencil', 1, -.5]].forEach(([n, x, r]) => { const t = Z.itemOnly('rh', n); t.rotation.set(-Math.PI / 2, 0, r); t.position.set(x, 1.5, .5); k.add(t); }); const z = Z.layeredZ(.7); z.position.set(2, 1.75, 0); k.add(z);
+    [['hammer', -1.7, .5], ['wrench', -.3, .1], ['pencil', 1, -.5]].forEach(([n, x, r]) => { const t = Z.itemOnly('rh', n); t.rotation.set(-Math.PI / 2, 0, r); t.position.set(x, 1.5, .5); k.add(t); }); const b = work('box'); b.scale.setScalar(.8); b.position.set(2.1, 1.35, 0); k.add(b);
     const brd = new T.Group(); k.add(brd);
-    h.show = () => { wipe(brd); D.LESSONS.forEach((l, i) => { const t = pic(brd, 2.8, 1.45, canvasTex(560, 290, q => { q.fillStyle = '#F4F1EA'; q.beginPath(); q.roundRect(0, 0, 560, 290, 26); q.fill(); q.fillStyle = '#24282E'; q.textAlign = 'center'; fit(q, l.name, 500, 86); q.fillText(l.name, 280, 145); q.font = '700 46px ' + TC; q.fillText('去挑戰', 280, 225); }), (i % 3 - 1) * 3.05, 3.95 - Math.floor(i / 3) * 1.65, -2.47); t.userData.own = true; }); };
+    h.show = () => { wipe(brd); D.LESSONS.forEach((l, i) => { const t = pic(brd, 2.15, 1.45, canvasTex(430, 290, q => { q.fillStyle = '#F4F1EA'; q.beginPath(); q.roundRect(0, 0, 430, 290, 26); q.fill(); q.fillStyle = '#24282E'; q.textAlign = 'center'; fit(q, l.name, 390, 80); q.fillText(l.name, 215, 145); q.font = '700 46px ' + TC; q.fillText('去挑戰', 215, 225); }), ((i % 4) - (i < 4 ? 1.5 : 1)) * 2.32, 3.95 - Math.floor(i / 4) * 1.65, -2.47); t.userData.own = true; }); };
   },
   /* 發射台：六層燈環高塔，火箭升空時一層層亮起來 */
   launch(k, h, P) {
