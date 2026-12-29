@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/brand.css">
+<meta name="referrer" content="strict-origin">
 <script src="../config.js"></script>
 <style>
 body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -144,13 +145,30 @@ function render(d) {
     h += '<div class="grp"><h3>' + esc(g.name) + '</h3><div class="links">' + items.map(i =>
       (i.locked
         ? '<div class="lk off"><b>🔒 ' + esc(i.name) + '</b>' + (i.note ? '<small>' + esc(i.note) + '</small>' : '') + '<span>需要：' + esc(i.need.join('、')) + '</span></div>'
-        : '<a class="lk" href="' + esc(i.url) + '"><b>' + esc(i.name) + '</b>' + (i.note ? '<small>' + esc(i.note) + '</small>' : '') + '<span style="color:var(--gold)">' + esc(kind(i.url)) + ' →</span></a>')
+        : '<a class="lk"' + (i.code === 'LAB_CREW' ? ' data-lab' : '') + ' href="' + esc(i.url) + '"><b>' + esc(i.name) + '</b>' + (i.note ? '<small>' + esc(i.note) + '</small>' : '') + '<span style="color:var(--gold)">' + esc(kind(i.url)) + ' →</span></a>')
       ).join('') + '</div></div>';
   });
   $('out').innerHTML = (h || '') + ((d.groups || []).length || (d.news || []).length ? '' : '<div class="lock"><b>目前沒有內容</b>到中控表「連結」把「用途」填上「隊內」，就會出現在這裡。</div>');
   blank();
 }
 const k = qs.get('k') || '';
+/* 研發站社員版：先換一張 90 秒的通行證再開，專屬連結不會帶過去；換不到就照舊開代號登入頁 */
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-lab]');
+  if (!a || !k) return;
+  const w = window.open('', '_blank');                       // 要在按下的當下開，才不會被瀏覽器擋
+  if (!w) return;
+  e.preventDefault();
+  try { w.opener = null; w.document.title = '開啟中'; w.document.body.textContent = '正在開啟選手區…'; } catch (err) {}
+  let done = false;
+  const go = d => {
+    if (done) return; done = true;
+    if (d && (d.error === 'no' || d.error === 'key')) { const s = document.createElement('small'); s.textContent = d.message; a.appendChild(s); }
+    w.location.href = a.href + (d && d.t ? (a.href.includes('?') ? '&' : '?') + 't=' + encodeURIComponent(d.t) : '');
+  };
+  setTimeout(go, 15000);
+  fetch(api, { method: 'POST', body: JSON.stringify({ act: 'lab', k: k }) }).then(r => r.json()).then(go).catch(() => go());
+});
 let inFrame = false; try { inFrame = window.top !== window.self; } catch (e) { inFrame = true; }
 const cfgUrl = api + (api.includes('?') ? '&' : '?') + 'view=crewcfg';
 let formUrl = '';
