@@ -27,6 +27,40 @@ function stop(msg, home) {
     link('開啟模擬器', info.url);
   }
 }
+const read = (key, no) => { try { return JSON.parse(localStorage.getItem(key)) || no; } catch { return no; } }, Q = 'nd.cloud.queue', HOLD = 'zc.queue.other';
+/* 共用電腦：模擬器會把「沒登入就飛」留在這台的成績算給下一個登入的人。所以登入前先把本機進度收起來，
+   讓每個人都從雲端自己的紀錄開始。收起來的不刪：別人的放回他自己的格子，不知道是誰的放 nd.stash.unclaimed。 */
+async function cleanStart(c) {
+  const own = await import(SIM + 'data/owner.js');
+  const me = own.ownerKeyOf({ school: c.school || '', classId: info.room, seat: String(info.me.seat) }), cur = own.currentOwner();
+  const bag = {}, S = 'nd.stash.';
+  Object.keys(localStorage).filter(n => n.startsWith('nd.progress.') || n === 'nd.badges').forEach(n => { bag[n] = localStorage.getItem(n); });
+  if (Object.keys(bag).length) localStorage.setItem(S + (cur === me || cur === 'anon' ? 'unclaimed' : cur), JSON.stringify(bag));
+  Object.keys(bag).concat(S + me).forEach(n => localStorage.removeItem(n));
+  localStorage.setItem('nd.owner', me);
+  return q => q._who && own.ownerKeyOf(q._who) === me;
+}
+/* 自己登入後飛過、還沒傳完的，畫面上先放回來 */
+function keepQueued(mine) {
+  read(Q, []).filter(mine).forEach(q => { const n = 'nd.progress.' + q.levelId; if (q.progress && (q.progress.attempts || 0) > (read(n, {}).attempts || 0)) localStorage.setItem(n, JSON.stringify(q.progress)); });
+}
+/* 這台電腦如果留著「別位老師班級」沒傳完的成績，模擬器會停在那一筆，後面的都傳不上去（內戰成績也是）。
+   先移到旁邊，再用原本那個人的身分送回原本的班級；送不成的留著，下次再試。 */
+function sendOthers(cloud) {
+  const tc = String(info.tcode), url = cloud.cloudUrl(), q = read(Q, []), other = i => (i._tcode || '') !== tc || (i._url && i._url !== url);
+  const hold = read(HOLD, []).concat(q.filter(other));
+  if (!hold.length) return;
+  localStorage.setItem(HOLD, JSON.stringify(hold)); localStorage.setItem(Q, JSON.stringify(q.filter(i => !other(i))));
+  (async () => {
+    while (true) {
+      const list = read(HOLD, []), i = list[0]; if (!i || !i._url || !i._who) return;
+      const { _who: w, _url, _tcode, _retried, ...body } = i;
+      const r = await fetch(_url, { method: 'POST', keepalive: true, body: JSON.stringify({ action: 'record', ...w, ...body, ...(_tcode ? { tcode: _tcode } : {}) }) }).then(r => r.json()).catch(() => null);
+      if (!r || !r.ok) return;
+      localStorage.setItem(HOLD, JSON.stringify(read(HOLD, []).slice(1)));
+    }
+  })();
+}
 try {
   if (!k) throw new Error('請從隊內中心按「進場」進來。');
   info = await fetch(SITE.api, { method: 'POST', body: JSON.stringify({ act: 'duel', k }) }).then(r => r.json());
@@ -37,10 +71,11 @@ try {
   const cloud = await import(SIM + 'core/cloud-api.js'); await cloud.cloudInit();          // 要在設好中心網址之後才載入
   const c = await cloud.classLookup(info.tcode);
   if (!c || !c.ok || !c.found || !c.v3 || !cloud.classSet(c)) throw new Error((c && c.error) || '找不到老師的班級。');
-  const sync = await import(SIM + 'data/cloud-sync.js');
+  const mine = await cleanStart(c), sync = await import(SIM + 'data/cloud-sync.js');
+  sendOthers(cloud);
   const r = await sync.login({ school: c.school || '', classId: info.room, seat: String(info.me.seat), name: '', pw: info.me.pin }, { onWait: () => { $('m').textContent = '現在很多人在登入，正在自動重試…'; } });
   if (!r.ok) throw new Error(r.error || '登入失敗。');
-  sync.examEnd();
+  keepQueued(mine); sync.examEnd();
   if (!x) location.replace(SIM + 'index.html');
   else {
     const { LEVELS } = await import(SIM + 'data/levels-manifest.js'), e = await sync.examStart(x, LEVELS);

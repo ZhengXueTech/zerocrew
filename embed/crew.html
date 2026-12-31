@@ -100,6 +100,16 @@ a.lk span{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold)}
 .duel .rd{border-top:1px solid var(--line);padding:12px 0}.duel .rd b.code{font-family:var(--f-num);color:var(--gold);font-size:20px;letter-spacing:.08em}
 .duel table{width:100%;border-collapse:collapse;font-size:15px}.duel td{padding:7px 6px;border-bottom:1px solid var(--line)}.duel td:first-child{width:44px;font-family:var(--f-num);font-weight:900}
 .duel td.n{text-align:right;white-space:nowrap}.duel tr.mine td{color:var(--gold);font-weight:700}.duel .err{color:var(--gold)}
+
+.fl{background:var(--charcoal-2);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:26px}
+.fl h3{margin:0 0 4px;font-size:18px}.fl h4{margin:22px 0 8px;font-size:15px;color:var(--gray-light)}.fl p{margin:4px 0 0;color:var(--gray-light);font-size:14px}
+.fl .sum{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0 4px}.fl .sum div{font-size:13px;color:var(--gray-light)}.fl .sum b{display:block;font-family:var(--f-num);font-size:30px;line-height:1.15;color:var(--ink)}.fl .sum small{font-size:15px;color:var(--gray-light)}
+.fl details{border-top:1px solid var(--line)}.fl summary{cursor:pointer;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;list-style:none}.fl summary::-webkit-details-marker{display:none}
+.fl summary b::before{content:"＋";display:inline-block;width:1.4em;color:var(--gold)}.fl details[open]>summary b::before{content:"－"}
+.fl .bar{grid-column:1/-1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}.fl .bar i{display:block;height:100%;background:var(--gold)}
+.fl table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 12px}.fl td{padding:7px 6px;border-bottom:1px solid var(--line)}.fl td.n{text-align:right;white-space:nowrap}.fl tr.no td{color:var(--gray-light)}
+.fl .bd{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.fl .bd div{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--gray-light)}.fl .bd .on{border:1px solid var(--gold)}
+.fl .bd b{display:block;font-size:15px;color:var(--ink)}.fl .bd .on b{color:var(--gold)}.fl .one{padding:0 0 14px 4px}
 </style>
 </head>
 <body>
@@ -179,8 +189,8 @@ document.addEventListener('click', e => {
 let duelBusy = false;
 function duelLoad() {
   if (!k || duelBusy) return; duelBusy = true;
-  fetch(api, { method: 'POST', body: JSON.stringify({ act: 'duel', k: k }) }).then(r => r.json())
-    .then(d => { duelBusy = false; if (d && d.ok) duelShow(d); })
+  fetch(api, { method: 'POST', body: JSON.stringify({ act: 'duel', k: k, f: 1 }) }).then(r => r.json())
+    .then(d => { duelBusy = false; if (d && d.ok) { duelShow(d); flightShow(d); } })
     .catch(() => { duelBusy = false; });
 }
 function duelShow(d) {
@@ -196,6 +206,33 @@ function duelShow(d) {
     '<p>' + (r.cond ? '挑戰條件：' + esc(r.cond) + '　' : '') + (d.me && r.limit ? '你已飛 ' + esc(r.tries) + ' / ' + esc(r.limit) + ' 次' : '') + '</p>' + (d.me && r.open && !(r.limit && r.tries >= r.limit) ? '<p><a class="btn" target="_blank" rel="noopener" href="' + esc(fly(r.code)) + '">進場</a></p>' : '') +
     (r.rows.length ? table(r.rows, x => '<td class="n">' + esc(x.score) + ' ' + esc(r.unit) + '</td><td class="n">+' + esc(x.pts) + '</td>') : '<p>還沒有成績。</p>') + '</div>').join('');
   box.innerHTML = h;
+}
+/* 我的飛行紀錄：社員只收到自己的；老師收到全部社員的。後台是舊版時整塊不顯示 */
+const flDay = t => t ? new Date(t).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' }) : '';
+function flightOne(f, p, open) {
+  let next = '';
+  const ch = f.chapters.map((c, i) => {
+    const n = c.levels.filter(l => (p.levels[l.id] || {}).done).length;
+    if (!i) next = (c.levels.find(l => /^t\d/.test(l.id) && !(p.levels[l.id] || {}).done) || {}).name || '';
+    return '<details' + (open && !i ? ' open' : '') + '><summary><b>' + esc(c.name) + '</b><span>' + n + ' / ' + c.levels.length + ' 關</span><span class="bar"><i style="width:' + Math.round(n / c.levels.length * 100) + '%"></i></span></summary><table>' +
+      c.levels.map(l => { const r = p.levels[l.id]; return '<tr class="' + (r && r.done ? '' : 'no') + '"><td>' + esc(l.name) + '</td><td class="n">' + (r ? (r.done ? '完成' : '還沒過') : '還沒飛') + '</td><td class="n">' + (r && r.best !== null ? '最佳 ' + esc(r.best) + ' ' + esc(l.unit) : '') + '</td><td class="n">' + (r && r.n ? esc(r.n) + ' 次' : '') + '</td></tr>'; }).join('') + '</table></details>';
+  }).join('');
+  const bd = f.badges.map(b => { const g = p.badges.find(x => x.id === b.id) || {}; return '<div class="' + (g.have ? 'on' : '') + '"><b>' + b.icon + ' ' + esc(b.name) + '</b>' + esc(b.how) + '<br>' + (g.have ? '已拿到' + (g.at ? '・' + esc(flDay(g.at)) : '') : g.n ? '目前 ' + g.k + ' / ' + g.n : '還沒拿到') + '</div>'; }).join('');
+  return (next ? '<p>飛行入門的下一關：<b>' + esc(next) + '</b></p>' : '') + '<h4>各章進度（點開看每一關）</h4>' + ch + '<h4>模擬器徽章</h4><div class="bd">' + bd + '</div>';
+}
+const flDone = (f, p) => f.chapters.reduce((s, c) => s + c.levels.filter(l => (p.levels[l.id] || {}).done).length, 0);
+const flGot = p => p.badges.filter(b => b.have).length;
+function flightShow(d) {
+  const f = d.flight; if (!f || !(f.me || f.crew)) return;
+  let box = $('flight');
+  if (!box) { box = document.createElement('div'); box.id = 'flight'; box.className = 'fl'; $('duel').after(box); }
+  const all = f.chapters.reduce((s, c) => s + c.levels.length, 0);
+  if (f.me) {
+    const p = f.me, b = d.board.find(r => r.me);
+    box.innerHTML = '<h3>我的飛行紀錄</h3><p>只有你和老師看得到。登入後飛的才會記錄。</p><div class="sum"><div><b>' + flDone(f, p) + ' <small>/ ' + all + '</small></b>完成關卡</div><div><b>' + flGot(p) + ' <small>/ ' + f.badges.length + '</small></b>徽章</div><div><b>' + (b ? esc(b.pts) : 0) + ' <small>分</small></b>內戰積分' + (b ? '（第 ' + esc(b.rank) + ' 名）' : '') + '</div></div>' + flightOne(f, p, true);
+  } else {
+    box.innerHTML = '<h3>社員飛行紀錄</h3><p>只有老師看得到全部，社員只看得到自己的。</p>' + (f.crew.length ? f.crew.map(p => '<details><summary><b>' + esc(p.name) + '</b><span>完成 ' + flDone(f, p) + ' / ' + all + '　徽章 ' + flGot(p) + (p.last ? '　最近 ' + esc(flDay(p.last)) : '') + '</span></summary><div class="one">' + flightOne(f, p) + '</div></details>').join('') : '<p>還沒有社員配到座號。</p>');
+  }
 }
 let inFrame = false; try { inFrame = window.top !== window.self; } catch (e) { inFrame = true; }
 const cfgUrl = api + (api.includes('?') ? '&' : '?') + 'view=crewcfg';
