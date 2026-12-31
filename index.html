@@ -4,184 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zero Crew｜中正創客社</title>
-<meta name="description" content="Zero Crew 中正創客社（新北市立中正國中）：PowerTech、無人機足球、AI 智慧小車、生活科技競賽。招生資訊、歷年成果與公開文件。">
+<meta name="description" content="Zero Crew 中正創客社（新北市立中正國中）：認識我們、加入我們、學習工具、虛擬園區、隊內中心。">
 <meta name="theme-color" content="#24282E">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<!-- 規則：本站公開，不放學生姓名、照片或個資 -->
+<!-- 規則：本站公開，不放學生姓名、照片、個資，也不放專屬連結或鑰匙 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="assets/brand.css">
 <style>
-body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:980px;margin:0 auto;padding:22px 0 48px}
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:max(22px,env(safe-area-inset-top,0px)) 0 48px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.lk{width:15px;height:15px;flex:none;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* 頂列 */
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.wordmark{font-family:var(--f-num);font-weight:900;font-size:26px;letter-spacing:.02em;color:var(--gold);line-height:1}
-
-/* 開場：下方加細層紋 */
-.hero{position:relative;display:flex;align-items:center;gap:26px;padding:34px 30px 46px;border-radius:20px;background:var(--charcoal-2);overflow:hidden;margin-bottom:22px}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none}
-.hero.layers-bottom::after{background-image:repeating-linear-gradient(to bottom,transparent 0 9px,rgba(122,128,138,.30) 9px 10px);
+/* 開場 */
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:26px;padding:30px 48px 30px 36px;border-radius:20px;background:var(--charcoal-2);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;pointer-events:none;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 9px,rgba(122,128,138,.30) 9px 10px);
   -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
-.mark{position:relative;z-index:1;width:132px;height:168px;flex:none;border-radius:22px;background:var(--charcoal);
-  display:grid;place-items:center;overflow:hidden;padding:16px}
-.mark img{width:100%;height:100%;object-fit:contain}
-.mark .txt{font-weight:900;font-size:22px;line-height:1.12;text-align:center;color:var(--white)}
-.mark .txt b{color:var(--gold)}
-.hero .copy{position:relative;z-index:1}
-.hero h1{margin:4px 0 8px;font-size:clamp(28px,5.4vw,44px);font-weight:900;letter-spacing:.01em;line-height:1.2}
-.hero h1 .en{font-family:var(--f-en);font-weight:700}
-.hero h1 .zh{color:var(--gray-light);font-weight:700;font-size:.62em;margin-left:.3em}
-.hero h1 .zh::before{content:"｜";color:var(--gray)}
-.hero .tag{font-size:clamp(18px,2.6vw,22px);font-weight:700}
-.hero .tag-en{font-family:var(--f-en);font-weight:700;color:var(--gold);font-size:clamp(15px,2vw,18px);margin-top:2px}
-.hero .sch{margin-top:12px;font-size:13px;color:var(--gray)}
+.hero>*{position:relative;z-index:1}
+.place{font-size:14px;color:var(--gray-light)}
+.place span{display:inline-block;margin-right:10px}
+.hero h1{margin:2px 0 8px;font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.15}
+.hero h1 .en{font-family:var(--f-num);font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.01em;font-size:1.16em;margin-right:.25em}
+.hero h1 .zh{display:inline-block;font-size:.72em}
+.tag{font-size:clamp(17px,2.4vw,21px);font-weight:700}
+.tag-en{font-family:var(--f-en);font-weight:500;color:var(--gray-light)}
+.hero img{height:178px;width:auto;flex:none}
 
-/* 三個入口 */
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
-.door{position:relative;display:flex;flex-direction:column;gap:2px;padding:18px 20px 20px;border-radius:16px;text-decoration:none;
-  background:var(--charcoal-2);border:1px solid var(--line);transition:transform .15s,border-color .15s}
-.door:hover{transform:translateY(-2px);border-color:var(--gray)}
-.door .num{font-size:30px;line-height:1}
-.door b{font-size:21px;margin-top:6px}
-.door span{color:var(--gray-light);font-size:14px}
-.door.main{border-top:4px solid var(--gold);padding-top:15px}
-.door.main:hover{border-color:var(--gold)}
-.door.lock{opacity:.55;cursor:default}
-.door.lock:hover{transform:none;border-color:var(--line)}
-.door.lock .num{color:var(--gray)}
+/* 公告 */
+.news{margin:14px 0 0;padding:0 20px;list-style:none;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:32px}
+.news a,.news div{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;text-decoration:none;font-weight:700;line-height:1.4}
+.news a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.news span{flex:none;font-size:13px;font-weight:500;color:var(--gold)}
 
-/* 區塊 */
-.sec{margin-bottom:30px}
-.sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
-.sec-h h2{margin:0;font-size:19px}
-.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.quick a{padding:13px 15px;border-radius:12px;background:var(--charcoal-2);border:1px solid var(--line);text-decoration:none;font-weight:700}
-.quick a:hover{border-color:var(--gray)}
-.quick small{display:block;color:var(--gray-light);font-weight:400;font-size:12px}
+/* 五大項：電腦版是一張表，要登入的固定在最右欄 */
+.five{margin-top:26px;border-radius:20px;overflow:hidden;background:var(--charcoal-2)}
+.cols,.row{display:grid;grid-template-columns:270px minmax(0,1fr) 316px}
+.cols{font-size:14px;color:var(--gray-light)}
+.cols>*{padding:12px 24px}
+.cols .r,.row .r{background:var(--charcoal-3)}
+.cols .r{display:flex;align-items:center;gap:7px}
+.row{border-top:1px solid var(--line)}
+.head{position:relative;display:flex;gap:16px;align-items:center;padding:22px 8px 22px 24px}
+.head i{font:900 50px/1 var(--f-num);color:var(--gold);width:30px;flex:none;text-align:center}
+.head h2{margin:0;font-size:25px;font-weight:900;line-height:1.3}
+.head p{margin:0;font-size:14px;color:var(--gray-light);line-height:1.5}
+.tg,.arr,.r h3{display:none}
+.l{display:flex;flex-wrap:wrap;gap:10px;align-content:center;padding:20px 24px}
+.l a{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:7px 16px;border-radius:12px;background:var(--charcoal);border:1px solid var(--line);text-decoration:none;font-weight:700;line-height:1.35;transition:border-color .15s}
+.l a:hover{border-color:var(--gold)}
+.l .off{display:flex;flex-direction:column;justify-content:center;min-height:48px;width:100%;padding:7px 16px;border-radius:12px;border:1px dashed var(--gray);color:var(--gray-light);font-weight:700;line-height:1.35}
+.l small{font-weight:400;font-size:13px;color:var(--gray-light)}
+.r.l a{width:100%}
+.l p{margin:0;font-size:15px;line-height:1.65;color:var(--gray-light)}
+.l p b{color:var(--ink)}
 
-.news{background:var(--charcoal-2);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
-.news .it{padding:13px 0;border-bottom:1px solid var(--line)}
-.news .it:last-child{border-bottom:0}
-.news .meta{font-size:12px;color:var(--gray-light)}
-.news .meta .cat{color:var(--gold);margin-right:8px}
-.news .t{font-weight:700}
-.news .t a{text-decoration:none}
-.news .t a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
-
-footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--gray-light);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:var(--gold)}
-.parent{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--gray-light)!important}
+footer{margin-top:30px;font-size:14px;color:var(--gray-light);display:flex;justify-content:space-between;gap:18px 32px;flex-wrap:wrap}
+footer a{color:var(--ink);text-underline-offset:4px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 20px}
+footer nav a,.parent{display:inline-flex;align-items:center;min-height:44px}
+.parent{gap:8px;text-decoration:none}
 .parent img{width:30px;height:30px;border-radius:50%;background:#fff}
-.parent:hover span{text-decoration:underline}
-.contact{display:flex;flex-direction:column;gap:2px;text-align:right}
-@media (max-width:640px){.contact{text-align:left}}
-@media (max-width:640px){
-  .doors{grid-template-columns:1fr}
-  .hero{flex-direction:column;align-items:flex-start;gap:16px;padding:26px 22px 40px}
-  .mark{width:100px;height:128px;border-radius:18px;padding:12px}
+.contact{line-height:1.8}
+.contact a{overflow-wrap:anywhere}
+
+@media (max-width:920px){
+  .hero{padding:22px 20px;gap:12px}
+  .hero img{height:112px}
+  .tag{font-size:clamp(14px,4.1vw,21px);text-wrap:balance}
+  .hero h1 .zh{display:block;margin-top:2px}
+  .cols{display:none}
+  /* 手機、平板：五個大按鈕，點了才展開 */
+  .five{background:none;border-radius:0;overflow:visible;display:grid;gap:12px;margin-top:18px}
+  .row{display:block;border:0;border-radius:16px;background:var(--charcoal-2);overflow:hidden}
+  .head{padding:16px 18px}
+  .head h2{font-size:22px}
+  .js .tg{display:block;position:absolute;inset:0;width:100%;background:none;border:0;border-radius:16px;cursor:pointer}
+  .js .tg:focus-visible{outline-offset:-3px}
+  .js .arr{display:block;margin-left:auto;flex:none;width:22px;height:22px;fill:none;stroke:var(--gray-light);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+  .js .open .arr{transform:rotate(180deg)}
+  .js .row:not(.open) .l{display:none}
+  .l{padding:2px 18px 18px}
+  .l:not(.r) a{flex:1 1 130px;text-wrap:balance}
+  .r.l{padding:14px 18px 18px}
+  .r.none{display:none}
+  .r h3{display:flex;align-items:center;gap:7px;width:100%;margin:0;font-size:14px;font-weight:500;color:var(--gray-light)}
 }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script src="config.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <span class="eyebrow">ZZZ Space</span>
-    <span class="wordmark">ZERO CREW</span>
-  </div>
-
-  <header class="hero layers-bottom">
-    <div class="mark" id="mark"><span class="txt">Zero<br><b>Crew</b></span></div>
-    <div class="copy">
-      <div class="eyebrow" id="eyebrow"></div>
+  <header class="hero">
+    <div>
+      <div class="place" id="place"></div>
       <h1 id="name"></h1>
       <div class="tag" id="tagline"></div>
       <div class="tag-en" id="taglineEn"></div>
-      <div class="sch" id="school"></div>
     </div>
+    <img src="logo.png" alt="Zero Crew 的 0Z 火箭標誌">
   </header>
 
-  <nav class="doors" aria-label="入口">
-    <a class="door main" href="join"><span class="num">01</span><b>我想報名</b><span>招生時程、甄選方式、報名表</span></a>
-    <a class="door" href="honor"><span class="num">02</span><b>我們的成果</b><span>歷年獲獎、比賽紀錄</span></a>
-    <a class="door lock" id="teamDoor" aria-disabled="true"><span class="num">03</span><b>社員專區</b><span id="teamNote">即將開放</span></a>
-  </nav>
+  <ul class="news" id="news" aria-label="最新公告" hidden></ul>
 
-  <section class="sec" id="newsSec" hidden>
-    <div class="sec-h"><span class="eyebrow">News</span><h2>最新公告</h2></div>
-    <div class="news" id="news"></div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><span class="eyebrow">Links</span><h2>快速連結</h2></div>
-    <div class="quick">
-      <a href="score">成績查詢<small>各場比賽、各校成績</small></a>
-      <a href="cal">行事曆<small>比賽與活動日期</small></a>
-      <a href="qa">升學 Q&amp;A<small>家長常見問題</small></a>
-      <a href="docs/">公開文件<small>簡章、規則、說明</small></a>
-      <a href="fb">臉書粉專<small>活動即時動態</small></a>
-      <a href="site">完整網站<small>中正創客社 Google 網站</small></a>
-      <a href="safety/">設備安全任務<small>掃碼闖關，學會再操作</small></a>
-      <a href="park/">虛擬園區<small>逛園區，看比賽成績</small></a>
-      <a href="dress-up/">小零阿Z 換裝台<small>幫兩隻太空人換裝</small></a>
-    </div>
-  </section>
+  <main class="five" id="five"></main>
 
   <footer id="foot"></footer>
-  <p style="margin:14px 0 0;font-size:13px;color:var(--gray-light)">開發：何政學（新北市立中正國中）</p>
 </div>
 
 <script>
-(function () {
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  $('name').innerHTML = '<span class="en">' + esc(SITE.name) + '</span>' + (SITE.nameZh ? '<span class="zh">' + esc(SITE.nameZh) + '</span>' : '');
-  $('eyebrow').textContent = SITE.place || '';
+{
+  const BASE = '';   // 本站網址；放在網站裡時留空
+  /* 五大項：要改名稱、增減連結只改這裡。
+     open＝打開就能用；lock＝要登入。每個連結是 [名稱, 網址, 小字]，網址留空＝還不能按，短代碼（join、honor…）在 links.js */
+  const FIVE = [
+    { name: '認識我們', who: '訪客、家長',
+      open: [['社團介紹', 'home.html'], ['公告', 'news'], ['行事曆', 'cal'], ['榮譽榜', 'honor'], ['成績查詢', 'score']] },
+    { name: '加入我們', who: '想報名的人',
+      open: [['招生說明', 'join'], ['營隊', 'camp'], ['升學 Q&A', 'qa'], ['國小預備隊登記表', 'prep']],
+      lock: [['甄選／個人推薦報名表', 'https://forms.gle/wqTYM8DnoqqTt9ni9', '用 Google 帳號登入']] },
+    { name: '學習工具', who: '所有學生',
+      open: [['安全教學', 'safety/', '使用設備前先學會'], ['PowerTech 研發站', 'lab', '模擬器、製作圖'], ['MARC 工具站', 'https://zhengxuetech.github.io/marc-tools/', '智慧小車、機械手臂']] },
+    { name: '虛擬園區', who: '所有人',
+      open: [['逛園區', 'park/'], ['小零阿Z 換裝台', 'dress-up/']],
+      lock: [['我的小艙', 'park/', '用專屬連結登入']] },
+    { name: '隊內中心', who: '社員、選手、老師', closed: !SITE.teamOpen,   // config.js 的 teamOpen 改成 true 就開放
+      soon: '<b>即將開放。</b>開放後，社員用自己的專屬連結進來。',
+      note: '<b>有專屬連結的人：</b>打開信裡那條連結，就會進到隊內中心。',
+      lock: [['隊員登記表', 'member', '新社員先填，用 apps 或 ccjhs 帳號'], ['隊內中心', '', '打開信裡自己的專屬連結']] }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const url = u => /^https?:/.test(u) ? u : BASE + u;
+  const LOCK = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  const off = (n, s) => `<div class="off">${esc(n)}<small>${esc(s)}</small></div>`;
+  const link = ([n, u, s]) => !u ? off(n, s) : `<a href="${esc(url(u))}">${esc(n)}${s ? `<small>${esc(s)}</small>` : ''}</a>`;
+
+  $('name').innerHTML = `<span class="en">${esc(SITE.name)}</span><span class="zh">${esc(SITE.nameZh)}</span>`;
+  $('place').innerHTML = [SITE.school, SITE.place].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join(' ');
   $('tagline').textContent = SITE.tagline || '';
   $('taglineEn').textContent = SITE.taglineEn || '';
-  $('school').textContent = SITE.school || '';
-  document.title = SITE.name + (SITE.nameZh ? '｜' + SITE.nameZh : '');
 
-  // Logo：repo 裡有 logo.png 就換上；沒有就維持文字版
-  if (SITE.logo) {
-    const img = new Image();
-    img.alt = SITE.name + ' Logo';
-    img.onload = () => { const box = $('mark'); box.textContent = ''; box.appendChild(img); };
-    img.src = SITE.logo;
-  }
+  document.documentElement.classList.add('js');
+  $('five').innerHTML = `<div class="cols" aria-hidden="true"><span></span><span>打開就能用</span><span class="r">${LOCK}要登入</span></div>` +
+    FIVE.map((f, i) => `<section class="row" aria-labelledby="t${i}">
+      <div class="head"><i aria-hidden="true">${i + 1}</i><div><h2 id="t${i}">${esc(f.name)}</h2><p>${esc(f.who)}</p></div>
+        <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+        <button class="tg" id="b${i}" aria-expanded="false" aria-labelledby="t${i}"></button></div>
+      <div class="l">${f.note ? `<p>${f.closed ? f.soon : f.note}</p>` : f.open.map(link).join('')}</div>
+      <div class="l r${f.lock ? '' : ' none'}">${f.lock ? `<h3>${LOCK}要登入</h3>` + f.lock.map(x => f.closed ? off(x[0], '即將開放') : link(x)).join('') : '<p>不用帳號</p>'}</div>
+    </section>`).join('');
+  $('five').addEventListener('click', e => {
+    const b = e.target.closest('.tg');
+    if (b) b.setAttribute('aria-expanded', b.closest('.row').classList.toggle('open'));
+  });
 
-  if (SITE.teamOpen) {
-    const d = $('teamDoor'); d.classList.remove('lock'); d.removeAttribute('aria-disabled');
-    d.href = 'team'; $('teamNote').textContent = '社員、家長、老師登入';
-  }
-
-  const c = SITE.contact || {};
-  const ct = SITE.center || {};
+  const c = SITE.contact || {}, ct = SITE.center || {};
   $('foot').innerHTML =
-    (ct.name ? '<a class="parent" href="' + esc(ct.url || '#') + '" target="_blank" rel="noopener">隸屬' +
-      (ct.logo ? '<img src="' + esc(ct.logo) + '" alt="">' : '') + '<span>' + esc(ct.name) + '</span></a>' : '<span>' + esc(c.unit) + '</span>') +
-    '<span class="contact"><span>' + (c.tel ? esc(c.tel) : '') + '</span>' +
-    [].concat(c.mail || []).map(m => '<a href="mailto:' + esc(m) + '">' + esc(m) + '</a>').join('') + '</span>';
+    `<div><a class="parent" href="${esc(ct.url)}"><img src="assets/center-logo.png" alt="">隸屬 ${esc(ct.name)}</a>
+     <nav aria-label="其他連結"><a href="${url('fb')}">臉書粉專</a><a href="${url('site')}">社團 Google 網站</a></nav></div>
+     <div class="contact">${esc(c.tel)}<br>${[].concat(c.mail || []).map(m => `<a href="mailto:${esc(m)}">${esc(m)}</a>`).join('<br>')}<br>開發：何政學（新北市立中正國中）</div>`;
 
-  // 最新公告（第 2 階段：config.js 填入 api 後自動顯示；讀不到就不顯示）
-  if (SITE.api) {
-    fetch(SITE.api + (SITE.api.includes('?') ? '&' : '?') + 'view=news&format=json')
-      .then(r => r.json())
-      .then(d => {
-        const items = (d.items || []).slice(0, 3);
-        if (!items.length) return;
-        $('news').innerHTML = items.map(n =>
-          '<div class="it"><div class="meta">' + (n.cat ? '<span class="cat">' + esc(n.cat) + '</span>' : '') + esc(n.date) + '</div>' +
-          '<div class="t">' + (n.link ? '<a href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a>' : esc(n.title)) + '</div></div>'
-        ).join('');
-        $('newsSec').hidden = false;
-      })
-      .catch(() => {});
-  }
-})();
+  // 最新公告：讀中控表，讀不到就不顯示
+  const showNews = d => {
+    const items = (d.items || []).slice(0, 2);
+    $('news').innerHTML = items.map(n => {
+      const t = `<span>${esc(n.cat || '公告')}</span><b>${esc(n.title)}</b>`;
+      return `<li>${/^https?:/.test(n.link) ? `<a href="${esc(n.link)}">${t}</a>` : `<div>${t}</div>`}</li>`;
+    }).join('');
+    $('news').hidden = !items.length;
+  };
+  if (window.PREVIEW_NEWS) showNews(window.PREVIEW_NEWS);
+  else if (SITE.api) fetch(SITE.api + (SITE.api.includes('?') ? '&' : '?') + 'view=news&format=json').then(r => r.json()).then(showNews).catch(() => {});
+}
 </script>
 </body>
 </html>

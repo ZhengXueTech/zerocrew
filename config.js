@@ -14,5 +14,5 @@ const SITE = {
   contact: { mail: ['vvv9509@ccjhs.ntpc.edu.tw', 'vvv9509@apps.ntpc.edu.tw'],   // 可放一個或多個信箱；只留一個就刪掉另一個
              tel: '(02)2262-8456 分機 862', unit: '新北市立中正國中 自造教育及科技中心' },
   center:  { name: '中正自造教育及科技中心', logo: 'assets/center-logo.png', url: 'https://sites.google.com/ccjhs.ntpc.edu.tw/makerccjhs/' },  // 頁尾「隸屬」用
-  teamOpen: false           // 社員專區上線後改成 true
+  teamOpen: true            // 隊內中心已開放；要先關起來就改成 false
 };
