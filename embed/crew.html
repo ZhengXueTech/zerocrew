@@ -94,6 +94,12 @@ a.lk span{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold)}
 .lk.off:hover{border-color:var(--line)}
 .lk.off span{color:var(--gray-light)}
 
+.duel{background:var(--charcoal-2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:26px}
+.duel h3{margin:0 0 4px;font-size:18px}.duel h4{margin:20px 0 8px;font-size:15px;color:var(--gray-light)}.duel p{margin:4px 0 10px;color:var(--gray-light);font-size:14px}
+.duel .seat{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:12px 0}.duel .seat b{font-family:var(--f-num);font-size:24px;color:var(--gold);margin-left:6px}
+.duel .rd{border-top:1px solid var(--line);padding:12px 0}.duel .rd b.code{font-family:var(--f-num);color:var(--gold);font-size:20px;letter-spacing:.08em}
+.duel table{width:100%;border-collapse:collapse;font-size:15px}.duel td{padding:7px 6px;border-bottom:1px solid var(--line)}.duel td:first-child{width:44px;font-family:var(--f-num);font-weight:900}
+.duel td.n{text-align:right;white-space:nowrap}.duel tr.mine td{color:var(--gold);font-weight:700}.duel .err{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -169,6 +175,28 @@ document.addEventListener('click', e => {
   setTimeout(go, 15000);
   fetch(api, { method: 'POST', body: JSON.stringify({ act: 'lab', k: k }) }).then(r => r.json()).then(go).catch(() => go());
 });
+/* 社團內戰：無人機模擬器單人積分賽（後台 內戰.gs）。還沒設定好、或後台是舊版時，整塊不顯示 */
+let duelBusy = false;
+function duelLoad() {
+  if (!k || duelBusy) return; duelBusy = true;
+  fetch(api, { method: 'POST', body: JSON.stringify({ act: 'duel', k: k }) }).then(r => r.json())
+    .then(d => { duelBusy = false; if (d && d.ok) duelShow(d); })
+    .catch(() => { duelBusy = false; });
+}
+function duelShow(d) {
+  let box = $('duel');
+  if (!box) { box = document.createElement('div'); box.id = 'duel'; box.className = 'duel'; const ask = $('ask'), first = document.querySelector('#out .grp'); $('out').insertBefore(box, first || ask); }
+  const table = (rows, val) => '<table>' + rows.map(r => '<tr class="' + (r.me ? 'mine' : '') + '"><td>' + esc(r.rank) + '</td><td>' + esc(r.name) + (r.me ? '（你）' : '') + '</td>' + val(r) + '</tr>').join('') + '</table>';
+  const fly = c => 'fly.html#k=' + encodeURIComponent(k) + (c ? '&x=' + encodeURIComponent(c) : '');   // # 後面不會送到伺服器，fly.html 一打開就擦掉
+  let h = '<h3>社團內戰：無人機積分賽</h3><p>每關第 1、2、3 名得 10、8、6 分，其他有完成的得 2 分。每人取最佳成績。</p>';
+  if (d.me) h += '<div class="seat"><span>你的座號<b>' + esc(d.me.seat) + '</b></span><span>登入碼<b>' + esc(d.me.pin) + '</b></span><a class="btn ghost" target="_blank" rel="noopener" href="' + esc(fly('')) + '">自由練習</a></div>' +
+    '<p>按下面的「進場」會自動登入，飛完就算分。自由練習不算分。座號和登入碼平常用不到，自動登入失敗時才需要。</p>';
+  h += '<p class="err">' + esc((d.note ? [d.note] : []).concat(d.warn || []).join('；')) + '</p><h4>總榜</h4>' + (d.board.length ? table(d.board, r => '<td class="n">' + esc(r.pts) + ' 分</td>') : '<p>還沒有人得分，去當第一個吧。</p>');
+  if (d.rounds.length) h += '<h4>各關成績</h4>' + d.rounds.map(r => '<div class="rd"><div>' + (r.open ? '<b class="code">' + esc(r.code) + '</b>　' : '') + (r.week ? esc(r.week) + '・' : '') + '<b>' + esc(r.level) + '</b>　<span class="tag' + (r.open ? ' gold">進行中' : '">已結束') + '</span></div>' +
+    '<p>' + (r.cond ? '挑戰條件：' + esc(r.cond) + '　' : '') + (d.me && r.limit ? '你已飛 ' + esc(r.tries) + ' / ' + esc(r.limit) + ' 次' : '') + '</p>' + (d.me && r.open && !(r.limit && r.tries >= r.limit) ? '<p><a class="btn" target="_blank" rel="noopener" href="' + esc(fly(r.code)) + '">進場</a></p>' : '') +
+    (r.rows.length ? table(r.rows, x => '<td class="n">' + esc(x.score) + ' ' + esc(r.unit) + '</td><td class="n">+' + esc(x.pts) + '</td>') : '<p>還沒有成績。</p>') + '</div>').join('');
+  box.innerHTML = h;
+}
 let inFrame = false; try { inFrame = window.top !== window.self; } catch (e) { inFrame = true; }
 const cfgUrl = api + (api.includes('?') ? '&' : '?') + 'view=crewcfg';
 let formUrl = '';
@@ -192,7 +220,7 @@ function askOnly(msg) {
 if (!api) lock();
 else if (k) {
   fetch(api + (api.includes('?') ? '&' : '?') + 'view=crew&k=' + encodeURIComponent(k)).then(r => r.json())
-    .then(d => { if (d && d.error) return askOnly('這個連結已失效或停用。'); render(d); showAsk(); })
+    .then(d => { if (d && d.error) return askOnly('這個連結已失效或停用。'); render(d); showAsk(); duelLoad(); })
     .catch(() => lock('暫時讀不到資料，請稍後再試。'));
 } else {
   fetch(cfgUrl).then(r => r.json()).then(c => { formUrl = c.formUrl || ''; askOnly(); }).catch(() => askOnly());
