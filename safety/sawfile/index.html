@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>鋸切與銼磨任務</title>
+<meta name="description" content="手線鋸、折鋸、弓形鋸、虎鉗、銼刀和砂紙的 3D 互動安全教學。太空人小零和阿Z 帶學生做一架小火箭：用手線鋸鋸出尾翼、用折鋸鋸木條、用虎鉗夾住鋁管再鋸斷、銼掉毛邊、用砂紙磨光，最後做小考並拿到通過卡。手機和電腦都能玩。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#24282E;--deep:#1B1F24;--line:#4A515C;--gray:#B4BAC3;--o:#E8922E;--stage:#E6E9EE}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+#app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 440px}
+#stage{position:relative;background:var(--stage);color:var(--ink);overflow:hidden}
+#stage canvas{display:block;position:absolute;inset:0;touch-action:none}
+.head{position:absolute;left:20px;right:20px;top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;pointer-events:none}
+.head>*{pointer-events:auto}
+h1{background:#E6E9EED9;border-radius:8px;padding:2px 10px;margin-left:-10px;font-size:28px;font-weight:900;line-height:1.2}
+.icon{flex:none;min-width:44px;height:44px;padding:0 12px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;padding:20px}
+#num{position:absolute;inset:0;display:grid;place-content:center;font:900 min(44vh,44vw)/1 "Big Shoulders Stencil Display",sans-serif;color:var(--o);opacity:0;pointer-events:none}
+#num.hit{animation:n .8s ease-out}@keyframes n{0%{opacity:0;transform:scale(1.5)}25%{opacity:.85}100%{opacity:0;transform:scale(.8)}}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--ink);background:var(--o);color:#1B1F24;font-weight:700;white-space:nowrap}
+.tagline{position:absolute;left:0;top:0;padding:4px 12px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;white-space:nowrap;pointer-events:none}
+.tagline::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:var(--ink)}
+.tagline.flat::after{display:none}
+#panel{display:flex;flex-direction:column;background:var(--ink);height:100%;overflow:hidden}
+#steps{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px 14px 0}
+#steps button{border:0;background:none;padding:0 0 6px;min-height:44px;font-size:13px;color:var(--gray);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;align-items:stretch;text-align:center;white-space:nowrap}
+#steps i{height:7px;border-radius:4px;background:#4A5058}
+#steps .ok i{background:var(--o);box-shadow:0 0 10px #E8922E99}#steps [aria-current]{color:#fff;font-weight:700}#steps [aria-current]:not(.ok) i{background:#fff}
+#body{flex:1;overflow-y:auto;padding:16px 20px 12px;overscroll-behavior:contain}
+.talk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.talk canvas{width:92px;height:92px;border-radius:12px;background:var(--stage)}
+.talk b{display:block;color:var(--o);line-height:1.3;margin-bottom:2px}.talk p{font-size:17px}
+.talk.bad canvas{background:#F0C9BE}.talk.good canvas{background:#F6DDBB}
+#ctrl{margin-top:16px;display:grid;gap:10px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts.one{grid-template-columns:1fr}
+.opt{min-height:52px;padding:8px 12px;border:1px solid #6A727D;border-radius:8px;background:none;text-align:left;line-height:1.35;font-weight:700}
+.opt small{display:block;font-size:14px;font-weight:400;color:var(--gray)}
+.opt:hover{background:#2F353D}.opt[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}.opt[aria-pressed=true] small{color:#4A515C}
+.opt:disabled{opacity:.5;cursor:default}
+.opt.right{border-color:var(--o);box-shadow:inset 0 0 0 1px var(--o)}
+label.sl{display:grid;gap:4px;font-weight:700}label.sl small{font-weight:400;color:var(--gray);font-size:14px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
+#go{flex:none;padding:10px 20px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.go{min-height:52px;border:0;border-radius:10px;background:var(--o);color:#1B1F24;font-weight:900;font-size:18px;padding:0 16px}.go:hover{background:#F2A448}.go:disabled{background:#4A5058;color:#B4BAC3;cursor:default}
+.link{background:none;border:0;min-height:44px;text-decoration:underline;color:var(--gray);text-underline-offset:3px}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
+.meter{font-weight:700;font-size:15px}.meter div{height:14px;border-radius:7px;background:#4A5058;overflow:hidden;margin:4px 0 12px}.meter div i{display:block;height:100%;width:0;background:#fff;border-radius:7px}.meter div i.hot{background:#F0704E}.meter .p i{background:var(--o)}
+#pad{position:relative;width:150px;height:150px;border-radius:20px;background:var(--deep);border:2px solid var(--line);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#pad i{position:absolute;left:47px;top:47px;width:52px;height:52px;border-radius:50%;background:var(--o);pointer-events:none}
+#pad span{position:absolute;font-size:13px;color:var(--gray);left:0;right:0;text-align:center;top:6px;pointer-events:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.two .meter div{margin-bottom:0}.tip{font-size:15px;color:var(--gray)}#stage.drag canvas{cursor:grab}
+.nudge{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.nudge.one{grid-template-columns:1fr}.nudge .opt,.trig{text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}.trig{min-height:64px;font-size:18px}
+.zone div{position:relative;height:24px}.zone div b{position:absolute;left:40%;width:35%;top:0;bottom:0;border:3px solid #fff;border-radius:6px}
+.pass{border-radius:14px;background:#fff;color:var(--ink);padding:18px 20px;border-top:10px solid var(--o)}
+.pass h2{font-size:26px;font-weight:900;line-height:1.25}.pass dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.pass dt{color:#5B626C}.pass dd{margin:0;font-weight:700}
+.pass p{margin-top:12px;font-size:15px}
+#info{position:fixed;inset:0;margin:auto;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:14px;padding:22px;background:#fff;color:var(--ink);overflow-y:auto}
+#info::backdrop{background:#0009}#info h2{font-size:24px;font-weight:900}#info h3{font-size:17px;margin:18px 0 4px}#info ul{margin:0;padding-left:1.3em}#info a{color:#A85A12}#info .go{margin-top:18px;width:100%}
+@media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#panel{height:auto;max-height:56dvh}.head{left:14px;right:14px;top:10px}h1{font-size:21px}#body{padding:12px 16px 6px}#go{padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+.talk{grid-template-columns:68px minmax(0,1fr);gap:12px}.talk canvas{width:68px;height:68px}.talk p{font-size:16px;line-height:1.5}#ctrl{margin-top:12px;gap:8px}#steps{padding:4px 10px 0}.opt{min-height:48px;padding:6px 10px}}
+@media(max-width:860px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:1fr}#panel{height:100%;max-height:none}}
+@media(prefers-reduced-motion:reduce){#num.hit{animation-duration:.8s;transform:none}}
+.whys{display:grid;gap:10px}.why{border:1px solid #6A727D;border-radius:10px;background:#2F353D}.why summary{min-height:48px;padding:10px 14px;cursor:pointer;font-weight:700;line-height:1.4}.why summary b{color:var(--o);margin-right:6px}.why[open]{padding-bottom:12px}
+.why>:not(summary){margin:0 14px 10px}.why svg{display:block;width:100%;max-height:220px;border-radius:8px;background:var(--stage)}.why .rd{font-weight:700}.why label{display:block;font-size:14px;color:var(--gray)}.why input{height:36px}.why p{font-size:16px}.why>.deep{margin-bottom:0}.deep summary{padding:8px 0;min-height:44px;font-size:15px;color:var(--gray);text-decoration:underline;text-underline-offset:3px}.deep p{font-size:15px;color:#DDE1E7}
+.lens{border:1px solid #6A727D;border-radius:10px;overflow:hidden;background:#2F353D}.lens canvas{display:block;width:100%;height:auto;aspect-ratio:300/112}.lens p{padding:8px 12px;font-size:16px;line-height:1.45;min-height:62px}.opts.auto .opt{text-align:center}.opts.auto .go{font-size:16px;padding:0 8px}.lens p b{display:block;color:#F2A448;font-size:14px}.lens p.new{animation:fact 1.6s ease-out}@keyframes fact{0%{background:#8A4F12}100%{background:#2F353D00}}
+@media(max-width:860px){.lens p{padding:6px 10px;font-size:15px;min-height:56px}#panel:has(.lens){max-height:64dvh}#panel:has(.lens) .tip{display:none}#panel:has(.lens) .talk{grid-template-columns:44px minmax(0,1fr)}#panel:has(.lens) .talk canvas{width:44px;height:44px;border-radius:8px}#panel:has(.lens) .talk b{display:none}#panel:has(.lens) .talk p{font-size:15px;line-height:1.4}}
+.back{display:flex;align-items:center;justify-content:center;white-space:pre;text-decoration:none}.head h1{margin:0 auto 0 0}
+.again{display:none;flex:none;margin:0 20px calc(14px + env(safe-area-inset-bottom));min-height:48px;align-items:center;justify-content:center;border:2px solid #6A727D;border-radius:10px;color:#fff;font-weight:700;text-decoration:none}
+#panel:has(.pass) .again{display:flex}#panel:has(.pass) #go{padding-bottom:10px}
+@media(max-width:860px){.head{gap:6px}.back{padding:0;font-size:20px}.back span{display:none}.again{margin-inline:16px}#panel:has(.pass){max-height:66dvh}}
+@media(max-width:860px) and (orientation:landscape){#panel:has(.pass){max-height:none}}
+.credit{display:none;margin-top:12px;text-align:center;font-size:14px;color:#fff}.credit span{display:inline-block}#body:has(.link) .credit{display:block}
+#contact{display:none;margin-top:4px;flex-direction:column;align-items:center;font-size:14px;color:var(--gray)}#body:has(.link) #contact:not([hidden]){display:flex}#contact a{display:inline-flex;align-items:center;min-height:36px;color:var(--o);overflow-wrap:anywhere}
+</style>
+<script type="importmap">{"imports":{"three":"../lib/three.js","three/addons/environments/RoomEnvironment.js":"../lib/RoomEnvironment.js","three/addons/controls/OrbitControls.js":"../lib/OrbitControls.js"}}</script>
+</head><body>
+<div id="app">
+<section id="stage" aria-label="鋸切與銼磨 3D 舞台">
+<div id="wait">正在把工具擺上桌…</div>
+<div id="pins"></div><div id="num" aria-hidden="true"></div>
+<div class="head"><a class="icon back" href="../" aria-label="回任務選單">←<span> 任務選單</span></a><h1>鋸切與銼磨任務</h1><button class="icon" id="snd" aria-pressed="false">聲音：關</button></div>
+</section>
+<section id="panel"><nav id="steps" aria-label="關卡"></nav>
+<div id="body"><div class="talk" id="talk"><canvas id="av" width="184" height="184"></canvas><div aria-live="polite"><b id="who"></b><p id="txt"></p></div></div><div id="ctrl"></div><p class="credit"><span>開發：何政學（新北市立中正國中）</span></p><p id="contact" hidden></p></div>
+<div id="go"></div><a class="again" href="../">← 回任務選單，選下一個</a></section>
+</div>
+<dialog id="info" aria-labelledby="ih">
+<h2 id="ih">給老師：內容來源與待確認</h2>
+<p>這是試玩版，給學生使用前請老師先看過。它是課前練習，通過不代表可以自己使用工具。</p>
+<h3>手線鋸</h3>
+<ul><li>鋸齒朝握把：<a href="https://technologystudent.com/equip1/coping1.htm" target="_blank" rel="noopener">technologystudent.com</a>（英文）</li><li>用 V 形缺口托住木板、鋸條要拉緊、不硬推也不硬扭，不然會斷：<a href="https://www.woodsmith.com/article/perfect-cuts-with-coping-fret-saws-coping-saw/" target="_blank" rel="noopener">Woodsmith</a>（英文）</li></ul>
+<h3>折鋸</h3>
+<ul><li>打開後確認卡緊、不用就折起來、卡住時不硬推也不扭握柄：<a href="https://silkysaws.com/safety-use" target="_blank" rel="noopener">Silky 鋸子使用安全</a>（英文）</li><li>木條要先夾緊、淺溝怎麼鋸，在「手工具安全任務」的手鋸關</li><li>快鋸斷時，空著的手扶住要掉的那一塊，動作放輕：<a href="https://www.finehomebuilding.com/project-guides/framing/cutting-with-a-handsaw" target="_blank" rel="noopener">Fine Homebuilding</a>（英文）、<a href="https://www.mext.go.jp/a_menu/shotou/zukou/nokogiri/inclass/index.htm" target="_blank" rel="noopener">日本文部科學省 鋸子教學</a>（日文）。從下面托住，是畫面選用的做法</li></ul>
+<h3>弓形鋸和虎鉗</h3>
+<ul><li>鋸金屬時齒朝前、往前推才切；日式的木工鋸是往回拉才切，兩種方向不同：<a href="https://www.finepowertools.com/hand-tools/hacksaw-blade-direction/" target="_blank" rel="noopener">Fine Power Tools</a>（英文）。木工鋸也有往前推的款式，這裡教的是往回拉的折鋸</li><li>齒數是 2.54 公分有幾顆齒：<a href="https://openwa.pressbooks.pub/intromachining1/chapter/wa5-2/" target="_blank" rel="noopener">Introduction to Machining 5.2</a>（英文）。薄管用細齒：<a href="https://aimsindustrial.com.au/blogs/product-guides/hacksaw-blade-guide-tpi-materials-and-how-to-choose-the-right-blade" target="_blank" rel="noopener">AIMS 鋸條說明</a>（英文）</li><li>鋸齒朝前、往前推才用力、不扭鋸條：<a href="https://www.uab.edu/ehs/images/docs/gen/UAB_Shop_Safety_Manual_Final.pdf" target="_blank" rel="noopener">阿拉巴馬大學伯明罕分校工場安全手冊</a>（英文）</li><li>兩手拿、從慣用手那一側鋸、快斷時放慢、材料夾緊且少伸出來：<a href="https://tte-lisa.ac.uk/wp-content/uploads/vle_content/hs/sop/Handtools.pdf" target="_blank" rel="noopener">英國 TTE 手工具作業規範</a>（英文）</li><li>靠近鋸切的地方夾、一秒不超過一下、用整條鋸條：<a href="https://sites.google.com/education.nsw.gov.au/stage5metal/year-9/modules/8-hacksaws-and-their-use" target="_blank" rel="noopener">澳洲新南威爾斯州九年級金工教材</a>（英文）</li></ul>
+<h3>銼刀</h3>
+<ul><li>一定要有木柄、金屬屑用刷子清：<a href="https://www.uab.edu/ehs/images/docs/gen/UAB_Shop_Safety_Manual_Final.pdf" target="_blank" rel="noopener">同上，工場安全手冊</a>（英文）</li><li>往前推時用力、往回時放鬆、兩手一起用：<a href="https://wbmt2.tudelft.nl/werkplaatsen/IWS/Vijlen_EN.pdf" target="_blank" rel="noopener">台夫特理工大學</a>（英文）</li><li>拿材料以前先去掉毛邊：<a href="https://machineshop.engineering.gwu.edu/hand-tools" target="_blank" rel="noopener">喬治華盛頓大學</a>（英文）</li></ul>
+<h3>銼和磨的方向</h3>
+<ul><li>銼刀只有往前推會磨：<a href="https://fs.usda.gov/t-d/pubs/pdfpubs/pdf18232812P/Part07_Files.pdf" target="_blank" rel="noopener">美國林務署</a>（英文）</li><li>砂紙磨木頭要順著木紋，橫著磨刮痕會更明顯；號碼要一級一級往上換：<a href="https://www.woodcraft.com/blogs/sanding-finishing/sanding-basics" target="_blank" rel="noopener">Woodcraft</a>（英文）、<a href="https://web.ntnu.edu.tw/~481030068/files/teaching%20materials/%E6%9C%A8%E8%A3%BD%E5%93%81%E7%9A%84%E8%A8%AD%E8%A8%88%E8%88%87%E8%A3%BD%E4%BD%9C.pdf" target="_blank" rel="noopener">臺灣師大 木製品的設計與製作</a></li><li>砂紙號碼越小越粗，P 是歐洲的標示方式：<a href="https://www.bobvila.com/articles/sandpaper-grit-numbers/" target="_blank" rel="noopener">Bob Vila</a>（英文）</li></ul>
+<h3>木粉</h3>
+<ul><li>不用風吹、少用乾掃、用合適的吸塵器、結束後洗手：<a href="https://worksafe.govt.nz/topic-and-industry/dust/wood-dust-controlling-the-risks/" target="_blank" rel="noopener">紐西蘭職業安全局</a>（英文）。一般口罩只能少吸一點木粉，有集塵設備請優先使用</li></ul>
+<h3>「為什麼？」小卡的科學原理</h3>
+<p>遊戲裡有九張小卡，接在動作後面，點開才會看到，也可以拖動滑桿看變化。不看也能過關。</p>
+<ul><li>撥齒讓鋸路比鋸身寬，才不會卡住：<a href="https://corpora.tika.apache.org/base/docs/govdocs1/453/453252.html" target="_blank" rel="noopener">Crosscut Saw Manual</a>（英文）</li><li>至少三顆齒同時碰到材料：<a href="https://openwa.pressbooks.pub/intromachining1/chapter/wa5-2/" target="_blank" rel="noopener">Introduction to Machining 5.2</a>（英文）。管壁 2.5 毫米是舉例，齒數是用公式算的</li><li>鋸條過熱容易斷、硬的材料鋸慢一點：<a href="https://www.ise.ncsu.edu/processes/equipment/various-hand-tools/handsaws/" target="_blank" rel="noopener">北卡羅來納州立大學</a>（英文）</li><li>木材順著木紋拉很難拉斷，從側面扯開容易得多，有資料寫到相差 20 到 30 倍：<a href="https://canvas.umn.edu/courses/84688/pages/l13-wood-strength-and-mechanical-properties" target="_blank" rel="noopener">明尼蘇達大學課程</a>（英文）。不同樹種和受力方式會不一樣</li><li>砂紙顆粒大小（60 號約 0.26、120 號約 0.13、220 號約 0.07 毫米，歐規）：<a href="https://www.cs.rochester.edu/u/roche/rec.wood.misc/grit.sizes.html" target="_blank" rel="noopener">砂紙號數對照表</a>（英文）。不同標準會差一點</li><li>壓力、力矩、摩擦力的說明是國中課本的內容。圖是示意圖，為了看清楚畫得比較誇張</li></ul>
+<h3>「放大看」和「看一看」小畫面</h3><ul><li>是示意圖，齒的大小、碎屑和動作都畫得比較誇張，不是實際比例。</li><li>木頭纖維畫成一排一排的圓圈，方便學生看懂；真的木頭排列沒有這麼整齊。</li></ul>
+<h3>對應課綱</h3>
+<ul><li>齒尖的壓力：自然 Eb-Ⅳ-5</li><li>靠近虎鉗、用兩個夾具：自然 Eb-Ⅳ-2（力矩）</li><li>夾具夾緊、鋸子卡住：自然 Eb-Ⅳ-4（摩擦力）</li><li>鋸完會燙：自然 Ba-Ⅳ-1（能量轉換）</li><li>手工具操作：生 P-Ⅳ-3；木紋、齒數和砂紙的選擇：生 P-Ⅳ-5（材料的選用與加工處理）</li><li>出處：<a href="https://www.naer.edu.tw/upload/1/16/doc/820/十二年國民基本教育課程綱要國民中小學暨普通型高級中等校-自然科學領域.pdf" target="_blank" rel="noopener">自然科學領域課綱</a>、<a href="https://www.naer.edu.tw/upload/1/16/doc/2024/科技領域課程手冊(定稿版).pdf" target="_blank" rel="noopener">科技領域課程手冊</a>。哪一張對應哪一條是 Claude 配的，請老師確認。力矩、壓力多在八年級以後才教，七年級可以先看圖</li></ul>
+<h3>一般做法，沒有逐條找到出處</h3>
+<ul><li>轉彎時轉木板、左手放在鋸條旁邊、鋸條斷了請老師處理、折鋸收起來時手指離開溝、先銼小缺口再鋸圓管、剛鋸好的金屬等涼再拿、鋸子歪了先退出來扶正、砂紙包木塊、砂紙來回都會磨、有的鋸條會印齒數和箭頭</li><li>做到一半以後的「小技巧」：用整條鋸條、鋸在線的外面或旁邊、急彎先鋸掉旁邊的木頭、手推直不要扭、銼刀邊推邊往旁邊移、用銼刀刷清銼刀、邊角少磨、從側面看刮痕</li><li>速度條是遊戲設計，不是量出來的數字</li></ul>
+<h3>需要老師補充</h3>
+<ul><li>教室的手線鋸有沒有 V 形鋸台，鋸條是怎麼裝的</li><li>折鋸的開關在哪裡。遊戲裡是往回拉才切的款式；如果教室的鋸子不同，請學生照「看齒尖」的方法自己判斷</li><li>弓形鋸平常鋸什麼材料，虎鉗是固定在桌上，還是可以拿走的小虎鉗</li><li>金屬屑和斷掉的鋸條要丟在哪裡、有沒有吸塵器</li></ul>
+<button class="go" id="close">關閉</button>
+</dialog>
+<script src="../../config.js"></script>
+<script>
+// 聯絡資料讀社團首頁的 config.js，只在開場畫面顯示；讀不到就不顯示。
+{
+  const c = typeof SITE == 'undefined' ? {} : SITE.contact || {}, box = document.getElementById('contact');
+  if (c.tel) { const s = document.createElement('span'); s.textContent = c.tel; box.append(s); }
+  for (const m of [].concat(c.mail || []).filter(Boolean)) { const a = document.createElement('a'); a.href = 'mailto:' + m; a.textContent = m; box.append(a); }
+  box.hidden = !box.childNodes.length;
+}
+</script>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>科技教室安全任務</title>
-<meta name="description" content="科技教室安全互動教學的入口頁。學生掃 QR code 進來，先選年級，再從八個 3D 教學裡選一個：防護與應變、尺規畫線、手工具、組裝工具、線鋸機、鑽床、砂帶圓盤機、3D 列印機。老師可以按按鈕把 QR code 放大投影。炭灰底、淺灰圖卡、金橘色，有太空人小零和阿Z。">
+<meta name="description" content="科技教室安全互動教學的入口頁。學生掃 QR code 進來，先選年級，再從九個 3D 教學裡選一個：防護與應變、尺規畫線、手工具、鋸切與銼磨、組裝工具、線鋸機、鑽床、砂帶圓盤機、3D 列印機。老師可以按按鈕把 QR code 放大投影。炭灰底、淺灰圖卡、金橘色，有太空人小零和阿Z。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
@@ -39,8 +39,8 @@ dialog .q{height:min(90vh,52vw);aspect-ratio:1}.q svg{display:block;width:100%;h
 .dz{color:var(--o);font-size:34px}.cnt{display:flex;gap:18px;font:900 clamp(40px,6vw,84px)/1 "Big Shoulders Stencil Display",sans-serif;margin-top:auto;color:#fff}.cnt i{font-style:normal}.cnt i:nth-child(1){color:#4A515C}.cnt i:nth-child(2){color:#7A808A}
 .side strong{font-size:clamp(32px,5vw,76px);font-weight:900;line-height:1.18;margin-top:10px}.side p{font-size:clamp(17px,1.9vw,28px);margin:10px 0 24px}.side img{position:absolute;right:0;top:0;height:42%;width:auto}
 .side button{align-self:start;background:none;color:#fff;border-color:#6A727D}
-@media(min-width:900px){.basic{grid-template-columns:repeat(3,minmax(0,1fr))}.basic h3{font-size:24px}.basic p{font-size:17px}}
-@media(max-width:899px){.basic a:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.basic a:nth-child(3) .t{display:grid;align-content:center}}
+@media(min-width:900px){.basic{grid-template-columns:repeat(3,minmax(0,1fr))}.basic h3{font-size:24px}.basic p{font-size:17px}#basic{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:899px){#mach a:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#mach a:nth-child(3) .t{display:grid;align-content:center}}
 @media(max-width:699px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:8px;padding-block:14px}header p{font-size:16px;margin-top:8px}header button{display:none}.brand{padding-top:10px}.brand b{font-size:20px}h2{margin-top:20px;font-size:20px}.g{gap:10px}.t{padding:10px 12px 12px}h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.pic img{transition:none}}
 .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px;padding:6px;border-radius:14px;background:#1B1F24}
@@ -80,6 +80,7 @@ const first = [['basics', '防護與應變', '手套、口罩、耳罩怎麼選�
 const basic = [
   ['marking', '尺規畫線', '量尺寸、畫工作線，再照線加工'],
   ['handtools', '手工具', '圍裙、美工刀、手鋸、熱熔膠槍、電烙鐵'],
+  ['sawfile', '鋸切與銼磨', '手線鋸、折鋸、弓形鋸、銼刀和砂紙'],
   ['assembly', '組裝工具', '起子、鎚子、鉗子、六角板手'],
 ];
 const mach = [
@@ -90,9 +91,9 @@ const mach = [
 const center = [['printer', '3D 列印機', '開始列印，再把作品取下來']];
 // 各年級清單上有、但還沒有任務的工具
 const TODO = {
-  7: ['手線鋸', '弓形鋸', '銼刀', '手搖鑽', '手電鑽', '電烙燒筆'],
-  8: ['手線鋸', '弓形鋸', '銼刀', '手搖鑽', '鋼剪', '剝線鉗', '扳手', '手電鑽', '刻磨機', '熱風槍', '直線加熱器', '吸錫器', '三用電錶'],
-  9: ['手線鋸', '銼刀', '剝線鉗', '刻磨機', '吸錫器', '三用電錶'],
+  7: ['手搖鑽', '手電鑽', '電烙燒筆'],
+  8: ['手搖鑽', '鋼剪', '剝線鉗', '扳手', '手電鑽', '刻磨機', '熱風槍', '直線加熱器', '吸錫器', '三用電錶'],
+  9: ['剝線鉗', '刻磨機', '吸錫器', '三用電錶'],
 };
 const WATCH = { 7: ['帶鋸機', '只看老師操作，學生不動手。'] };
 const NAMES = { 0: '全部', 7: '七年級', 8: '八年級', 9: '九年級' }, $ = i => document.getElementById(i);
