@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>防護與應變任務</title>
+<meta name="description" content="科技教室防護與應變的 3D 互動教學。太空人小零和阿Z 帶學生認識護目鏡、口罩、耳罩、手套、急救箱、滅火器和總開關，練習什麼工作戴什麼手套、用滅火器拉瞄壓掃、處理割傷、眼睛進木屑、燙傷和觸電，最後做小考並拿到通過卡。手機和電腦都能玩，淺灰舞台配炭灰面板與金橘色。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#24282E;--deep:#1B1F24;--line:#4A515C;--gray:#B4BAC3;--o:#E8922E;--stage:#E6E9EE}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+#app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 440px}
+#stage{position:relative;background:var(--stage);color:var(--ink);overflow:hidden}
+#stage canvas{display:block;position:absolute;inset:0;touch-action:none}
+.head{position:absolute;left:20px;right:20px;top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;pointer-events:none}
+.head>*{pointer-events:auto}
+h1{background:#E6E9EED9;border-radius:8px;padding:2px 10px;margin-left:-10px;font-size:28px;font-weight:900;line-height:1.2}
+.icon{flex:none;min-width:44px;height:44px;padding:0 12px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;padding:20px}
+#num{position:absolute;inset:0;display:grid;place-content:center;font:900 min(44vh,44vw)/1 "Big Shoulders Stencil Display",sans-serif;color:var(--o);opacity:0;pointer-events:none}
+#num.hit{animation:n .8s ease-out}@keyframes n{0%{opacity:0;transform:scale(1.5)}25%{opacity:.85}100%{opacity:0;transform:scale(.8)}}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--ink);background:var(--o);color:#1B1F24;font-weight:700;white-space:nowrap}
+.tagline{position:absolute;left:0;top:0;padding:4px 12px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;white-space:nowrap;pointer-events:none}
+.tagline::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:var(--ink)}
+.tagline.flat::after{display:none}
+#panel{display:flex;flex-direction:column;background:var(--ink);height:100%;overflow:hidden}
+#steps{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px 14px 0}
+#steps button{border:0;background:none;padding:0 0 6px;min-height:44px;font-size:13px;color:var(--gray);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;align-items:stretch;text-align:center;white-space:nowrap}
+#steps i{height:7px;border-radius:4px;background:#4A5058}
+#steps .ok i{background:var(--o);box-shadow:0 0 10px #E8922E99}#steps [aria-current]{color:#fff;font-weight:700}#steps [aria-current]:not(.ok) i{background:#fff}
+#body{flex:1;overflow-y:auto;padding:16px 20px 12px;overscroll-behavior:contain}
+.talk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.talk canvas{width:92px;height:92px;border-radius:12px;background:var(--stage)}
+.talk b{display:block;color:var(--o);line-height:1.3;margin-bottom:2px}.talk p{font-size:17px}
+.talk.bad canvas{background:#F0C9BE}.talk.good canvas{background:#F6DDBB}
+#ctrl{margin-top:16px;display:grid;gap:10px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts.one{grid-template-columns:1fr}
+.opt{min-height:52px;padding:8px 12px;border:1px solid #6A727D;border-radius:8px;background:none;text-align:left;line-height:1.35;font-weight:700}
+.opt small{display:block;font-size:14px;font-weight:400;color:var(--gray)}
+.opt:hover{background:#2F353D}.opt[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}.opt[aria-pressed=true] small{color:#4A515C}
+.opt:disabled{opacity:.5;cursor:default}
+.opt.right{border-color:var(--o);box-shadow:inset 0 0 0 1px var(--o)}
+label.sl{display:grid;gap:4px;font-weight:700}label.sl small{font-weight:400;color:var(--gray);font-size:14px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
+#go{flex:none;padding:10px 20px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.go{min-height:52px;border:0;border-radius:10px;background:var(--o);color:#1B1F24;font-weight:900;font-size:18px;padding:0 16px}.go:hover{background:#F2A448}.go:disabled{background:#4A5058;color:#B4BAC3;cursor:default}
+.link{background:none;border:0;min-height:44px;text-decoration:underline;color:var(--gray);text-underline-offset:3px}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
+.meter{font-weight:700;font-size:15px}.meter div{height:14px;border-radius:7px;background:#4A5058;overflow:hidden;margin:4px 0 12px}.meter div i{display:block;height:100%;width:0;background:#fff;border-radius:7px}.meter div i.hot{background:#F0704E}.meter .p i{background:var(--o)}
+#pad{position:relative;width:150px;height:150px;border-radius:20px;background:var(--deep);border:2px solid var(--line);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#pad i{position:absolute;left:47px;top:47px;width:52px;height:52px;border-radius:50%;background:var(--o);pointer-events:none}
+#pad span{position:absolute;font-size:13px;color:var(--gray);left:0;right:0;text-align:center;top:6px;pointer-events:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.two .meter div{margin-bottom:0}.tip{font-size:15px;color:var(--gray)}#stage.drag canvas{cursor:grab}
+.nudge{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.nudge.one{grid-template-columns:1fr}.nudge .opt,.trig{text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}.trig{min-height:64px;font-size:18px}
+.zone div{position:relative;height:24px}.zone div b{position:absolute;left:40%;width:35%;top:0;bottom:0;border:3px solid #fff;border-radius:6px}
+.pass{border-radius:14px;background:#fff;color:var(--ink);padding:18px 20px;border-top:10px solid var(--o)}
+.pass h2{font-size:26px;font-weight:900;line-height:1.25}.pass dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.pass dt{color:#5B626C}.pass dd{margin:0;font-weight:700}
+.pass p{margin-top:12px;font-size:15px}
+#info{position:fixed;inset:0;margin:auto;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:14px;padding:22px;background:#fff;color:var(--ink);overflow-y:auto}
+#info::backdrop{background:#0009}#info h2{font-size:24px;font-weight:900}#info h3{font-size:17px;margin:18px 0 4px}#info ul{margin:0;padding-left:1.3em}#info a{color:#A85A12}#info .go{margin-top:18px;width:100%}
+@media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#panel{height:auto;max-height:56dvh}.head{left:14px;right:14px;top:10px}h1{font-size:21px}#body{padding:12px 16px 6px}#go{padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+.talk{grid-template-columns:68px minmax(0,1fr);gap:12px}.talk canvas{width:68px;height:68px}.talk p{font-size:16px;line-height:1.5}#ctrl{margin-top:12px;gap:8px}#steps{padding:4px 10px 0}.opt{min-height:48px;padding:6px 10px}}
+@media(max-width:860px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:1fr}#panel{height:100%;max-height:none}}
+@media(prefers-reduced-motion:reduce){#num.hit{animation-duration:.8s;transform:none}}
+.back{display:flex;align-items:center;justify-content:center;white-space:pre;text-decoration:none}.head h1{margin:0 auto 0 0}
+.again{display:none;flex:none;margin:0 20px calc(14px + env(safe-area-inset-bottom));min-height:48px;align-items:center;justify-content:center;border:2px solid #6A727D;border-radius:10px;color:#fff;font-weight:700;text-decoration:none}
+#panel:has(.pass) .again{display:flex}#panel:has(.pass) #go{padding-bottom:10px}
+@media(max-width:860px){.head{gap:6px}.back{padding:0;font-size:20px}.back span{display:none}.again{margin-inline:16px}#panel:has(.pass){max-height:66dvh}}
+@media(max-width:860px) and (orientation:landscape){#panel:has(.pass){max-height:none}}
+.credit{display:none;margin-top:12px;text-align:center;font-size:14px;color:#fff}.credit span{display:inline-block}#body:has(.link) .credit{display:block}
+#contact{display:none;margin-top:4px;flex-direction:column;align-items:center;font-size:14px;color:var(--gray)}#body:has(.link) #contact:not([hidden]){display:flex}#contact a{display:inline-flex;align-items:center;min-height:36px;color:var(--o);overflow-wrap:anywhere}
+</style>
+<script type="importmap">{"imports":{"three":"../lib/three.js","three/addons/environments/RoomEnvironment.js":"../lib/RoomEnvironment.js","three/addons/controls/OrbitControls.js":"../lib/OrbitControls.js"}}</script>
+</head><body>
+<div id="app">
+<section id="stage" aria-label="手工具 3D 舞台">
+<div id="wait">正在把護具擺上桌…</div>
+<div id="pins"></div><div id="num" aria-hidden="true"></div>
+<div class="head"><a class="icon back" href="../" aria-label="回任務選單">←<span> 任務選單</span></a><h1>防護與應變任務</h1><button class="icon" id="snd" aria-pressed="false">聲音：關</button></div>
+</section>
+<section id="panel"><nav id="steps" aria-label="關卡"></nav>
+<div id="body"><div class="talk" id="talk"><canvas id="av" width="184" height="184"></canvas><div aria-live="polite"><b id="who"></b><p id="txt"></p></div></div><div id="ctrl"></div><p class="credit"><span>開發：何政學（新北市立中正國中）</span></p><p id="contact" hidden></p></div>
+<div id="go"></div><a class="again" href="../">← 回任務選單，選下一個</a></section>
+</div>
+<dialog id="info" aria-labelledby="ih">
+<h2 id="ih">給老師：內容來源與待確認</h2>
+<p>這是試玩版，給學生使用前請老師先看過。它是課前練習，不能代替學校的消防演練和急救訓練。</p>
+<h3>手套</h3>
+<ul><li>手指可能碰到鑽孔機等旋轉刃具時不可戴手套：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060009" target="_blank" rel="noopener">職業安全衛生設施規則第 56 條</a>。這是職場的規定，這裡拿來當教學依據</li><li>環帶砂磨機和線鋸機禁戴手套，並戴護目鏡：<a href="https://2blog.ilc.edu.tw/pulus108/wp-content/uploads/sites/434/2019/04/safe_rule.pdf" target="_blank" rel="noopener">冬山國中生活科技教室安全守則</a></li></ul>
+<h3>耳罩</h3>
+<ul><li>隔一隻手臂要提高音量才能說話，就可能太吵：<a href="https://www.cdc.gov/niosh/noise/prevent/understand.html" target="_blank" rel="noopener">美國 NIOSH</a>（英文）</li></ul>
+<h3>滅火</h3>
+<ul><li>拉、瞄、壓、掃，先確保背後的退路，火變大就離開並關門，電器起火不用水：<a href="https://www.119.gov.taipei/News_Content.aspx?n=8596F77D9E4E63F5&sms=AD3EFF21BFE28C6B&s=F7A5356156F31581" target="_blank" rel="noopener">臺北市政府消防局</a></li></ul>
+<h3>受傷</h3>
+<ul><li>沖 15 到 30 分鐘、脫、泡 30 分鐘、蓋、送：<a href="https://mohw.gov.tw/cp-7172-84404-1.html" target="_blank" rel="noopener">衛生福利部</a></li><li>直接加壓，至少 5 到 10 分鐘，不要太早放開：<a href="https://monthly.nfa.gov.tw/article.php?id=3131" target="_blank" rel="noopener">內政部消防署《消防月刊》</a></li><li>眼睛有異物不揉、用乾淨的水沖、刺在裡面的不要拔：<a href="https://www.mayoclinic.org/first-aid/first-aid-eye/basics/art-20056645" target="_blank" rel="noopener">Mayo Clinic</a>（英文）</li><li>觸電先切斷電源，不可空手碰觸傷者：<a href="https://www.labour.gov.hk/eng/public/os/E/ElectricShock.pdf" target="_blank" rel="noopener">香港勞工處</a>（英文）</li></ul>
+<h3>一般做法，沒有逐條找到出處</h3>
+<ul><li>搬有毛邊的鐵片戴工作手套、拿剛加熱的壓克力戴耐熱手套、口罩壓緊鼻樑鐵條、戴耳罩先約好手勢</li><li>防塵口罩不能靠它擋焊煙、壓力錶指針在綠色區、滅火器不用搖、燙傷不塗牙膏、泡水發抖就要停</li></ul>
+<h3>需要老師補充</h3>
+<ul><li>滅火器、急救箱、總開關和出口在教室的哪裡。目前請學生自己找，之後可以放教室照片</li><li>學生能不能自己用滅火器。目前寫成：先告訴老師，老師說可以、也在旁邊，才能用</li><li>教室有哪幾種手套、耳罩夠不夠一人一副</li><li>受傷時由誰處理、保健室怎麼聯絡</li></ul>
+<button class="go" id="close">關閉</button>
+</dialog>
+<script src="../../config.js"></script>
+<script>
+// 聯絡資料讀社團首頁的 config.js，只在開場畫面顯示；讀不到就不顯示。
+{
+  const c = typeof SITE == 'undefined' ? {} : SITE.contact || {}, box = document.getElementById('contact');
+  if (c.tel) { const s = document.createElement('span'); s.textContent = c.tel; box.append(s); }
+  for (const m of [].concat(c.mail || []).filter(Boolean)) { const a = document.createElement('a'); a.href = 'mailto:' + m; a.textContent = m; box.append(a); }
+  box.hidden = !box.childNodes.length;
+}
+</script>
+<script type="module" src="app.js"></script>
+</body></html>
