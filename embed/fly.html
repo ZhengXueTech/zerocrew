@@ -76,6 +76,8 @@ try {
   const r = await sync.login({ school: c.school || '', classId: info.room, seat: String(info.me.seat), name: '', pw: info.me.pin }, { onWait: () => { $('m').textContent = '現在很多人在登入，正在自動重試…'; } });
   if (!r.ok) throw new Error(r.error || '登入失敗。');
   keepQueued(mine); sync.examEnd();
+  /* 上一次還沒傳完的成績，等它傳完再換頁（最多 12 秒）。傳到一半就換頁，模擬器會再傳一次，同一次飛行變成兩筆。 */
+  for (let i = 0; i < 60 && sync.status().pending && !sync.status().error; i++) { $('m').textContent = '正在把上一次的成績傳完…'; await new Promise(r => setTimeout(r, 200)); }
   if (!x) location.replace(SIM + 'index.html');
   else {
     const { LEVELS } = await import(SIM + 'data/levels-manifest.js'), e = await sync.examStart(x, LEVELS);

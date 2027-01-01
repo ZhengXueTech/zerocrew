@@ -110,14 +110,113 @@ a.lk span{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold)}
 .fl table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 12px}.fl td{padding:7px 6px;border-bottom:1px solid var(--line)}.fl td.n{text-align:right;white-space:nowrap}.fl tr.no td{color:var(--gray-light)}
 .fl .bd{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.fl .bd div{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--gray-light)}.fl .bd .on{border:1px solid var(--gold)}
 .fl .bd b{display:block;font-size:15px;color:var(--ink)}.fl .bd .on b{color:var(--gold)}.fl .one{padding:0 0 14px 4px}
+
+/* ---- 太空站版 ---- */
+.hero{padding:0;min-height:400px;margin-bottom:0;border-radius:22px 22px 0 0;background:#171A1F;isolation:isolate}
+.hero::after{display:none}
+.hero .sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero .t{padding:38px 32px 30px;width:56%;position:relative}
+.hero h1{margin:4px 0 2px;font-size:clamp(34px,6vw,54px);line-height:1.15}
+.hero .plain{display:block;font-size:17px;font-weight:700;color:var(--gray-light);margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:27em}.hero p.small{font-size:13.5px}
+.hero .duo{position:absolute;right:26px;bottom:34px;width:38%;max-width:350px;height:auto;animation:float 6s ease-in-out infinite}
+.hero .st{position:absolute;right:60px;top:26px;width:30%;max-width:300px;z-index:-1}
+.hero:has(+ .deck[hidden]){border-radius:22px;margin-bottom:18px}
+.nb{white-space:nowrap}
+.hero .go{margin-top:18px}.hero .go:empty{display:none}
+@keyframes float{50%{transform:translateY(-10px)}}
+/* 艙位導覽：一節一節接在桁架上 */
+.deck{position:relative;background:var(--charcoal-2);border-radius:0 0 22px 22px;padding:20px 18px 22px;margin-bottom:18px}
+.deck[hidden]{display:none}
+.deck ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;position:relative}
+.deck ul::before{content:"";position:absolute;left:10px;right:10px;top:50%;height:10px;margin-top:-5px;border:solid var(--gray);border-width:2px 0;background:repeating-linear-gradient(60deg,transparent 0 9px,var(--gray) 9px 11px)}
+.deck a{position:relative;display:block;height:100%;min-height:76px;background:var(--charcoal);border:2px solid var(--gray);border-radius:22px;padding:13px 16px;text-decoration:none}
+.deck a:hover{border-color:var(--gold)}
+.deck b{display:block;font-size:17px;line-height:1.35}.deck small{display:block;font-size:13px;line-height:1.45;color:var(--gray-light)}
+.say{font-size:.72em;font-weight:500;color:var(--gray-light);margin-left:.5em;display:inline-block;letter-spacing:0}
+.duel,.fl{scroll-margin-top:14px;padding:22px}.grp{scroll-margin-top:14px}
+.duel h3,.fl h3{font-size:24px;line-height:1.35}.duel h4,.fl h4{font-size:17px;color:var(--ink)}
+.duel .head{display:flex;gap:18px;align-items:center;justify-content:space-between}.duel .head img{width:190px;height:auto;flex:none;margin:-6px 0}
+.duel .mission{border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin:12px 0}
+.duel .mission .lv{font-size:21px;font-weight:900}
+.duel .sim{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0 0}.duel .sim h4{margin:0}.duel .sim .seat{margin:8px 0 0}
+.voy{list-style:none;margin:0;padding:0}
+.voy li{display:grid;grid-template-columns:34px 7em 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.voy .r{font-family:var(--f-num);font-weight:900;font-size:22px}.voy .p{white-space:nowrap}
+.voy .way{height:2px;background:repeating-linear-gradient(90deg,var(--gray) 0 4px,transparent 4px 10px);position:relative}
+.voy .way i{position:absolute;left:0;top:-1px;height:4px;border-radius:4px;background:var(--gray-light)}
+.voy .way i::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--white)}
+.voy .mine{color:var(--gold);font-weight:700}.voy .mine i,.voy .mine i::after{background:var(--gold)}
+.route{scroll-margin-top:14px;background:var(--charcoal-2);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:26px}
+.route h3{margin:0 0 4px;font-size:24px;line-height:1.35;color:var(--ink);letter-spacing:0}.route h4{margin:26px 0 4px;font-size:17px}.route p{margin:4px 0 0;color:var(--gray-light);font-size:14px}
+.route ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.route ol li{position:relative;text-align:center;padding:0 6px}.route ol li+li::before{content:"";position:absolute;top:31px;right:calc(50% + 38px);left:calc(-50% + 38px);border-top:2px dashed var(--gray)}
+.route ol svg{display:block;width:64px;height:64px;margin:0 auto 8px}.route ol b{display:block;font-size:17px}.route ol small{display:block;font-size:13px;line-height:1.5;color:var(--gray-light)}
+.route .off svg{opacity:.55}.route .off b{color:var(--gray-light)}.route .off .tag{margin-top:6px;border-style:dashed}
+.route ul{list-style:none;margin:8px 0 0;padding:0}.route ul li{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.route ul b{font-size:17px}.route ul small{display:block;color:var(--gray-light);font-size:13.5px;line-height:1.6}.route ul .tag{margin-top:3px}
+.lk .bay{display:block;color:var(--gold);font-size:13px;font-weight:700;margin:0}
+@media(max-width:640px){
+ .route{padding:18px 16px}.route ol{grid-template-columns:minmax(0,1fr);gap:14px}.route ol li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;text-align:left;padding:0;align-items:center}
+ .route ol svg{width:52px;height:52px;margin:0;grid-row:1/3}.route ol b{align-self:end}.route ol small{align-self:start}.route .off .tag{margin:2px 0 0}
+ .route ol li+li::before{top:-14px;height:14px;left:25px;right:auto;border-top:0;border-left:2px dashed var(--gray)}
+ .route ul li{grid-template-columns:minmax(0,1fr) auto}.route ul li>div{grid-column:1/-1;grid-row:2}
+ .hero .st{left:20px;right:auto;top:20px;width:210px}.hero .t{width:auto;padding:96px 20px 0}.hero .duo{position:static;display:block;width:78%;margin:6px auto 22px}
+ .deck{padding:16px 12px}.deck ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.deck ul::before{left:50%;right:auto;top:10px;bottom:10px;width:10px;height:auto;margin:0 0 0 -5px;border-width:0 2px;background:repeating-linear-gradient(30deg,transparent 0 9px,var(--gray) 9px 11px)}
+ .deck li:last-child:nth-child(odd){grid-column:1/-1}.deck a{padding:11px 13px}.duel,.fl{padding:18px 16px}.duel .head{display:block}.duel .head img{display:block;width:150px;margin:0 auto 6px}
+ .duel h3 .say,.fl h3 .say{display:block;margin:2px 0 0}
+ .voy li{grid-template-columns:26px 1fr auto}.voy .way{grid-column:2/-1;grid-row:2}
+}
+@media(prefers-reduced-motion:reduce){.hero .duo{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="sec-h"><span class="eyebrow">Crew Only</span><h2>隊內中心</h2><p>這頁只給 Zero Crew 隊員與老師使用，網址請勿外流。</p></div>
+  <header class="hero"><svg class="sky" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="#fff"><circle cx="601" cy="34" r="1" opacity="0.35"/><circle cx="851" cy="294" r="0.8" opacity="0.35"/><circle cx="650" cy="326" r="0.8" opacity="0.8"/><circle cx="604" cy="208" r="0.8" opacity="0.35"/><circle cx="52" cy="290" r="1" opacity="0.55"/><circle cx="320" cy="291" r="1" opacity="0.35"/><circle cx="600" cy="297" r="1" opacity="0.55"/><circle cx="66" cy="321" r="1" opacity="0.55"/><circle cx="701" cy="277" r="1.8" opacity="0.55"/><circle cx="481" cy="304" r="1.8" opacity="0.55"/><circle cx="803" cy="129" r="0.8" opacity="0.8"/><circle cx="751" cy="234" r="1.3" opacity="0.8"/><circle cx="780" cy="180" r="1" opacity="0.55"/><circle cx="436" cy="25" r="0.8" opacity="0.8"/><circle cx="591" cy="165" r="1.3" opacity="0.8"/><circle cx="363" cy="309" r="1.8" opacity="0.8"/><circle cx="821" cy="238" r="0.8" opacity="0.35"/><circle cx="972" cy="143" r="1.8" opacity="0.8"/><circle cx="685" cy="38" r="0.8" opacity="0.8"/><circle cx="723" cy="163" r="1.8" opacity="0.55"/><circle cx="738" cy="202" r="1.3" opacity="0.35"/><circle cx="968" cy="241" r="1.3" opacity="0.35"/><circle cx="630" cy="64" r="1.8" opacity="0.35"/><circle cx="889" cy="286" r="1.3" opacity="0.8"/><circle cx="856" cy="306" r="1" opacity="0.55"/><circle cx="293" cy="7" r="1" opacity="0.55"/><circle cx="712" cy="268" r="0.8" opacity="0.55"/><circle cx="926" cy="291" r="1.8" opacity="0.55"/><circle cx="654" cy="210" r="0.8" opacity="0.35"/><circle cx="5" cy="295" r="1" opacity="0.8"/><circle cx="900" cy="111" r="1.8" opacity="0.35"/><circle cx="654" cy="134" r="1.3" opacity="0.8"/><circle cx="874" cy="254" r="1.8" opacity="0.55"/><circle cx="853" cy="87" r="0.8" opacity="0.35"/><circle cx="978" cy="275" r="1.3" opacity="0.35"/><circle cx="711" cy="283" r="0.8" opacity="0.8"/><circle cx="233" cy="318" r="1" opacity="0.35"/><circle cx="842" cy="210" r="1" opacity="0.35"/><circle cx="34" cy="19" r="1.3" opacity="0.55"/><circle cx="832" cy="183" r="1.3" opacity="0.35"/></g>
+<ellipse cx="560" cy="960" rx="1150" ry="640" fill="#2F343B"/><ellipse cx="560" cy="972" rx="1150" ry="640" fill="#383E46"/>
+<g stroke="#7A808A" stroke-opacity=".35" fill="none"><ellipse cx="560" cy="988" rx="1150" ry="640"/><ellipse cx="560" cy="1004" rx="1150" ry="640"/><ellipse cx="560" cy="1020" rx="1150" ry="640"/></g>
+</svg><svg class="st" viewBox="0 0 300 92" aria-hidden="true"><g><path d="M0 40h300M0 50h300" stroke="#7A808A" stroke-width="2.5"/><path d="M0 50l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10" stroke="#7A808A" stroke-width="1.5" fill="none"/>
+<g fill="#7A808A"><g transform="translate(2 0)"><rect width="52" height="34" rx="3"/><path d="M13 0v34M26 0v34M39 0v34M0 17h52" stroke="#24282E" stroke-width="1.5"/></g><g transform="translate(246 0)"><rect width="52" height="34" rx="3"/><path d="M13 0v34M26 0v34M39 0v34M0 17h52" stroke="#24282E" stroke-width="1.5"/></g><g transform="translate(0 56)"><g transform="translate(2 0)"><rect width="52" height="34" rx="3"/><path d="M13 0v34M26 0v34M39 0v34M0 17h52" stroke="#24282E" stroke-width="1.5"/></g><g transform="translate(246 0)"><rect width="52" height="34" rx="3"/><path d="M13 0v34M26 0v34M39 0v34M0 17h52" stroke="#24282E" stroke-width="1.5"/></g></g></g>
+<rect x="74" y="28" width="62" height="34" rx="17" fill="#F7F5F0"/><rect x="164" y="28" width="62" height="34" rx="17" fill="#F7F5F0"/>
+<circle cx="96" cy="45" r="6" fill="#24282E"/><circle cx="114" cy="45" r="6" fill="#E8922E"/><circle cx="186" cy="45" r="6" fill="#E8922E"/><circle cx="204" cy="45" r="6" fill="#24282E"/>
+<rect x="128" y="4" width="44" height="82" rx="22" fill="#F7F5F0"/><rect x="137" y="14" width="26" height="62" rx="13" fill="#24282E"/><circle cx="150" cy="34" r="5" fill="#E8922E"/><circle cx="150" cy="56" r="5" fill="#C4CBD5"/></g></svg>
+    <div class="t"><h1>Zero 太空站</h1><span class="plain">隊內中心</span>
+      <p>中正國中上空，有一座 Zero 太空站。報到拿到通行證，就能登站。小零和阿Z 會帶你做行前訓練、認識每個艙。準備好了，就倒數升空，飛向深空。</p>
+      <p class="small">這頁只給 Zero Crew 隊員與老師使用，網址請勿外流。</p><div class="go" id="go"></div></div>
+    <img class="duo" src="station-hi.webp" width="900" height="486" alt="小零和阿Z 在太空站外揮手"></header>
+  <nav class="deck" id="deck" aria-label="太空站艙位" hidden></nav>
   <div id="out"><div class="lock">讀取中…</div></div>
 </div>
 <script>
+/* 太空站故事的名稱都在這裡改。say 是原本的說法，會一起顯示，學生才找得到 */
+const STORY = {
+  league: '深空聯賽', division: '無人機組',                 // 以後加項目，就換組別
+  board: { name: '深空航程榜', say: '總榜' }, mission: '本週任務',
+  sim: { name: '模擬艙', say: '自由練習' }, log: { name: '航行日誌', say: '我的飛行紀錄' }, crewLog: { name: '全隊航行日誌', say: '社員飛行紀錄' },
+  badge: { name: '任務徽章', say: '模擬器徽章' }, lab: { name: '工程艙', say: 'PowerTech 選手區' },
+  news: { name: '艙內廣播', say: '隊內公告' }, train: { name: '行前訓練', say: '科技教室安全任務' },
+  route: { name: '遠征路線', say: '我們參加的比賽' }, pass: { name: '登站通行證', say: '專屬連結' }, control: '任務控制中心'
+};
+/* 遠征路線：階段和比賽都在這裡改。off: 1 ＝ 顯示「尚未解鎖」。這裡只放故事，不寫大會比賽名稱（2027-01-01 決定）；kind 是項目類別 */
+const STAGES = [
+  { name: '行前訓練', say: '安全任務、基本功', pic: '<path d="M6 46h52" stroke="#7A808A" stroke-width="3"/><path d="M32 10c8 6 9 16 9 24H23c0-8 1-18 9-24z" fill="#F7F5F0"/><path d="M23 28l-7 10h7zM41 28l7 10h-7z" fill="#7A808A"/><path d="M27 36h10l-5 9z" fill="#E8922E"/>' },
+  { name: '深空聯賽', say: '隊內比賽', pic: '<path d="M4 32h56" stroke="#7A808A" stroke-width="3"/><path d="M5 20h12v24H5zM47 20h12v24H47z" fill="#7A808A"/><rect x="22" y="13" width="20" height="38" rx="10" fill="#F7F5F0"/><circle cx="32" cy="26" r="4" fill="#E8922E"/><circle cx="32" cy="38" r="4" fill="#24282E"/>' },
+  { name: '近地遠征', say: '新北市賽、區域賽', pic: '<circle cx="32" cy="32" r="17" fill="#C4CBD5"/><path d="M21 27c5-7 10-3 9 1s5 3 4 8-8 4-9 0-5-4-4-9zM38 21c5 0 8 5 8 9-4 2-9-4-8-9z" fill="#7A808A"/><ellipse cx="32" cy="32" rx="29" ry="9" transform="rotate(-24 32 32)" fill="none" stroke="#E8922E" stroke-width="2"/>' },
+  { name: '深空遠征', say: '全國賽', pic: '<circle cx="32" cy="32" r="21" fill="#F7F5F0"/><path d="M13 24h38M11 32h42M13 40h38" stroke="#7A808A" stroke-width="4"/><ellipse cx="41" cy="40" rx="6" ry="4" fill="#E8922E"/>' },
+  { name: '星際遠征', say: '世界賽', off: 1, pic: '<path d="M32 8l5 19 19 5-19 5-5 19-5-19-19-5 19-5z" fill="#C4CBD5"/><circle cx="13" cy="13" r="2" fill="#C4CBD5"/><circle cx="52" cy="50" r="2" fill="#C4CBD5"/><circle cx="51" cy="14" r="1.5" fill="#C4CBD5"/>' }
+];
+const CONTESTS = [
+  { name: '機械艦隊', kind: '機器人', text: '自己造機器人，登陸未知星球。', items: [['補給投送', '把補給投進艙口'], ['清除太空碎片', '把航道清乾淨']] },
+  { name: '護航戰隊', kind: '無人機足球', text: '小隊合作，突破防線，穿過光環。' },
+  { name: '星球探測車', kind: '智慧小車', text: '和盟友一起探索地表，搶下據點。' },
+  { name: '聯合探測隊', kind: '機器人聯盟', text: '和別的隊伍結盟，一起完成任務。' },
+  { name: '緊急維修任務', kind: '生活科技', text: '時間有限，用手邊的材料解決問題。' }
+];
+const routeHtml = () => '<div class="grp" id="route"><div class="route"><h3>' + say(STORY.route) + '</h3><p>從校內一路飛到全國，一站比一站遠。</p><ol>' +
+  STAGES.map(s => '<li class="' + (s.off ? 'off' : '') + '"><svg viewBox="0 0 64 64" aria-hidden="true">' + s.pic + '</svg><b>' + esc(s.name) + '</b><small>' + esc(s.say) + (s.off ? '<br><span class="tag">尚未解鎖</span>' : '') + '</small></li>').join('') + '</ol><h4>遠征任務</h4><ul>' +
+  CONTESTS.map(c => '<li><b>' + esc(c.name) + '</b><div>' + esc(c.text) + (c.items || []).map(i => '<small>' + esc(i[0]) + '：' + esc(i[1]) + '</small>').join('') + '</div><span class="tag">' + esc(c.kind) + '</span></li>').join('') + '</ul></div></div>';
+const say = (s) => esc(s.name) + '<span class="say">（' + esc(s.say) + '）</span>';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = (u) => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
@@ -125,7 +224,7 @@ const api = (typeof SITE !== 'undefined' && SITE.api) || '';
 const getJSON = (view, extra) => fetch(api + (api.includes('?') ? '&' : '?') + 'view=' + view + '&format=json' + (extra || '')).then(r => r.json());
 const qs = new URLSearchParams(location.search);
 if (qs.has('embed')) document.body.classList.add('embed');
-if (qs.has('notitle')) document.querySelectorAll('.wrap > .sec-h').forEach(h => h.hidden = true);   // Sites 頁首已有標題時用
+if (qs.has('notitle')) document.querySelectorAll('.hero').forEach(h => h.hidden = true);   // Sites 頁首已有標題時用
 const blank = () => document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
 
 
@@ -136,7 +235,7 @@ function lock(msg) {
 }
 function render(d) {
   if (!d || d.error) return lock(d && d.message);
-  let h = d.role ? '<div class="who-bar"><span class="tag gold">目前身分：' + esc(d.role) + '</span>' +
+  let h = d.role ? '<div class="who-bar"><span class="tag gold">' + (/^(老師|管理)$/.test(d.role) ? esc(STORY.control) + '（' + esc(d.role) + '）' : '目前身分：' + esc(d.role)) + '</span>' +
     '</div>' : '';
   if (d.me) {
     const gname = ['', '', '', '', '', '', '', '七', '八', '九'][d.me.grade] || '';
@@ -147,10 +246,12 @@ function render(d) {
         (x.have ? '● ' : '○ ') + esc(x.name) + (x.type ? '・' + esc(x.type) : '') + '</span>').join('') + '</div></div>';
   }
   if (d.me || (/^z[0-9a-f]{15}$/.test(k) && /^(老師|管理)$/.test(d.role))) {   // 個人專屬連結才能進虛擬園區
-    h += '<p style="margin:14px 0 4px"><a class="btn" id="park" target="_blank" rel="noopener" href="../park/#k=' + encodeURIComponent(k) + '">' + (d.me ? '進我的小艙' : '參觀隊員小艙') + '</a></p>';
+    const go = '<a class="btn" id="park" target="_blank" rel="noopener" href="../park/#k=' + encodeURIComponent(k) + '">' + (d.me ? '進我的小艙' : '參觀隊員小艙') + '</a>';
+    if ($('go') && !document.querySelector('.hero').hidden) $('go').innerHTML = go; else h += '<p style="margin:14px 0 4px">' + go + '</p>';
   }
+  h += routeHtml();
   if (d.news && d.news.length) {
-    h += '<div class="grp"><h3>隊內公告</h3><ul class="news">' + d.news.map(n =>
+    h += '<div class="grp" id="news"><h3>' + say(STORY.news) + '</h3><ul class="news">' + d.news.map(n =>
       '<li class="' + (n.pinned ? 'pin' : '') + '"><div class="d">' + esc(n.date) + '</div><h4>' +
       (safeUrl(n.link) ? '<a href="' + esc(n.link) + '" style="color:inherit">' + esc(n.title) + ' →</a>' : esc(n.title)) + '</h4>' +
       (n.body ? '<p>' + esc(n.body) + '</p>' : '') + '</li>').join('') + '</ul></div>';
@@ -161,12 +262,23 @@ function render(d) {
     h += '<div class="grp"><h3>' + esc(g.name) + '</h3><div class="links">' + items.map(i =>
       (i.locked
         ? '<div class="lk off"><b>🔒 ' + esc(i.name) + '</b>' + (i.note ? '<small>' + esc(i.note) + '</small>' : '') + '<span>需要：' + esc(i.need.join('、')) + '</span></div>'
-        : '<a class="lk"' + (i.code === 'LAB_CREW' ? ' data-lab' : '') + ' href="' + esc(i.url) + '"><b>' + esc(i.name) + '</b>' + (i.note ? '<small>' + esc(i.note) + '</small>' : '') + '<span style="color:var(--gold)">' + esc(kind(i.url)) + ' →</span></a>')
+        : '<a class="lk"' + (i.code === 'LAB_CREW' ? ' data-lab' : '') + ' href="' + esc(i.url) + '">' + (i.code === 'LAB_CREW' ? '<em class="bay" style="font-style:normal">' + esc(STORY.lab.name) + '</em>' : '') + '<b>' + esc(i.name) + '</b>' + (i.note ? '<small>' + esc(i.note) + '</small>' : '') + '<span style="color:var(--gold)">' + esc(kind(i.url)) + ' →</span></a>')
       ).join('') + '</div></div>';
   });
   $('out').innerHTML = (h || '') + ((d.groups || []).length || (d.news || []).length ? '' : '<div class="lock"><b>目前沒有內容</b>到中控表「連結」把「用途」填上「隊內」，就會出現在這裡。</div>');
-  blank();
+  blank(); deck();
 }
+/* 艙位導覽：頁面上有的才列出來 */
+function deck() {
+  const lab = document.querySelector('a[data-lab]'); if (lab) lab.id = 'lab';
+  const pods = [['../safety/', STORY.train, 1], ['#duel', { name: STORY.league, say: STORY.division + '積分賽' }, $('duel')], ['#flight', $('flight') && $('flight').dataset.all ? STORY.crewLog : STORY.log, $('flight')], ['#route', STORY.route, $('route')], ['#lab', STORY.lab, lab], ['#news', STORY.news, $('news')]].filter(p => p[2]);
+  $('deck').hidden = false;
+  $('deck').innerHTML = '<ul>' + pods.map(p => '<li><a href="' + p[0] + '"' + (p[0][0] === '#' ? '' : ' target="_blank" rel="noopener"') + '><b>' + esc(p[1].name) + '</b><small>' + esc(p[1].say) + '</small></a></li>').join('') + '</ul>';
+}
+$('deck').addEventListener('click', e => {          // 只捲動、不改網址，專屬連結不受影響
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  e.preventDefault(); const to = document.querySelector(a.getAttribute('href')); if (to) to.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: to.id === 'lab' ? 'center' : 'start' });
+});
 const k = qs.get('k') || '';
 /* 研發站社員版：先換一張 90 秒的通行證再開，專屬連結不會帶過去；換不到就照舊開代號登入頁 */
 document.addEventListener('click', e => {
@@ -185,12 +297,12 @@ document.addEventListener('click', e => {
   setTimeout(go, 15000);
   fetch(api, { method: 'POST', body: JSON.stringify({ act: 'lab', k: k }) }).then(r => r.json()).then(go).catch(() => go());
 });
-/* 社團內戰：無人機模擬器單人積分賽（後台 內戰.gs）。還沒設定好、或後台是舊版時，整塊不顯示 */
+/* 深空聯賽（無人機組）：無人機模擬器單人積分賽（後台 內戰.gs）。還沒設定好、或後台是舊版時，整塊不顯示 */
 let duelBusy = false;
 function duelLoad() {
   if (!k || duelBusy) return; duelBusy = true;
   fetch(api, { method: 'POST', body: JSON.stringify({ act: 'duel', k: k, f: 1 }) }).then(r => r.json())
-    .then(d => { duelBusy = false; if (d && d.ok) { duelShow(d); flightShow(d); } })
+    .then(d => { duelBusy = false; if (d && d.ok) { duelShow(d); flightShow(d); deck(); } })
     .catch(() => { duelBusy = false; });
 }
 function duelShow(d) {
@@ -198,13 +310,18 @@ function duelShow(d) {
   if (!box) { box = document.createElement('div'); box.id = 'duel'; box.className = 'duel'; const ask = $('ask'), first = document.querySelector('#out .grp'); $('out').insertBefore(box, first || ask); }
   const table = (rows, val) => '<table>' + rows.map(r => '<tr class="' + (r.me ? 'mine' : '') + '"><td>' + esc(r.rank) + '</td><td>' + esc(r.name) + (r.me ? '（你）' : '') + '</td>' + val(r) + '</tr>').join('') + '</table>';
   const fly = c => 'fly.html#k=' + encodeURIComponent(k) + (c ? '&x=' + encodeURIComponent(c) : '');   // # 後面不會送到伺服器，fly.html 一打開就擦掉
-  let h = '<h3>社團內戰：無人機積分賽</h3><p>每關第 1、2、3 名得 10、8、6 分，其他有完成的得 2 分。每人取最佳成績。</p>';
-  if (d.me) h += '<div class="seat"><span>你的座號<b>' + esc(d.me.seat) + '</b></span><span>登入碼<b>' + esc(d.me.pin) + '</b></span><a class="btn ghost" target="_blank" rel="noopener" href="' + esc(fly('')) + '">自由練習</a></div>' +
-    '<p>按下面的「進場」會自動登入，飛完就算分。自由練習不算分。座號和登入碼平常用不到，自動登入失敗時才需要。</p>';
-  h += '<p class="err">' + esc((d.note ? [d.note] : []).concat(d.warn || []).join('；')) + '</p><h4>總榜</h4>' + (d.board.length ? table(d.board, r => '<td class="n">' + esc(r.pts) + ' 分</td>') : '<p>還沒有人得分，去當第一個吧。</p>');
-  if (d.rounds.length) h += '<h4>各關成績</h4>' + d.rounds.map(r => '<div class="rd"><div>' + (r.open ? '<b class="code">' + esc(r.code) + '</b>　' : '') + (r.week ? esc(r.week) + '・' : '') + '<b>' + esc(r.level) + '</b>　<span class="tag' + (r.open ? ' gold">進行中' : '">已結束') + '</span></div>' +
+  const top = Math.max(1, ...d.board.map(r => Number(r.pts) || 0));
+  const voyage = rows => '<ol class="voy">' + rows.map(r => '<li class="' + (r.me ? 'mine' : '') + '"><span class="r">' + esc(r.rank) + '</span><span>' + esc(r.name) + (r.me ? '（你）' : '') + '</span><span class="way"><i style="width:' + Math.round((Number(r.pts) || 0) / top * 96) + '%"></i></span><span class="p">' + esc(r.pts) + ' 分</span></li>').join('') + '</ol>';
+  const round = r => '<div class="' + (r.open ? 'mission' : 'rd') + '"><div>' + (r.week ? esc(r.week) + '・' : '') + '<b class="lv">' + esc(r.level) + '</b>　<span class="tag' + (r.open ? ' gold">進行中' : '">已結束') + '</span>' + (r.open ? '　<span class="nb">代碼 <b class="code">' + esc(r.code) + '</b></span>' : '') + '</div>' +
     '<p>' + (r.cond ? '挑戰條件：' + esc(r.cond) + '　' : '') + (d.me && r.limit ? '你已飛 ' + esc(r.tries) + ' / ' + esc(r.limit) + ' 次' : '') + '</p>' + (d.me && r.open && !(r.limit && r.tries >= r.limit) ? '<p><a class="btn" target="_blank" rel="noopener" href="' + esc(fly(r.code)) + '">進場</a></p>' : '') +
-    (r.rows.length ? table(r.rows, x => '<td class="n">' + esc(x.score) + ' ' + esc(r.unit) + '</td><td class="n">+' + esc(x.pts) + '</td>') : '<p>還沒有成績。</p>') + '</div>').join('');
+    (r.rows.length ? table(r.rows, x => '<td class="n">' + esc(x.score) + ' ' + esc(r.unit) + '</td><td class="n">+' + esc(x.pts) + '</td>') : '<p>還沒有成績。</p>') + '</div>';
+  const now = d.rounds.filter(r => r.open), old = d.rounds.filter(r => !r.open), err = (d.note ? [d.note] : []).concat(d.warn || []).join('；');
+  let h = '<div class="head"><div><h3>' + esc(STORY.league) + '｜' + esc(STORY.division) + '<span class="say">無人機模擬器積分賽</span></h3><p>積分越高，飛得越遠。每關第 1、2、3 名得 10、8、6 分，其他有完成的得 2 分。每人取最佳成績。</p></div><img src="station-launch.webp" width="900" height="605" alt="小零點火升空，阿Z 在旁邊加油"></div>';
+  if (err) h += '<p class="err">' + esc(err) + '</p>';
+  if (now.length) h += '<h4>' + esc(STORY.mission) + '</h4>' + (d.me ? '<p>按「進場」會自動登入，飛完就算分。</p>' : '') + now.map(round).join('');
+  h += '<h4>' + say(STORY.board) + '</h4>' + (d.board.length ? voyage(d.board) : '<p>還沒有人得分，去當第一個吧。</p>');
+  if (old.length) h += '<h4>之前的任務</h4>' + old.map(round).join('');
+  if (d.me) h += '<div class="sim"><h4>' + say(STORY.sim) + '</h4><p>想先練習就來這裡，不算分。</p><div class="seat"><a class="btn ghost" target="_blank" rel="noopener" href="' + esc(fly('')) + '">自由練習</a><span>你的座號<b>' + esc(d.me.seat) + '</b></span><span>登入碼<b>' + esc(d.me.pin) + '</b></span></div><p>座號和登入碼平常用不到，自動登入失敗時才需要。</p></div>';
   box.innerHTML = h;
 }
 /* 我的飛行紀錄：社員只收到自己的；老師收到全部社員的。後台是舊版時整塊不顯示 */
@@ -218,7 +335,7 @@ function flightOne(f, p, open) {
       c.levels.map(l => { const r = p.levels[l.id]; return '<tr class="' + (r && r.done ? '' : 'no') + '"><td>' + esc(l.name) + '</td><td class="n">' + (r ? (r.done ? '完成' : '還沒過') : '還沒飛') + '</td><td class="n">' + (r && r.best !== null ? '最佳 ' + esc(r.best) + ' ' + esc(l.unit) : '') + '</td><td class="n">' + (r && r.n ? esc(r.n) + ' 次' : '') + '</td></tr>'; }).join('') + '</table></details>';
   }).join('');
   const bd = f.badges.map(b => { const g = p.badges.find(x => x.id === b.id) || {}; return '<div class="' + (g.have ? 'on' : '') + '"><b>' + b.icon + ' ' + esc(b.name) + '</b>' + esc(b.how) + '<br>' + (g.have ? '已拿到' + (g.at ? '・' + esc(flDay(g.at)) : '') : g.n ? '目前 ' + g.k + ' / ' + g.n : '還沒拿到') + '</div>'; }).join('');
-  return (next ? '<p>飛行入門的下一關：<b>' + esc(next) + '</b></p>' : '') + '<h4>各章進度（點開看每一關）</h4>' + ch + '<h4>模擬器徽章</h4><div class="bd">' + bd + '</div>';
+  return (next ? '<p>飛行入門的下一關：<b>' + esc(next) + '</b></p>' : '') + '<h4>各章進度（點開看每一關）</h4>' + ch + '<h4>' + say(STORY.badge) + '</h4><div class="bd">' + bd + '</div>';
 }
 const flDone = (f, p) => f.chapters.reduce((s, c) => s + c.levels.filter(l => (p.levels[l.id] || {}).done).length, 0);
 const flGot = p => p.badges.filter(b => b.have).length;
@@ -229,9 +346,10 @@ function flightShow(d) {
   const all = f.chapters.reduce((s, c) => s + c.levels.length, 0);
   if (f.me) {
     const p = f.me, b = d.board.find(r => r.me);
-    box.innerHTML = '<h3>我的飛行紀錄</h3><p>只有你和老師看得到。登入後飛的才會記錄。</p><div class="sum"><div><b>' + flDone(f, p) + ' <small>/ ' + all + '</small></b>完成關卡</div><div><b>' + flGot(p) + ' <small>/ ' + f.badges.length + '</small></b>徽章</div><div><b>' + (b ? esc(b.pts) : 0) + ' <small>分</small></b>內戰積分' + (b ? '（第 ' + esc(b.rank) + ' 名）' : '') + '</div></div>' + flightOne(f, p, true);
+    box.innerHTML = '<h3>' + say(STORY.log) + '</h3><p>只有你和老師看得到。登入後飛的才會記錄。</p><div class="sum"><div><b>' + flDone(f, p) + ' <small>/ ' + all + '</small></b>完成關卡</div><div><b>' + flGot(p) + ' <small>/ ' + f.badges.length + '</small></b>徽章</div><div><b>' + (b ? esc(b.pts) : 0) + ' <small>分</small></b>聯賽積分' + (b ? '（第 ' + esc(b.rank) + ' 名）' : '') + '</div></div>' + flightOne(f, p, true);
   } else {
-    box.innerHTML = '<h3>社員飛行紀錄</h3><p>只有老師看得到全部，社員只看得到自己的。</p>' + (f.crew.length ? f.crew.map(p => '<details><summary><b>' + esc(p.name) + '</b><span>完成 ' + flDone(f, p) + ' / ' + all + '　徽章 ' + flGot(p) + (p.last ? '　最近 ' + esc(flDay(p.last)) : '') + '</span></summary><div class="one">' + flightOne(f, p) + '</div></details>').join('') : '<p>還沒有社員配到座號。</p>');
+    box.dataset.all = 1;
+    box.innerHTML = '<h3>' + say(STORY.crewLog) + '</h3><p>只有老師看得到全部，社員只看得到自己的。</p>' + (f.crew.length ? f.crew.map(p => '<details><summary><b>' + esc(p.name) + '</b><span>完成 ' + flDone(f, p) + ' / ' + all + '　徽章 ' + flGot(p) + (p.last ? '　最近 ' + esc(flDay(p.last)) : '') + '</span></summary><div class="one">' + flightOne(f, p) + '</div></details>').join('') : '<p>還沒有社員配到座號。</p>');
   }
 }
 let inFrame = false; try { inFrame = window.top !== window.self; } catch (e) { inFrame = true; }
@@ -248,7 +366,7 @@ function showAsk() {
   if (box.innerHTML) { $('out').appendChild(box); blank(); }
 }
 function askOnly(msg) {
-  $('out').innerHTML = '<div class="lock"><b>用登記的信箱索取專屬連結</b>' + (msg ? esc(msg) + '<br>' : '') +
+  $('out').innerHTML = '<div class="lock"><b>還沒有' + say(STORY.pass) + '嗎？</b>' + (msg ? esc(msg) + '<br>' : '') +
     '填表單輸入你登記在隊內名單的信箱，系統會把專屬連結寄給你。<br><br>' +
     (safeUrl(formUrl) ? '<a class="btn" href="' + esc(formUrl) + '">填表索取連結 ↗</a>' : '<span class="muted">（索取表單還沒設定，請洽何老師）</span>') + '</div>';
   blank();
