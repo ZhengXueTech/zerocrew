@@ -1,5 +1,5 @@
 // 手工具安全任務：題目文字和操作關卡。共用的部分在 core.js，工具模型在 tools.js。
-import { $, V, clamp, lerp, el, T, cam, R, look, ctl, mood, put, say, ctrl, btn, opts, go, bad, good, pin, clearPins, later, finish, beep, crack, run } from './core.js';
+import { $, V, clamp, lerp, el, T, cam, R, look, ctl, mood, put, say, ctrl, btn, opts, go, bad, good, pin, clearPins, later, finish, beep, crack, run, act, build } from './core.js';
 import { makeTools, TY, SEG, SPOTS, LINE, CUTX, JOINT } from './tools.js';
 
 /* ---------- 題目與文字：要改內容改這一段 ---------- */
@@ -205,10 +205,11 @@ const IX = 1.75, IZ = -.75, ironRest = () => { m.ironRest(IX, IZ); m.iron.fist.v
 const ironAt = (k = 0) => { m.iron.position.copy(JOINT).add(V(k * .5, k * .5, k * .3)); m.iron.rotation.set(-.55, .75, 0, 'YXZ'); m.iron.fist.visible = true; };
 const wireAt = k => { m.wire.position.copy(JOINT).add(V(-.05 - k * .5, .01 + k * .35, 0)); };
 function soldering() {
-  put('back'); m.ready(); m.show('iron', 'stand', 'sponge', 'socket', 'plug', 'cord', 'pcb', 'fan', 'smoke'); A.smoke.position.copy(JOINT); m.lay(A.socket, 1.9, TY, -1.42); m.lay(A.pcb, 0, TY, 0); m.lay(A.fan, -2, TY, -.7, .9); ironRest(); m.wet(false); S.smoking = 0; S.hot = 0; const ALL = () => at(.1, .3, -.1, 5.8, 3.7), SET = () => at(1.4, .3, -.4, 3.6, 2.7); ALL(); say('a', 'normal', '我要把零件的腳焊在電路板上。烙鐵會熱到大約 400 度，插電以前先看一遍，有三個地方不對。');
+  put('back'); m.ready(); m.show('iron', 'stand', 'sponge', 'socket', 'plug', 'cord', 'pcb', 'fan', 'smoke'); A.smoke.position.copy(JOINT); m.lay(A.socket, 1.9, TY, -1.42); m.lay(A.pcb, 0, TY, 0); m.lay(A.fan, -2, TY, -.7, .9); ironRest(); m.wet(false); S.smoking = 0; S.hot = 0; const ALL = () => at(.1, .3, -.1, 5.8, 3.7), SET = () => at(1.4, .3, -.4, 3.6, 2.7); ALL(); say('a', 'normal', '我要把零件的腳焊在電路板上。烙鐵會熱到大約 400 度，插電以前先看一遍，有四個地方不對。');
   checklist([
     { name: '電線', ok: false, wrong: '垂到桌子外面', good: '收在桌子裡面', why: '電線垂在桌邊，有人勾到，烙鐵就會飛出來。收到桌子裡面。', set: v => { v ? wires(V(2.7, TY + .05, .3), V(2.75, TY + .05, -.8)) : wires(V(2.2, TY + .06, 1.6), V(2.35, .25, 2.2), V(2.6, .3, 2.15), V(2.75, TY + .06, 1.55), V(2.8, TY + .05, 0)); }, cam: ALL },
     { name: '海綿', ok: false, wrong: '乾的', good: '沾濕了，擰乾', why: '海綿是乾的，熱烙鐵一擦就會燒焦。要先沾濕。', set: v => m.wet(v), cam: SET },
+    { name: '口罩', ok: false, wrong: '沒有戴', good: '戴好了', why: '焊接會冒煙，要戴口罩，少吸一點煙的微粒。口罩擋不住煙裡的氣體，所以也要通風。', set: v => { for (const w of ['a', 'c']) { act[w].look = { ...act[w].look, mask: v }; build(w); } }, cam: ALL },
     { name: '通風', ok: false, wrong: '電風扇沒開', good: '把煙吹離臉', why: '焊接會冒煙，吸進去會不舒服。先打開窗戶和電風扇，把煙帶走。', set: v => { S.fanOn = v; }, cam: ALL }
   ], () => { say('c', 'happy', '準備好了，插上插頭加熱。', 'good'); go('插上插頭', () => { go(); setPlug(1); SET(); ctrl(meter('烙鐵溫度', 'mT', 'p')); anim(2.4, k => { fill('mT', k); S.hot = k; }, () => { ctrl(); grip(); }); }); });
   function grip() { at(1.75, .45, -.2, 3, 2.4, [1, .6, .45]); say('a', 'wow', '烙鐵熱了，看起來卻跟冷的一樣！要拿哪裡？點畫面上的位置。'); const P = z => () => m.iron.localToWorld(V(0, 0, z)); go();

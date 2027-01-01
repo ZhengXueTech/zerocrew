@@ -80,16 +80,16 @@ export function makeGear() {
   const spit = (p, v, life, size, color, grow = 1.5) => { const i = pi = (pi + 1) % N; Object.assign(P[i], { l: life, t: life, p: p.clone(), v: v.clone(), s: size, g: grow }); puff.setColorAt(i, col.set(color)); puff.instanceColor.needsUpdate = true; };
   const rnd = k => (Math.random() - .5) * k;
 
-  const S = { spin: 0, big: 1, smoke: null, dust: null, t: 0 };
+  const S = { spin: 0, big: 1, wind: 0, smoke: null, dust: null, t: 0 };
   const m = {
     root, part, st, S, all, right, left, loose, ext, power, setPower, wearHand, lay, chuck, disc, tap, water, pool, flames, pile, nozzle, hose, door, spit, cut, gauze, wrap, sore, sander,
     show(...n) { for (const k in all) all[k].visible = n.includes(k); },
     pullPin(k) { ext.pin.position.x = -k * .7; ext.pin.visible = k < 1; }, squeeze(on) { ext.up.rotation.x = on ? .06 : -.16; }, hoseOut(on) { ext.hose.visible = ext.tip.visible = !on; },
-    rest() { P.forEach(q => { q.l = 0; }); S.spin = 0; S.smoke = S.dust = null; S.big = 1; st.rpm = 0; m.show('table', ...Object.keys(part)); setPower(true); m.pullPin(0); m.squeeze(false); m.hoseOut(false); ext.scale.setScalar(1); lk = '';
+    rest() { P.forEach(q => { q.l = 0; }); S.spin = 0; S.smoke = S.dust = null; S.wind = 0; S.big = 1; st.rpm = 0; m.show('table', ...Object.keys(part)); setPower(true); m.pullPin(0); m.squeeze(false); m.hoseOut(false); ext.scale.setScalar(1); lk = '';
       lay(all.apron, -3.6, 1.5, .2, .35); lay(all.goggles, -2.2, TY, .75, .2); lay(all.mask, -.85, TY, .85, .1); lay(all.muffs, .45, TY, .75, -.15); lay(all.gloves, 1.95, TY, .75, 0); all.gloves.scale.setScalar(.72); lay(all.kit, -1.5, TY, -.85, .12); lay(power, 1.3, TY, -.95, -.1); lay(ext, 3.75, 0, .3, -.3); flames.forEach(f => { f.hp = 1; }); },
     step(dt) {
       S.t += dt; const w = S.spin * dt * 16; chuck.rotation.y += w; disc.rotation.z += w; st.rpm += ((S.spin ? 1 : 0) - st.rpm) * Math.min(1, dt * 6);
-      if (S.smoke && Math.random() < dt * 9) spit(S.smoke.clone().add(V(rnd(.1), 0, rnd(.1))), V(rnd(.15), .55, rnd(.1)), 1.5, .05, '#8A93A0');
+      if (S.smoke && Math.random() < dt * 9) spit(S.smoke.clone().add(V(rnd(.1), 0, rnd(.1))), V(rnd(.15) + S.wind, S.wind ? .25 : .55, rnd(.1)), 1.5, .05, '#8A93A0');
       if (S.dust && Math.random() < dt * 40) spit(S.dust.clone().add(V(rnd(.5), 0, rnd(.3))), V(rnd(.8), .3 + Math.random() * .5, rnd(.6) + .3), .9, .022, '#C89B62', .6);
       let heat = 0; flames.forEach((f, i) => { const k = f.hp * S.big; heat += k; f.visible = f.hp > .04; f.scale.set(.75 * Math.sqrt(k) + .1, Math.max(.05, k * (1 + Math.sin(S.t * (11 + i) + i * 2) * .12 + Math.sin(S.t * 23 + i) * .06)), .75 * Math.sqrt(k) + .1); }); lamp.intensity = fire.visible ? heat * 3 : 0;
       if (fire.visible && Math.random() < dt * heat * 2) spit(V(FX[Math.random() * 5 | 0], .9 * S.big, 0), V(rnd(.3), 1, 0), 1.6, .09, '#7D838C', 1.8);

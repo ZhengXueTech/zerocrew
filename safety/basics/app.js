@@ -6,7 +6,7 @@ import { makeGear, TY, FX } from './gear.js';
 const NAME = '防護與應變', stages = ['認識', '穿戴', '手套', '口罩耳罩', '滅火', '受傷', '小考'];
 const parts = [
   ['goggles', '護目鏡', '木屑、碎片和焊錫都會飛。只要開始動手，就要戴上。旁邊的人也要戴。', [2, 1.5], [.2, .5, 1]],
-  ['mask', '防塵口罩', '磨木頭會有很細的粉塵，吸進去傷身體。口罩要蓋住鼻子和嘴巴。', [2, 1.5], [.2, .6, 1]],
+  ['mask', '防塵口罩', '磨木頭有粉塵，焊接會冒煙，吸進去都傷身體。口罩要蓋住鼻子和嘴巴。', [2, 1.5], [.2, .6, 1]],
   ['muffs', '耳罩', '很吵的機器會傷耳朵，而且聽力壞了不會好。耳罩要把整個耳朵包住。', [2, 1.8], [.2, .4, 1]],
   ['apron', '工作服或圍裙', '擋住木屑和膠，也把衣服收好。帶子綁在背後。', [2, 2.9], [.25, .12, 1]],
   ['gloves', '耐熱手套', '拿很燙的東西才戴。手套有很多種，有些工作戴了反而更危險。', [2.2, 1.7], [0, 1, .7]],
@@ -35,12 +35,17 @@ const LEAVE = [
   ['把手套脫下來，放好，再去用鑽床', 'ok', '對！換工作的時候，手套也要跟著換。'],
   ['只脫一隻', '', '一隻也會被捲進去。要用會轉的機器，兩隻都脫掉。']
 ];
-/* 三件工作要戴的東西：goggles 護目鏡、mask 口罩、ears 耳罩；noise 是多吵 */
+/* 三件工作要戴的東西（true 要戴、false 不用戴；remind 是忘記戴時的提醒，不算犯錯）：goggles 護目鏡、mask 口罩、ears 耳罩；noise 是多吵 */
 const GEAR = [['goggles', '護目鏡'], ['mask', '防塵口罩'], ['ears', '耳罩']];
 const WORK = [
   { id: 'block', noise: .22, hear: '平常講話就聽得到', ask: '第 1 件工作：我要用砂紙，自己用手磨木板。', need: { goggles: true, mask: true, ears: false }, why: { goggles: '磨下來的木屑會飛進眼睛，要戴護目鏡。', mask: '看，木屑粉飄起來了！要戴防塵口罩。', ears: '這個工作很安靜。戴了耳罩，反而聽不到別人提醒你。' }, good: '對！安靜，可是有粉塵，所以戴護目鏡和口罩。' },
   { id: 'sander', noise: .92, hear: '旁邊的人要大聲喊才聽得到', ask: '第 2 件工作：我站在很吵的砂盤機旁邊磨木頭。', need: { goggles: true, mask: true, ears: true }, why: { goggles: '機器磨下來的顆粒飛得更快，要戴護目鏡。', mask: '機器磨出來的粉塵更多，要戴防塵口罩。', ears: '隔一隻手臂的距離，還要大聲喊才聽得到，就是太吵了。要戴耳罩。' }, good: '對！又有粉塵又吵，三樣都要戴。站在旁邊看的人也一樣。' },
-  { id: 'solder', noise: .16, hear: '平常講話就聽得到', ask: '第 3 件工作：我要用電烙鐵焊電路板。', need: { goggles: true, mask: false, ears: false }, why: { goggles: '焊錫會噴，要戴護目鏡。', mask: '防塵口罩是擋木屑粉的，不能靠它擋焊煙。要開窗、開風扇，把煙帶走。', ears: '焊接很安靜，不用戴耳罩。' }, good: '對！焊接戴護目鏡，煙就用風扇帶走。' }
+  { id: 'solder', noise: .16, hear: '平常講話就聽得到', ask: '第 3 件工作：我要用電烙鐵焊電路板。', need: { goggles: true, mask: true, ears: false }, remind: { mask: '提醒你，口罩也要戴！焊接會冒煙，戴口罩可以少吸一點煙的微粒。' }, why: { goggles: '焊錫會噴，要戴護目鏡。', ears: '焊接很安靜，不用戴耳罩。' }, good: '對！焊錫會噴，要戴護目鏡；會冒煙，要戴口罩。可是口罩擋不住煙裡的氣體，不能只靠它。' }
+];
+const SMOKE = [
+  ['戴了防塵口罩，煙就不用管', '', '防塵口罩擋得住木屑粉，擋不住焊煙裡的氣體。戴著口罩，也要把煙帶走。'],
+  ['打開窗戶和風扇，把煙帶離臉', 'ok', '對！口罩戴著，也要這樣做。教室有吸煙機，就先用吸煙機。頭也不要伸到煙的上面。'],
+  ['靠近一點，用嘴把煙吹走', '', '臉靠得更近，會吸進更多煙。頭要離煙遠一點。']
 ];
 const FIT = [
   ['拉到下巴，要說話比較方便', '', '鼻子和嘴巴都露出來了，跟沒戴一樣。'],
@@ -98,6 +103,7 @@ const quiz = [
   ['搬有毛邊的鐵片，要戴什麼？', ['工作手套', '不戴手套', '口罩'], '毛邊很利，會割傷手。這時候沒有機器在轉。'],
   ['怎麼知道聲音太吵，要戴耳罩？', ['隔一隻手臂，要大聲喊才聽得到', '機器是紅色的', '老師站得很遠'], '這樣的聲音會慢慢傷害耳朵。'],
   ['防塵口罩要怎麼戴？', ['蓋住鼻子和嘴巴，壓緊鐵條', '拉到下巴', '只蓋住嘴巴'], '有縫，粉塵就會跑進去。'],
+  ['焊接的時候戴了防塵口罩，還要開窗、開風扇嗎？', ['要', '不用', '天氣熱才要'], '防塵口罩擋不住焊煙裡的氣體，要把煙帶離臉。'],
   ['你沒有動手，只是站在砂盤機旁邊看，要戴護目鏡嗎？', ['要', '不用', '老師在看才要'], '木屑會飛，旁邊的人也會被打到。'],
   ['看到失火，第一件事是什麼？', ['大喊，告訴老師', '收書包', '自己偷偷滅火'], '要先讓大家都知道。'],
   ['用滅火器以前，要站在哪裡？', ['背後就是出口', '火的另一邊', '緊緊靠著火'], '滅不掉的時候，才能馬上離開。'],
@@ -149,10 +155,11 @@ function gear() {
     const J = WORK[i], o = { goggles: false, mask: false, ears: false }; m.show('table', J.id); m.lay(A[J.id], J.id == 'sander' ? -1 : -1.35, TY, 1.05, J.id == 'sander' ? .25 : .1); A.sander.scale.setScalar(.8); S.spin = J.id == 'sander' && !reduce ? 1 : 0; S.dust = J.id == 'sander' ? V(-1.4, TY + .65, 1) : J.id == 'block' ? V(-1.1, TY + .2, 1.3) : null; S.smoke = J.id == 'solder' ? V(-1.25, TY + .3, .85) : null;
     place('a', .75, 2.5, -.2); act.c.x = 9; at(-.25, 1.25, 1.8, 4, 2.9, [.02, .22, 1]); const dress = () => suit('a', { head: o.goggles ? 'goggles' : '', mask: o.mask, ears: o.ears }); dress(); say('a', 'normal', J.ask + '我要戴哪幾樣？');
     const draw = () => { ctrl(meter(`聲音：${J.hear}`, 'mN'), opts(GEAR.map(([k, t]) => btn(t, () => { o[k] = !o[k]; dress(); act.a.hop = reduce ? -1 : 0; draw(); }, o[k] ? '戴著' : '沒有戴', o[k])))); fill('mN', J.noise, J.noise > .6); }; draw();
-    go('這樣可以了', () => { const w = GEAR.find(([k]) => o[k] != J.need[k]); if (w) return bad(J.why[w[0]]); ctrl(); good('c', J.good); go(i < 2 ? '下一件工作' : '口罩怎麼戴', () => { i++; i < 3 ? start() : fit(); }); });
+    go('這樣可以了', () => { const w = GEAR.find(([k]) => o[k] != J.need[k]); if (w && !o[w[0]] && J.remind?.[w[0]]) return say('c', 'focus', J.remind[w[0]]); if (w) return bad(J.why[w[0]]); ctrl(); good('c', J.good); go(i < 2 ? '下一件工作' : '那焊煙怎麼辦', () => { i++; i < 3 ? start() : smoke(); }); });
   };
-  const fit = () => { S.spin = 0; S.dust = S.smoke = null; m.show('table', 'mask', 'muffs'); m.lay(A.mask, -1.7, TY, 1.1, .3); m.lay(A.muffs, -.75, TY, .9, -.1); at(-.25, 1.25, 1.8, 4, 2.9, [.02, .22, 1]); suit('a', { head: 'goggles', mask: true }); go(); say('c', 'normal', '再來看怎麼戴。防塵口罩要怎樣才算戴好？'); ask(FIT, () => go('耳罩呢？', deaf)); };
-  const deaf = () => { suit('a', { head: 'goggles', mask: true, ears: true }); go(); say('a', 'focus', '戴上耳罩，我就聽不清楚你說話了。要怎麼辦？'); ask(DEAF, () => finish(3, 'a', '看工作選護具：會飛就戴護目鏡、有粉塵就戴口罩、要大聲喊就戴耳罩。')); };
+  const smoke = () => { go(); say('a', 'normal', '焊接的時候一直冒煙，吸進去不好。要怎麼辦？'); ask(SMOKE, () => { S.wind = -1.6; go('口罩怎麼戴', fit); }); };
+  const fit = () => { S.wind = 0; S.spin = 0; S.dust = S.smoke = null; m.show('table', 'mask', 'muffs'); m.lay(A.mask, -1.7, TY, 1.1, .3); m.lay(A.muffs, -.75, TY, .9, -.1); at(-.25, 1.25, 1.8, 4, 2.9, [.02, .22, 1]); suit('a', { head: 'goggles', mask: true }); go(); say('c', 'normal', '再來看怎麼戴。防塵口罩要怎樣才算戴好？'); ask(FIT, () => go('耳罩呢？', deaf)); };
+  const deaf = () => { suit('a', { head: 'goggles', mask: true, ears: true }); go(); say('a', 'focus', '戴上耳罩，我就聽不清楚你說話了。要怎麼辦？'); ask(DEAF, () => finish(3, 'a', '看工作選護具：會飛就戴護目鏡、有粉塵或煙就戴口罩、要大聲喊就戴耳罩。有煙還要通風。')); };
   start();
 }
 
