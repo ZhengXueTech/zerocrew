@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>科技教室安全任務</title>
-<meta name="description" content="科技教室安全互動教學的入口頁。學生掃 QR code 進來，先選年級，再從十二個 3D 教學裡選一個：防護與應變、尺規畫線、手工具、鋸切與銼磨、組裝工具、電路工具、工具保養、手電鑽、線鋸機、鑽床、砂帶圓盤機、3D 列印機。老師可以按按鈕把 QR code 放大投影。炭灰底、淺灰圖卡、金橘色，有太空人小零和阿Z。">
+<meta name="description" content="科技教室安全互動教學的入口頁。學生掃 QR code 進來，從十三個 3D 教學裡選一個：進入生活科技教室、防護與應變、尺規畫線、手工具、鋸切與銼磨、組裝工具、電路工具、工具保養、手電鑽、線鋸機、鑽床、砂帶圓盤機、3D 列印機。老師可以按按鈕把 QR code 放大投影。炭灰底、淺灰圖卡、金橘色，有太空人小零和阿Z。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
@@ -39,14 +39,11 @@ dialog .q{height:min(90vh,52vw);aspect-ratio:1}.q svg{display:block;width:100%;h
 .dz{color:var(--o);font-size:34px}.cnt{display:flex;gap:18px;font:900 clamp(40px,6vw,84px)/1 "Big Shoulders Stencil Display",sans-serif;margin-top:auto;color:#fff}.cnt i{font-style:normal}.cnt i:nth-child(1){color:#4A515C}.cnt i:nth-child(2){color:#7A808A}
 .side strong{font-size:clamp(32px,5vw,76px);font-weight:900;line-height:1.18;margin-top:10px}.side p{font-size:clamp(17px,1.9vw,28px);margin:10px 0 24px}.side img{position:absolute;right:0;top:0;height:42%;width:auto}
 .side button{align-self:start;background:none;color:#fff;border-color:#6A727D}
-@media(min-width:900px){.basic{grid-template-columns:repeat(3,minmax(0,1fr))}.basic h3{font-size:24px}.basic p{font-size:17px}#mach{grid-template-columns:repeat(4,minmax(0,1fr))}#basic{grid-template-columns:repeat(3,minmax(0,1fr))}#basic h3{font-size:21px}#basic p{font-size:16px}}
+@media(min-width:900px){#first .pic img{aspect-ratio:16/10}#first h3{font-size:24px}.basic{grid-template-columns:repeat(3,minmax(0,1fr))}.basic h3{font-size:24px}.basic p{font-size:17px}#mach{grid-template-columns:repeat(4,minmax(0,1fr))}#basic{grid-template-columns:repeat(3,minmax(0,1fr))}#basic h3{font-size:21px}#basic p{font-size:16px}}
 @media(max-width:699px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:8px;padding-block:14px}header p{font-size:16px;margin-top:8px}header button{display:none}.brand{padding-top:10px}.brand b{font-size:20px}h2{margin-top:20px;font-size:20px}.g{gap:10px}.t{padding:10px 12px 12px}h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.pic img{transition:none}}
-.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px;padding:6px;border-radius:14px;background:#1B1F24}
-.grade button{min-height:52px;padding:0 6px;border:0;border-radius:10px;background:none;color:#fff;font-size:18px;font-weight:900}.grade button:hover{background:#3A414B}.grade button[aria-pressed=true]{background:var(--o);color:#1B1F24}
 .wide{grid-template-columns:1fr}.wide a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.wide .t{display:grid;align-content:center;padding:16px clamp(14px,3vw,36px)}.wide .pic img{max-height:250px}.wide h3{font-size:clamp(20px,2.6vw,30px)}.wide p{font-size:clamp(15px,1.6vw,18px)}
-.note{color:var(--gray)}#todoL{list-style:none;margin:12px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}#todoL li{padding:6px 14px;border:1px solid #6A727D;border-radius:8px;font-weight:700}#watch b{color:#fff}
-@media(max-width:699px){.grade button{font-size:16px}}
+.note{color:var(--gray)}.soon{margin-top:14px}#todoL,.tags{list-style:none;margin:12px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}#todoL li,.tags li{padding:6px 14px;border:1px solid #6A727D;border-radius:8px;font-weight:700}
 .brand{padding-block:8px 0}.home{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-left:-8px;padding:4px 14px 4px 8px;border-radius:10px;color:var(--ink);text-decoration:none;letter-spacing:0}.home svg{height:40px;width:auto;flex:none}.home b{display:block}.home small{display:block;font-size:13px;line-height:1.3;font-weight:700;margin-top:3px;text-decoration:underline;text-underline-offset:3px}.home:hover{background:#fff}.home:active{background:var(--o)}
 .credit{font-size:14px;color:#fff}.credit span{display:inline-block}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}#contact:not([hidden]){display:flex;flex-direction:column;font-size:14px;text-align:right}#contact a{display:inline-flex;align-items:center;justify-content:flex-end;min-height:32px;color:var(--o);overflow-wrap:anywhere}
@@ -54,17 +51,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}#
 </style></head><body>
 <header><div class="in brand"><a class="home" href="../" aria-label="Zero Crew，回社團首頁"><svg aria-hidden="true" viewBox="0 0 200 310"><polygon points="36,170 8,236 40,220" fill="#7A808A"/><polygon points="164,170 192,236 160,220" fill="#7A808A"/><rect x="34" y="20" width="132" height="220" rx="66" fill="none" stroke="#24282E" stroke-width="24"/><g fill="#8A4F12"><polygon points="68,78 132,78 132,96 90,164 132,164 132,182 68,182 68,164 110,96 68,96" transform="translate(8 8)"/><polygon points="68,78 132,78 132,96 90,164 132,164 132,182 68,182 68,164 110,96 68,96" transform="translate(6 6)"/><polygon points="68,78 132,78 132,96 90,164 132,164 132,182 68,182 68,164 110,96 68,96" transform="translate(4 4)"/><polygon points="68,78 132,78 132,96 90,164 132,164 132,182 68,182 68,164 110,96 68,96" transform="translate(2 2)"/></g><polygon points="68,78 132,78 132,96 90,164 132,164 132,182 68,182 68,164 110,96 68,96" fill="#E8922E"/><path d="M76 256 Q100 316 124 256 Q100 276 76 256 Z" fill="#E8922E"/><path d="M90 256 Q100 290 110 256 Q100 266 90 256 Z" fill="#FFD9A8"/></svg><span><b>ZERO CREW</b><small>← 回社團首頁</small></span></a><span>ZZZ SPACE</span></div><div class="in hero">
 <div><h1><span>科技教室</span><span>安全任務</span></h1>
-<p>先選年級，再選一個任務開始闖關。每一關都過，就有通過卡。</p>
+<p>選一個任務開始闖關。每一關都過，就有通過卡。</p>
 <button id="show" type="button">放大 QR code 投影</button></div>
 <img src="img/duo.webp" width="1100" height="743" alt="小零噴著火焰飛起來，阿Z 在旁邊揮手">
 </div></header>
 <main class="in">
-<div class="grade" id="grade" role="group" aria-label="選年級"></div>
-<h2>第一個任務</h2><div class="g wide" id="first"></div>
+<h2>先完成這兩個</h2><div class="g" id="first"></div>
 <h2>基本功</h2><div class="g basic" id="basic"></div>
 <h2>機器</h2><div class="g basic" id="mach"></div>
-<section id="todo" hidden><h2 id="todoT"></h2><p class="note">這些工具還沒有任務。老師教過、說可以，才能動手用。</p><ul id="todoL"></ul><p class="note" id="watch"></p></section>
-<h2>科技中心設備</h2><div class="g wide" id="center"></div>
+<section id="todo"><h2>還會用到</h2><p class="note">這些工具還沒有任務。老師教過、說可以，才能動手用。</p><ul id="todoL"></ul></section>
+<h2>科技中心設備</h2><div class="g wide" id="center"></div><p class="note soon">還沒有任務，老師教過才能用：</p><ul class="tags" id="soon"></ul>
 </main>
 <footer class="in"><p>玩過任務，還是要等老師說可以，才能動手操作。</p><p class="credit"><span>開發：何政學（新北市立中正國中）</span></p><p id="contact" hidden></p></footer>
 <script src="../config.js"></script>
@@ -73,14 +69,17 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}#
 import { drawQR } from './qr.js';
 {
 const card = ([id, name, text]) => `<a href="${id}/index.html"><div class="pic"><img src="img/${id}.webp" width="900" height="780" alt=""></div><div class="t"><h3>${name}</h3><p>${text}</p></div></a>`;
-/* ---------- 任務和年級：要改哪個年級看到什麼，改這一段 ---------- */
-// 每個任務：[資料夾名稱, 名稱, 說明]。三個年級的工具清單都用得到這些任務，所以每個年級都看得到。
-const first = [['basics', '防護與應變', '手套、口罩、耳罩怎麼選，失火和受傷怎麼辦']];
+/* ---------- 任務清單：要改內容改這一段。2027-01-02 起不分年級 ---------- */
+// 每個任務：[資料夾名稱, 名稱, 說明]
+const first = [
+  ['enter', '進入生活科技教室', '穿著、守則、安全位置、收拾。第一個任務'],
+  ['basics', '防護與應變', '手套、口罩、耳罩怎麼選，失火和受傷怎麼辦'],
+];
 const basic = [
   ['marking', '尺規畫線', '量尺寸、畫工作線，再照線加工'],
   ['handtools', '手工具', '圍裙、美工刀、手鋸、熱熔膠槍、電烙鐵'],
   ['sawfile', '鋸切與銼磨', '手線鋸、折鋸、弓形鋸、銼刀和砂紙'],
-  ['assembly', '組裝工具', '起子、鎚子、鉗子、六角板手'],
+  ['assembly', '組裝工具', '起子、鎚子、鉗子、六角扳手'],
   ['circuit', '電路工具', '三用電錶、剝線、焊接、顧烙鐵頭'],
   ['care', '工具保養', '健檢、防鏽、清銼刀、清大機器'],
 ];
@@ -91,24 +90,13 @@ const mach = [
   ['sander', '砂帶圓盤機', '把木頭邊緣磨平'],
 ];
 const center = [['printer', '3D 列印機', '開始列印，再把作品取下來']];
-// 各年級清單上有、但還沒有任務的工具
-const TODO = {
-  7: ['手搖鑽', '電烙燒筆'],
-  8: ['手搖鑽', '鋼剪', '扳手', '刻磨機', '熱風槍', '直線加熱器'],
-  9: ['刻磨機'],
-};
-const WATCH = { 7: ['帶鋸機', '只看老師操作，學生不動手。'] };
-const NAMES = { 0: '全部', 7: '七年級', 8: '八年級', 9: '九年級' }, $ = i => document.getElementById(i);
-/* 選年級：記在這台裝置，也寫在網址後面（#7、#8、#9），老師可以直接貼某個年級的網址 */
-const pick = g => {
-  $('grade').replaceChildren(...[0, 7, 8, 9].map(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = NAMES[n]; b.setAttribute('aria-pressed', n == g); b.onclick = () => { try { localStorage.setItem('zzz-grade', n); } catch (e) { } history.replaceState(null, '', n ? '#' + n : location.pathname + location.search); pick(n); $('grade').children[[0, 7, 8, 9].indexOf(n)].focus(); }; return b; }));
-  for (const [id, list] of Object.entries({ first, basic, mach, center })) $(id).innerHTML = list.map(card).join('');
-  $('todo').hidden = !g; $('todoT').textContent = NAMES[g] + '還會用到'; $('todoL').replaceChildren(...(TODO[g] || []).map(x => Object.assign(document.createElement('li'), { textContent: x })));
-  const w = WATCH[g]; $('watch').hidden = !w; if (w) $('watch').replaceChildren(Object.assign(document.createElement('b'), { textContent: w[0] + '：' }), w[1]);
-};
-const fromURL = () => +(location.hash.match(/^#([789])$/)?.[1] || 0);
-let saved = 0; try { saved = +localStorage.getItem('zzz-grade') || 0; } catch (e) { }
-pick(fromURL() || (NAMES[saved] ? saved : 0)); addEventListener('hashchange', () => pick(fromURL()));
+// 會用到、但還沒有任務的工具
+const TODO = ['手搖鑽', '鋼剪', '扳手', '熱風槍'];
+// 科技中心設備裡還沒有任務的：只顯示名字，不能點
+const SOON = ['電烙燒筆'];
+const $ = i => document.getElementById(i), tags = (id, list) => $(id).replaceChildren(...list.map(x => Object.assign(document.createElement('li'), { textContent: x })));
+for (const [id, list] of Object.entries({ first, basic, mach, center })) $(id).innerHTML = list.map(card).join('');
+tags('todoL', TODO); tags('soon', SOON);
 // 聯絡資料讀社團首頁的 config.js，改那一處，兩邊就一起更新；讀不到就不顯示。
 const ct = typeof SITE == 'undefined' ? {} : SITE.contact || {}, box = document.getElementById('contact');
 if (ct.tel) { const s = document.createElement('span'); s.textContent = ct.tel; box.append(s); }

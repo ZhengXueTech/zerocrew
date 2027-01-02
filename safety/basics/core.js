@@ -120,10 +120,10 @@ function meet() {
 }
 
 function wear() {
-  put('dress'); const o = { apron: false, goggles: false, gloves: true, cape: true, card: true }; look(V(.0, 1.02, 2.9), 2.6, 2.5, [.02, .1, 1]); act.c.x = 9;
+  put('dress'); const o = { apron: !C.wear.apron, goggles: false, gloves: true, cape: !!C.wear.cape, card: !!C.wear.card }; look(V(.0, 1.02, 2.9), 2.6, 2.5, [.02, .1, 1]); act.c.x = 9;
   const dress = () => { act.a.look = { head: o.goggles ? 'goggles' : '', gloves: o.gloves, back: o.cape ? 'cape' : 'fins', card: o.card, tag: o.card, apron: o.apron }; build('a'); };
   const draw = () => ctrl(opts(Object.entries(C.wear).map(([k, [n]]) => btn(n, () => { o[k] = !o[k]; dress(); if (!reduce) act.a.hop = 0; draw(); }, o[k] ? '穿戴中' : '沒有穿戴', o[k]))));
-  dress(); draw(); say('a', 'wow', '我這樣穿可以進教室動手了嗎？幫我把該戴的戴上，該拿掉的拿掉。');
+  dress(); draw(); say('a', 'wow', '圍裙、頭髮和鞋子，進教室的時候都檢查過了。再來看這兩樣，要戴還是要拿掉？');
   go('這樣可以了', () => { const w = Object.keys(C.wear).find(k => o[k] != C.wear[k][2]); if (w) return bad(C.wear[w][1]); mood('a', 'happy', 'cheer', true); C.afterWear(self); });
   const self = () => { const ok = new Set(); const d = () => { ctrl(opts(C.self.map((t, i) => btn(t, () => { ok.has(i) ? ok.delete(i) : ok.add(i); d(); }, '', ok.has(i))), true)); go('我都做到了', () => finish(1, 'c', '很好，小零和你都準備好了。每次動手前都要重新檢查一遍。'), ok.size < C.self.length); }; good('c', '換你自己：做到的就勾起來。不知道在哪裡，先問老師。'); d(); };
 }
