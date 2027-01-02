@@ -132,9 +132,9 @@ export function makeTools() {
     spit(x, y, z) { const r = () => Math.random() - .5; Object.assign(D[di = (di + 1) % N], { l: 1, x, y, z: z + r() * .5, vx: r() * .8, vy: .3 + Math.random() * .5, vz: .5 + r() }); },
     /* 全部排在桌上 */
     rest() {
-      S.plug = 0; S.live = 0; S.hot = 0; S.smoking = 0; S.fanOn = false; S.route = null; sheath.visible = false; m.show('apron', 'goggles', 'mat', 'steel', 'knife', 'saw', 'clamp', 'gun', 'gunStand', 'iron', 'stand', 'sponge');
-      m.lay(all.goggles, -2.3, TY, -.85, .25); cutmat.scale.set(.52, 1, .5); m.lay(cutmat, -.85, TY + .025, -.35); m.lay(rulers[1], -1.55, TY + .055, -.32, -1.45); rulers[1].scale.set(.7, 1, .7); m.blade(2); m.lay(knife, -2.35, TY + .07, .85, 2.3); knife.rotation.set(0, 2.3, 0); kIn.rotation.z = -Math.PI / 2; kIn.position.y = 0;
-      flip(0); saw.position.set(-.55, TY + .02, 1.05); saw.rotation.set(0, Math.PI / 2, 0); sIn.rotation.z = Math.PI / 2; sIn.position.y = 0; m.lay(part.clamp, .75, TY + .08, -.55, .5); part.clamp.rotation.set(0, .5, Math.PI / 2, 'YXZ'); m.gunRest(1.45, -1.45); m.ironRest(2.5, -1.3); m.wet(true);
+      S.plug = 0; S.live = 0; S.hot = 0; S.smoking = 0; S.fanOn = false; S.route = null; sheath.visible = false; m.show('apron', 'goggles', 'gun', 'gunStand', 'iron', 'stand', 'sponge');
+      m.lay(all.goggles, -1.7, TY, .2, .25); cutmat.scale.set(.52, 1, .5); m.lay(cutmat, -.85, TY + .025, -.35); m.lay(rulers[1], -1.55, TY + .055, -.32, -1.45); rulers[1].scale.set(.7, 1, .7); m.blade(2); m.lay(knife, -2.35, TY + .07, .85, 2.3); knife.rotation.set(0, 2.3, 0); kIn.rotation.z = -Math.PI / 2; kIn.position.y = 0;
+      flip(0); saw.position.set(-.55, TY + .02, 1.05); saw.rotation.set(0, Math.PI / 2, 0); sIn.rotation.z = Math.PI / 2; sIn.position.y = 0; m.lay(part.clamp, .75, TY + .08, -.55, .5); part.clamp.rotation.set(0, .5, Math.PI / 2, 'YXZ'); m.gunRest(.1, -.9); m.ironRest(2, -.8); m.wet(true);
     },
     /* 回到工作的姿勢 */
     ready() { cutmat.scale.set(1, 1, 1); rulers[1].scale.set(1, 1, 1); kIn.rotation.z = 0; kIn.position.y = 0; flip(0); sheath.visible = false; solder.visible = false; }, sIn, kIn,

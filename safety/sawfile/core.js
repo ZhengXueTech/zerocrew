@@ -96,7 +96,7 @@ const brush = new T.Group(); { const h = new T.Mesh(new T.CapsuleGeometry(.07, .
 /* ---------- 關卡 ---------- */
 let mode = '', timers = [];
 const later = (f, ms) => timers.push(setTimeout(f, ms));
-const finish = (i, w, text) => { if (!st.done.includes(i)) st.done.push(i); save(); steps(); good(w, text); [523, 659, 784].forEach((h, k) => later(() => beep(h, .25), k * 110)); go(i < 6 ? `下一關：${STAGES[i + 1]}` : '', () => enter(i + 1)); ctrl(); };
+const finish = (i, w, text) => { if (!st.done.includes(i)) st.done.push(i); save(); steps(); good(w, text); [523, 659, 784].forEach((h, k) => later(() => beep(h, .25), k * 110)); go(i < STAGES.length - 1 ? `下一關：${STAGES[i + 1]}` : '', () => enter(i + 1)); ctrl(); };
 function wipe() { timers.forEach(clearTimeout); timers = []; clearTimeout(bad.t); clearPins(); glow(); hands.visible = brush.visible = false; ctl.enabled = true; for (const w of ['a', 'c']) { mood(w, 'normal'); act[w].fly = -1; act[w].y = 0; } C.reset(); }
 const safeLook = () => { const l = { card: false, tag: false, head: 'goggles', apron: true, mask: true, skill: false, match: false, help: false }; act.a.look = { ...l }; act.c.look = { ...l }; build('a'); build('c'); };
 function enter(i) { wipe(); st.stage = i; save(); steps(); $('app').dataset.s = i; if (i > 1) safeLook(); else { act.c.look = {}; build('c'); act.a.look = {}; build('a'); } [intro, meet, wear, ...C.play, quiz][i + 1](); resize(); }
@@ -108,7 +108,7 @@ function intro() {
   put('front'); mood('a', 'wink', 'wave'); mood('c', 'happy'); look(...C.front);
   say('a', 'happy', C.hello);
   ctrl(el('button', { className: 'link', textContent: '給老師：內容來源與待確認', onclick: () => $('info').showModal() }));
-  const n = st.done.length; go(n ? (n < 7 ? '繼續練習' : '再練一次') : '開始練習', () => { if (n == 7) { st.done = []; st.miss = 0; st.pass = null; } const k = [0, 1, 2, 3, 4, 5, 6].find(x => !st.done.includes(x)); enter(k ?? 0); });
+  const n = st.done.length; go(n ? (n < STAGES.length ? '繼續練習' : '再練一次') : '開始練習', () => { if (n == STAGES.length) { st.done = []; st.miss = 0; st.pass = null; } const k = STAGES.map((_, i) => i).find(x => !st.done.includes(x)); enter(k ?? 0); });
 }
 $('close').onclick = () => $('info').close();
 
@@ -130,12 +130,12 @@ function wear() {
 
 function quiz() {
   put('front'); look(...C.front); const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]); const list = mix(QUIZ).slice(0, 5); let right = 0;
-  if (st.done.length < 6) { say('c', 'normal', `前面還有 ${6 - st.done.filter(x => x < 6).length} 關沒完成。六關都亮了，再來考試。`); ctrl(); const k = [0, 1, 2, 3, 4, 5].find(x => !st.done.includes(x)); if (k !== undefined) return go(`先去：${STAGES[k]}`, () => enter(k)); }
+  if (st.done.length < STAGES.length - 1) { say('c', 'normal', `前面還有 ${STAGES.length - 1 - st.done.filter(x => x < STAGES.length - 1).length} 關沒完成。每一關都亮了，再來考試。`); ctrl(); const k = STAGES.map((_, i) => i).slice(0, -1).find(x => !st.done.includes(x)); if (k !== undefined) return go(`先去：${STAGES[k]}`, () => enter(k)); }
   const next = () => { if (!list.length) return passed(); const [q, a, why] = list[0]; say('c', 'normal', `第 ${right + 1} 題，共 5 題：${q}`); go(); const o = mix(a); ctrl(opts(o.map(t => btn(t, () => { list.shift(); if (t == a[0]) { right++; good('a', '答對了！' + why); } else { list.push([q, a, why]); bad(`這題再想想：${why}等一下會再問一次。`); } ctrl(); go(list.length ? '下一題' : '點火', next); })), true)); };
   next();
 }
 function passed() {
-  if (!st.done.includes(6)) st.done.push(6); st.pass = st.pass || { t: Date.now(), miss: st.miss }; save(); steps(); go(); ctrl(); say('c', 'happy', '五題都答對，七格燈全亮。倒數到 0，就出發！', 'good');
+  if (!st.done.includes(STAGES.length - 1)) st.done.push(STAGES.length - 1); st.pass = st.pass || { t: Date.now(), miss: st.miss }; save(); steps(); go(); ctrl(); say('c', 'happy', '五題都答對，八格燈全亮。倒數到 0，就出發！', 'good');
   count(() => { for (const w of ['a', 'c']) { mood(w, 'happy', 'cheer'); act[w].fly = 0; } look(...C.launch); passCard(); });
 }
 function passCard() {
@@ -156,7 +156,7 @@ async function start(d) {
   if (d && d.v == 1) st = { ...st, ...d };
   const f = Promise.all(['900 60px "Big Shoulders Stencil Display"', '700 60px "Space Grotesk"'].map(x => document.fonts.load(x, 'ZERO CREW 0123 MSJ')).concat(document.fonts.load('900 60px "Noto Sans TC"', '小零阿Z七八九年級中正創客社'))).catch(() => { }); await Promise.race([f, new Promise(r => setTimeout(r, 4000))]);
   portraits(); build('a'); build('c'); $('stage').prepend(R.domElement); new ResizeObserver(resize).observe($('stage')); resize();
-  if (st.stage > 6) st.stage = -1; if (d) enter(st.stage); else enter(-1); resize(); aim(true); $('wait').remove();
+  if (st.stage > STAGES.length - 1) st.stage = -1; if (d) enter(st.stage); else enter(-1); resize(); aim(true); $('wait').remove();
   if (!window.ZZZ_TEST) R.setAnimationLoop(t => { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; tick(dt); R.render(S, cam); });
 }
 const hot = window.claude?.hot; hot?.snapshot?.(() => st);

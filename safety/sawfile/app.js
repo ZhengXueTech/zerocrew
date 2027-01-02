@@ -1,12 +1,13 @@
 // 鋸切與銼磨任務：題目文字和操作關卡。共用的部分在 core.js，工具模型在 tools.js。
 import { $, V, clamp, lerp, el, T, cam, R, look, ctl, act, mood, put, say, ctrl, btn, opts, go, bad, good, pin, clearPins, later, finish, beep, crack, run } from './core.js';
-import { makeTools, TY, BLADE, CUTX, TUBE, TCUT, VTOP } from './tools.js';
+import { makeTools, TY, BLADE, CUTX, SAWX, TUBE, TCUT, VTOP } from './tools.js';
 import { lens, show } from './lens.js';
 import { why } from './why.js';
 
 /* ---------- 題目與文字：要改內容改這一段 ---------- */
-const NAME = '鋸切與銼磨', stages = ['認識', '穿戴', '手線鋸', '折鋸', '弓形鋸', '銼磨', '小考'];
+const NAME = '鋸切與銼磨', stages = ['認識', '穿戴', '手鋸', '手線鋸', '折鋸', '弓形鋸', '銼磨', '小考'];
 const parts = [
+  ['saw', '手鋸', '鋸木板用的。這把是雙面鋸，兩邊都有鋸齒，拿的時候只握木柄。', [3.2, 2], [0, 1, .6]],
   ['fret', '手線鋸', '鋸條很細，可以鋸出彎彎的線。鋸齒要朝下，往下拉的時候在切。', [3.4, 2.4], [0, 1, .7]],
   ['pin', 'V 形鋸台', '夾在桌邊用的木板。作品放在上面，鋸條在 V 形缺口裡上下動。', [2.6, 2.4], [0, 1, .6]],
   ['fold', '折鋸', '鋸木條用的，往回拉的時候在切。不用的時候可以折進握柄，打開以後一定要卡緊。', [4.4, 2], [0, 1, .6]],
@@ -18,7 +19,31 @@ const parts = [
 ];
 const wear = { apron: ['工作圍裙', '木屑和金屬屑會掉在衣服上，圍裙要先穿好。', true], goggles: ['護目鏡', '鋸條會斷，碎屑會飛，護目鏡要戴上。', true], mask: ['口罩', '鋸木頭和磨砂紙會有很細的木粉，口罩要戴好。', true], gloves: ['棉手套', '棉手套會被鋸齒勾住，把手拉過去。拿鋸子的時候不戴。', false], cape: ['披風', '寬鬆的東西會勾到鋸子。披風、外套、圍巾都要先脫掉。', false], card: ['識別證和吊牌', '低頭的時候，吊牌會垂到鋸齒旁邊。先拿下來放好。', false] };
 const self = ['護目鏡和口罩都戴好了', '圍裙帶子綁在背後，沒有垂下來', '長頭髮綁好、收好', '袖口收好，不會垂到桌上', '穿包住腳趾的鞋子'];
-/* 每一題：[選項, 對的寫 'ok', 說明, 畫面代號] */
+/* 每一題：[選項, 對的寫 'ok', 說明, 畫面代號]。FIX 到 PUTSAW 是手鋸關 */
+const FIX = [
+  ['左手用力按住就好', '', '鋸子一拉，木板就會跟著動，手會滑到鋸齒旁邊。', 'hand'],
+  ['用兩個夾具夾在桌上', 'ok', '對！夾緊了，木板不會轉，手也不用靠近鋸子。', 'clamp'],
+  ['先鋸鋸看，會動再說', '', '等木板跳起來就來不及了。先固定，才可以拿鋸子。', 'none']
+];
+const TOOTH = [
+  ['粗的那一邊', '', '粗齒是順著木紋切的。橫著切會把木頭撕裂，也比較容易卡住。', 1],
+  ['細的那一邊', 'ok', '對！要把木紋切斷，用細齒，切口才整齊。', 0]
+];
+const START = [
+  ['一開始就用力往回拉', '', '還沒有溝，鋸子會跳起來，滑到旁邊去。', 'jump'],
+  ['手指放在線的正上方，幫忙對準', '', '手指就在鋸齒下面！手只能放在鋸子旁邊，不可以在線上。', 'under'],
+  ['輕輕來回幾下，先鋸出一條淺溝', 'ok', '對。溝會帶住鋸子。有溝以後，左手就移開。', 'ok']
+];
+const ENDING = [
+  ['加快速度，一口氣鋸斷', '', '最後會突然斷開，鋸子會衝出去，木板也會裂掉。'],
+  ['左手扶住要掉的那一塊，放輕放慢', 'ok', '對！扶著，它就不會自己斷裂，掉下來砸到腳。'],
+  ['剩一點點，用手折斷', '', '木板會從邊邊撕裂，斷口的木刺也會刺到手。']
+];
+const PUTSAW = [
+  ['靠在桌邊，伸出來一點比較好拿', '', '有人走過去就會撞到鋸齒。', 'edge'],
+  ['平放在桌子裡面，套上護套', 'ok', '對，不會伸出桌邊，也不會被踢到。', 'in'],
+  ['立著靠在桌腳旁邊', '', '鋸子會倒下來，也會割到別人的腳。', 'leg']
+];
 const FRETHAND = [
   ['壓在鋸條的正前方', '', '鋸條就是往這邊切過去的！手不可以放在鋸齒前面。', 'front'],
   ['壓在鋸條的旁邊，離遠一點', 'ok', '對！木板壓得穩，手指也不在鋸齒前面。', 'side'],
@@ -90,6 +115,10 @@ const WIPE = [
   ['用吸塵器吸，或用濕布擦', 'ok', '對！木粉不會飛起來。收好以後，記得洗手。']
 ];
 const quiz = [
+  ['用手鋸鋸木板以前，木板要怎麼固定？', ['用夾具夾在桌上', '用手按住', '用膝蓋頂著'], '木板會動，手就會滑到鋸齒旁邊。'],
+  ['雙面鋸有粗齒和細齒。要橫著把木紋切斷，用哪一邊？', ['細齒', '粗齒', '兩邊都一樣'], '粗齒是順著木紋切的，橫著切會把木頭撕裂。'],
+  ['拿到一把鋸子，怎麼知道往哪邊動才會切？', ['看齒尖朝哪一邊', '看握柄的顏色', '都往前推就對了'], '齒尖朝哪邊，往那邊動才會切。'],
+  ['手鋸的第一下要怎麼開始？', ['輕輕來回，先鋸出一條淺溝', '用力往回拉', '手指放在線上幫忙對準'], '淺溝會帶住鋸子，鋸子就不會跳開。'],
   ['手線鋸的鋸齒要朝哪裡？', ['朝下，往握把那邊', '朝上', '哪邊都可以'], '往下拉的時候在切，木板才會貼緊鋸台。'],
   ['用手線鋸要轉彎，怎麼做？', ['鋸子上下動，慢慢轉木板', '停下來硬轉鋸子', '用力往前推'], '硬轉會把細細的鋸條扭斷。'],
   ['用手線鋸鋸彎線，木板要邊鋸邊轉，所以不用夾具夾，改用左手壓。左手要放哪裡？', ['鋸條的旁邊，離遠一點', '鋸條的正前方', '不用壓木板'], '鋸條會一直往前切，手放在正前方就會被鋸到。'],
@@ -171,6 +200,7 @@ function study(kind, last, next) {
 }
 /* 小技巧的文字 */
 const TIPS = {
+  hand: ['鋸子放斜一點，不要整片平平地壓在木板上，比較好拉，也看得到線。', '用鋸子的整段來鋸，拉長長的一下。短短的來回，只有中間的齒會變鈍。'],
   fret1: ['手臂放鬆，讓整條鋸條都用到。只用中間一小段，那裡會特別快變鈍。', '鋸在線的外面一點點，不要壓在線上。最後再用砂紙慢慢磨到線。'],
   fret2: ['轉彎的時候手不要停。鋸子在原地上下動，木板一次只轉一點點。', '彎太急，轉不過去？先把旁邊不要的木頭鋸掉一小塊，就有空間可以轉。'],
   fold: ['手肘往正後方拉，鋸子才會走直線。眼睛從鋸子的正上方看。', '鋸在線的旁邊，不要壓在線上。鋸縫也有寬度，會吃掉一點木頭。'],
@@ -179,6 +209,26 @@ const TIPS = {
   sand: ['邊邊和尖角輕輕帶過就好，磨太多會變圓。', '把木板拿到燈光旁邊，從側面看。還有刮痕的地方，再多磨幾下。']
 };
 const PULL = [['往下拉', 'ArrowDown', .07], ['往上推', 'ArrowUp', -.07]], BACK = [['往回拉', 'ArrowDown', .09], ['往前推', 'ArrowUp', -.09]], FWD = [['往前推', 'ArrowUp', -.09], ['往回拉', 'ArrowDown', .09]];
+
+/* ---------- 手鋸：從「手工具」搬過來，鋸火箭的底座 ---------- */
+const STILT = -.3, sawAt = (p, d, up = 0, x = SAWX) => { m.saw.position.set(x, TY + .2 - d * .2 + up + Math.sin(-STILT) * p, 1.15 + Math.cos(STILT) * p); m.saw.rotation.set(STILT, 0, 0); };
+function handsaw() {
+  put('back'); m.ready(); m.show('board', 'saw'); m.sawn(0); const flat = z => { m.flip(0); m.sIn.rotation.z = Math.PI / 2; m.lay(m.saw, -1, TY + .03, z, Math.PI / 2); }; flat(-.4);
+  const ALL = () => at(-1.6, .1, 1, 5.6, 3.6, [-.25, .8, 1]), CUT = () => at(-3.1, .1, 1.8, 3.7, 3.3, [-.5, .95, .75]); ALL(); go(); say('a', 'normal', '先做小火箭的底座。我要把左邊這一段鋸下來，線已經畫好了。木板要怎麼固定？');
+  let bump = 0; const still = () => m.lay(A.board, 0, 0, 0), grip = on => { A.stickClamps.visible = on; if (on) pairs([-1.5, TY + .2, 1.15], [-2.4, TY + .2, 1.15]); };
+  ask(FIX, () => go('拿起鋸子', side), k => { m.left.visible = false; grip(k == 'clamp'); still(); if (k == 'hand') palm(-2.5, TY + .3, 1.35, true, 0); if (k != 'clamp') { crack(); const id = ++bump; anim(.9, q => { if (id != bump) return; const s = Math.sin(q * Math.PI); m.lay(A.board, -s * .1, s * .12, s * .25, -s * .1); }); } });
+  function side() { go(); bump++; still(); m.flip(0); m.lay(m.saw, -3, TY + .55, 1.1, Math.PI / 2); at(-1.7, .85, 1.1, 4.8, 2.4, [0, .12, 1]); say('c', 'normal', '雙面鋸有兩種鋸齒，一邊粗、一邊細。我們要橫著把木紋切斷，哪一邊朝下？'); ask(TOOTH, () => go('先看鋸齒', dir), k => m.flip(k)); }
+  function dir() { m.flip(0); m.lay(m.saw, SAWX, TY + .6, 1.1); at(SAWX, .85, 1.2, 2.9, 1.7, [-1, .04, .06]); say('c', 'normal', '先停一下！每次拿到鋸子，都要先看齒尖朝哪一邊。'); study('dir', '對準線', begin); } // 從左邊看：前面在左、自己在右，跟小圖一樣
+  function begin() { go(); m.saw.fist.visible = true; sawAt(-.3, 0, .02); CUT(); say('a', 'normal', '鋸子放在線的外側，留 1 公釐給砂紙磨。第一下要怎麼開始？'); ask(START, () => { palm(-4.1, TY + .3, 1.4, false, 0); m.sawn(.06); sawAt(-.3, .06); go('開始鋸', () => work(.06, .8)); }, k => { if (k == 'under') return palm(SAWX - .3, TY + .3, 1.3, true, -1); m.left.visible = false; if (k == 'jump') { crack(); anim(.7, q => sawAt(-.3 + q * .5, 0, Math.sin(q * Math.PI) * .45, SAWX + Math.sin(q * Math.PI) * .4), () => sawAt(-.3, 0, .02)); } }); }
+  function work(d0, d1) {
+    CUT(); m.saw.fist.visible = true; const end = d0 >= .8; if (end) palm(-4.1, TY + .3, 1.4, false, 0); else m.left.visible = false; say(end ? 'c' : 'a', 'focus', end ? '左手扶好了。現在放輕、放慢，把最後一點鋸完。' : '木板有夾具夾著，左手離開。往回拉的時候用力，往前推的時候放鬆。');
+    strokes({ tips: end ? null : TIPS.hand, see: 'hand', a: .85, cut: 1, rate: .085, d0, d1, max: end ? 4.5 : 9, keys: BACK, tip: '按住畫面，上下來回拖。鍵盤用向下鍵拉、向上鍵推。', label: '鋸了多少', pos: (p, d) => sawAt(p, d), prog: (d, n) => { m.sawn(d); if (n && Math.random() < .6) m.spit(SAWX, TY + .12, 1.65); },
+      boom: (p, d) => { if (end) { m.boardOff.rotation.z = .3; m.boardOff.position.y -= .1; bad('太快了！木板突然斷開，邊邊裂掉，鋸子也衝出去。最後一定要慢。'); } else { anim(.5, q => sawAt(p + q * .4, d, Math.sin(q * Math.PI) * .4, SAWX + q * .35)); bad('太快了，鋸子從溝裡跳出來！慢慢拉長長的一下，比快快鋸更省力。'); } go('重新對準，再鋸', () => work(d, d1)); }, done: () => end ? off() : ending() });
+  }
+  function ending() { say('a', 'wow', '只剩一點點就斷了！最後這一點，要怎麼鋸？'); go(); ask(ENDING, () => { palm(-4.1, TY + .3, 1.4, false, 0); go('慢慢鋸完', () => work(.8, 1)); }); }
+  function off() { const f = m.boardOff; anim(1, k => { f.position.set(SAWX - .475 - ease(k) * .3, TY + .1 - ease(k) * .05, 1.15 + ease(k) * .1); palm(-4.1 - ease(k) * .3, TY + .28, 1.4, false, 0); }, () => { m.show('saw'); lay('mid'); at(.4, -.1, .6, 6, 4); good('a', '漂亮，沒有裂開！鋸子用完了，要放在哪裡？'); ask(PUTSAW, () => finish(2, 'a', '手鋸記三件事：先夾緊、先鋸一條淺溝、最後扶著慢慢鋸。'), lay); }); }
+  function lay(k) { flat(0); m.sheath.visible = k == 'in'; if (k == 'leg') return m.lay(m.saw, 1.7, 1.02, 2.05, 0, -(Math.PI / 2 - .3)); if (k == 'edge') m.lay(m.saw, 1.2, TY + .03, 1.3); }
+}
 
 /* ---------- 手線鋸：桌子抬高，小零阿Z 站到桌上 ---------- */
 const LIFT = 1.95, fretAt = p => m.lay(m.fret, BLADE.x, BLADE.y - p, BLADE.z);
@@ -191,7 +241,7 @@ function fretsaw() {
     { name: '鋸齒的方向', ok: false, wrong: '朝上', good: '朝下，往握把那邊', why: '鋸齒朝上，往上推的時候會把木板掀起來。要朝下。', set: v => { down = v; m.fretBlade(down, tight); }, cam: () => at(0, 0, 2.3, 1.5, 1.3, [-1, .15, .1]) },
     { name: '鋸條', ok: false, wrong: '鬆鬆的', good: '拉緊了', why: '鋸條鬆鬆的，會亂跑，也很容易斷。請老師幫忙拉緊。', set: v => { tight = v; m.fretBlade(down, tight); }, cam: SIDE },
     { name: '鋸台', ok: false, wrong: '只是放著，會滑', good: '用夾具夾在桌邊', why: '鋸台沒有夾住，一拉就會滑走。用夾具夾緊。', set: v => { m.pinClamps.visible = v; }, cam: ALL }
-  ], () => { NEAR(); say('c', 'normal', '都對了。夾具夾的是鋸台，不是木板。木板等一下要轉彎，所以用左手壓著。左手要放在哪裡？', 'good'); m.fret.fist.visible = true; go(); ask(FRETHAND, () => { go('開始鋸', () => cut(0, .5)); ctrl(why('press')); }, k => { if (k == 'none') m.left.visible = false; else k == 'front' ? palm(.05, TY + .31, 1.35, false, -.5) : palm(-.95, TY + .31, 1.8, false, -.12); }); });
+  ], () => { NEAR(); say('c', 'normal', '都對了。這次夾具夾的是鋸台，不是木板。木板等一下要轉彎，所以用左手壓著。左手要放在哪裡？', 'good'); m.fret.fist.visible = true; go(); ask(FRETHAND, () => { go('開始鋸', () => cut(0, .5)); ctrl(why('press')); }, k => { if (k == 'none') m.left.visible = false; else k == 'front' ? palm(.05, TY + .31, 1.35, false, -.5) : palm(-.95, TY + .31, 1.8, false, -.12); }); });
   const holdPly = d => palm(lerp(-.95, -.55, d), TY + .31, lerp(1.8, 3.05, d), false, lerp(-.12, .1, d)); // 左手跟著木板走，一直在鋸條旁邊
   function cut(d0, d1) {
     NEAR(); m.snap(false); m.fret.fist.visible = true; holdPly(d0); say('a', 'focus', d0 ? '鋸子在原地上下動，木板會慢慢轉。不要急，讓鋸條自己切。' : '鋸條站直，往下拉的時候在切。輕輕的、慢慢的，不用往前推。');
@@ -199,7 +249,7 @@ function fretsaw() {
       boom: (p, d) => { m.snap(true); m.fret.fist.visible = false; bad('太快了，鋸條斷掉了！還好你有戴護目鏡。'); go('接下來怎麼辦？', () => { go(); say('c', 'normal', '鋸條斷了，碎片掉在附近。第一步要做什麼？'); ask(SNAPPED, () => go('換好新鋸條，再鋸', () => cut(d, d1))); }); }, done: () => d1 < 1 ? turn() : off() });
   }
   function turn() { say('a', 'wow', '鋸到彎彎的地方了！要怎麼轉彎？'); go(); ask(TURN, () => { go('慢慢轉彎', () => cut(.5, 1)); ctrl(why('kerf')); }, k => { m.snap(k == 'snap'); if (k == 'snap') crack(); }); }
-  function off() { m.left.visible = false; m.fret.fist.visible = false; m.fret.visible = false; m.line.visible = m.kerf.visible = false; anim(1, k => { m.rest.position.y = 0; m.ply.fin.position.set(ease(k) * .55, ease(k) * .6, ease(k) * .45); }, () => finish(2, 'a', '尾翼鋸好了！手線鋸記三件事：齒朝下、手不在鋸齒前面、轉彎時轉木板。')); ALL(); }
+  function off() { m.left.visible = false; m.fret.fist.visible = false; m.fret.visible = false; m.line.visible = m.kerf.visible = false; anim(1, k => { m.rest.position.y = 0; m.ply.fin.position.set(ease(k) * .55, ease(k) * .6, ease(k) * .45); }, () => finish(3, 'a', '尾翼鋸好了！手線鋸記三件事：齒朝下、手不在鋸齒前面、轉彎時轉木板。')); ALL(); }
 }
 
 /* 夾具放在哪裡 */
@@ -211,9 +261,9 @@ function folding() {
   put('back'); m.ready(); m.show('fold'); m.openFold(0); m.foldIn.rotation.z = Math.PI / 2; m.foldIn.position.set(0, 0, 0); m.lay(m.fold, 0, TY + .7, -1.5); const SHOW = () => at(.1, .7, -.1, 4.6, 4.2, [-.25, 1, .6]); SHOW();
   say('a', 'normal', '接下來鋸火箭的身體，是一根木條，用折鋸。折鋸現在收在握柄裡，要怎麼打開？'); go(); ask(OPEN, () => { m.fold.fist.visible = true; anim(1.2, k => m.openFold(ease(k)), () => { beep(300, .08, .2); go('打開了，然後呢？', lock); }); });
   function lock() { go(); say('c', 'normal', '鋸子打開了。開始鋸以前，還要做什麼？'); ask(LOCK, () => go('去鋸木條', ready)); }
-  function ready() { m.show('fold', 'stick', 'stickClamps'); pairs([-1.6, TY + .34, 1.25], [-2.4, TY + .34, 1.25]); m.foldIn.rotation.z = 0; m.fold.fist.visible = true; m.cradle.visible = false; m.stickCut(.05); foldAt(0, .05); CUT(); say('a', 'normal', '木條夾好了，淺溝也鋸好了。要鋸的地方伸出桌邊一點點，才不會鋸到桌子。', 'happy'); go('先看鋸齒', () => { say('c', 'normal', '先停一下！拿到鋸子，要先看鋸齒。'); TEETH(); study('dir', '換我看這把鋸子', side); }); ctrl(why('clamp', 'grain')); }
+  function ready() { m.show('fold', 'stick', 'stickClamps'); pairs([-1.6, TY + .34, 1.25], [-2.4, TY + .34, 1.25]); m.foldIn.rotation.z = 0; m.fold.fist.visible = true; m.cradle.visible = false; m.stickCut(.05); foldAt(0, .05); CUT(); say('a', 'normal', '木條夾好了，淺溝也鋸好了。要鋸的地方伸出桌邊一點點，才不會鋸到桌子。', 'happy'); go('先看鋸齒', () => { TEETH(); side(); }); ctrl(why('clamp', 'grain')); }
   const TEETH = () => { foldAt(0, 0, .5); m.fold.rotation.x = 0; at(CUTX, .6, .95, 2.9, 1.7, [-1, .04, .06]); }; // 從左邊看：前面在左、自己在右，跟小圖一樣
-  function side() { go(); say('c', 'normal', '看畫面裡的折鋸，右邊是自己這邊。它的齒尖朝哪一邊？'); ask(SIDE, () => { ctrl(why('clamp', 'grain')); go('開始鋸', () => { foldAt(0, .05); work(.05, .5); }); }); }
+  function side() { go(); say('c', 'normal', '換了一把鋸子，要再看一次鋸齒。右邊是自己這邊，折鋸的齒尖朝哪一邊？'); ask(SIDE, () => { ctrl(why('clamp', 'grain')); go('開始鋸', () => { foldAt(0, .05); work(.05, .5); }); }); }
   const CUT = () => at(-3.05, .1, 1.9, 4, 3.4, [-.55, .9, .75]);
   function work(d0, d1) {
     CUT(); m.fold.fist.visible = true; const end = d0 > .8; m.left.visible = false; m.cradle.visible = end; say(end ? 'c' : 'a', 'focus', end ? '快斷了！左手從下面托住要掉的那一塊。鋸子放輕、放慢。' : '往回拉的時候在切，往前推的時候放鬆。拉長長的，不用快。');
@@ -221,7 +271,7 @@ function folding() {
       boom: (p, d) => { anim(.5, q => foldAt(p, d, Math.sin(q * Math.PI) * .4)); bad(end ? '太快了！最後會突然斷開，鋸子會衝出去。' : '太快了，鋸子從溝裡跳出來！慢慢拉長長的一下，更省力。'); go('重新對準，再鋸', () => work(d, d1)); }, done: () => end ? off() : d1 < .6 ? stuck() : work(.84, 1) });
   }
   function stuck() { crack(); m.fold.rotation.set(TILT, -.05, .07); say('a', 'fail', '咦？鋸子卡住了，拉不動！怎麼辦？', 'bad'); ask(STUCK, () => { foldAt(0, .5); go('扶正了，繼續鋸', () => work(.5, .84)); ctrl(why('bind')); }); go(); }
-  function off() { const f = m.stickOff; anim(.9, k => { f.position.x = CUTX - .825 - ease(k) * .35; f.position.y = TY + .17 - ease(k) * .06; }, () => { m.show('fold'); m.fold.fist.visible = false; m.foldIn.rotation.z = Math.PI / 2; m.lay(m.fold, 0, TY + .7, -1.5); SHOW(); good('a', '鋸斷了，很整齊！折鋸用完要收起來，怎麼折？'); const P = pin('握柄的溝', m.groove, null, 30); ask(CLOSE, () => { m.fold.fist.visible = false; clearPins(); anim(1.2, k => m.openFold(1 - ease(k)), () => finish(3, 'a', '折鋸記三件事：打開要卡緊、快斷時托住木頭、折回去時手指離開溝。')); }); }); }
+  function off() { const f = m.stickOff; anim(.9, k => { f.position.x = CUTX - .825 - ease(k) * .35; f.position.y = TY + .17 - ease(k) * .06; }, () => { m.show('fold'); m.fold.fist.visible = false; m.foldIn.rotation.z = Math.PI / 2; m.lay(m.fold, 0, TY + .7, -1.5); SHOW(); good('a', '鋸斷了，很整齊！折鋸用完要收起來，怎麼折？'); const P = pin('握柄的溝', m.groove, null, 30); ask(CLOSE, () => { m.fold.fist.visible = false; clearPins(); anim(1.2, k => m.openFold(1 - ease(k)), () => finish(4, 'a', '折鋸記三件事：打開要卡緊、快斷時托住木頭、折回去時手指離開溝。')); }); }); }
 }
 
 /* ---------- 弓形鋸 ---------- */
@@ -245,7 +295,7 @@ function hacksaw() {
     strokes({ tips: end ? null : TIPS.hack, see: 'hack', a: .85, cut: -1, rate: .07, d0, d1, max: end ? 4 : 6.5, keys: FWD, tip: '按住畫面，上下來回拖。鍵盤用向上鍵推、向下鍵拉。', label: '鋸了多少', pos: (p, d, c) => hackAt(p, d), prog: (d, n) => { m.pipeCut(TCUT, d); if (n && Math.random() < .6) m.spit(TCUT, TUBE.y - .1, 0, true); },
       boom: (p, d) => { anim(.5, q => hackAt(p, d, Math.sin(q * Math.PI) * .25)); bad(end ? '太快了！管子突然斷開，手會撞到虎鉗。' : '太快了，鋸條又熱又抖，很容易斷！慢慢推，用整條鋸條來切。'); go('放慢，再鋸', () => work(d, d1)); }, done: () => end ? off() : work(.8, 1) });
   }
-  function off() { const f = m.pipeOff; anim(.55, k => { f.position.set(TCUT + .1 + k * .5, -k * k * (TUBE.y - TY - .13), 0); f.rotation.z = -Math.PI / 2 - Math.sin(k * Math.PI) * .5; }, () => { crack(); m.hack.fist.visible = m.hack.left.visible = false; m.lay(m.hack, 2.45, TY + .12, -.1, 0, 0, -1.35); f.position.x = TCUT + .35; f.position.z = .75; ALL(); good('a', '鋸斷了，掉在桌上。我可以把它撿起來嗎？'); go(); ask(PICK, () => { finish(4, 'a', '弓形鋸記三件事：齒朝前、夾緊又靠近虎鉗、快斷時放慢。'); ctrl(why('heat')); }); }); }
+  function off() { const f = m.pipeOff; anim(.55, k => { f.position.set(TCUT + .1 + k * .5, -k * k * (TUBE.y - TY - .13), 0); f.rotation.z = -Math.PI / 2 - Math.sin(k * Math.PI) * .5; }, () => { crack(); m.hack.fist.visible = m.hack.left.visible = false; m.lay(m.hack, 2.45, TY + .12, -.1, 0, 0, -1.35); f.position.x = TCUT + .35; f.position.z = .75; ALL(); good('a', '鋸斷了，掉在桌上。我可以把它撿起來嗎？'); go(); ask(PICK, () => { finish(5, 'a', '弓形鋸記三件事：齒朝前、夾緊又靠近虎鉗、快斷時放慢。'); ctrl(why('heat')); }); }); }
 }
 
 /* ---------- 銼磨 ---------- */
@@ -270,7 +320,7 @@ function filing() {
   function grain() { go(); say('c', 'normal', '看看木頭上的線，這就是木紋。砂紙要往哪個方向磨？'); ask([['順著木紋，前後磨', 'ok', '對！順著木紋磨，表面才會光滑。', 0], ['跟木紋垂直，左右磨', '', '會刮出一條一條的痕跡，越磨越粗。', 1], ['隨便畫圈圈', '', '圈圈會留下很多刮痕。', 2]], () => go('開始磨', () => rub(0)), k => { const id = {}; grain.id = id; anim(1.4, q => { if (grain.id != id) return; const s = Math.sin(q * Math.PI * 4) * .25 * (1 - q); k == 2 ? m.lay(m.sand, .1 + s, TY + .12, .68 + Math.cos(q * Math.PI * 4) * .2 * (1 - q)) : k ? m.lay(m.sand, .1 + s, TY + .12, .68) : sandAt(s); }); }); }
   function rub(d0) { say('a', 'focus', '輕輕壓著，前後來回磨。尾翼用夾具夾好了，左手不用放在砂紙旁邊。'); strokes({ tips: TIPS.sand, see: 'sand', a: .32, cut: 1, rate: .18, d0, max: 7, keys: BACK, tip: '按住畫面，上下來回拖。鍵盤也可以用上下鍵。', label: '磨了多少', pos: p => sandAt(p), prog: (d, n) => { if (n && Math.random() < .5) m.spit(.1, TY + .16, .9); }, boom: (p, d) => { bad('太快了，木粉都飛起來了！輕一點、慢一點。'); go('放慢，再磨', () => { go(); rub(d); }); }, done: wipe }); }
   function wipe() { m.sand.fist.visible = m.stickClamps.visible = false; m.lay(m.sand, 1.6, TY, .3, .2); good('a', '摸起來好光滑！桌上都是木粉，要怎麼清？'); ask(WIPE, () => go('把火箭組起來', rocket)); }
-  function rocket() { go(); m.ply.scale.setScalar(1); m.show('rocket'); at(0, 1, 0, 4.4, 3.4, [.1, .35, 1]); m.rocket.scale.setScalar(.9); anim(1.4, k => m.lay(m.rocket, 0, TY + .02 + (1 - ease(k)) * .8, .4, ease(k) * Math.PI * 2 + .35), () => finish(5, 'a', '尾翼、身體、噴嘴都是你做的！銼磨記三件事：銼刀要有木柄、碎屑用毛刷、砂紙順著木紋。')); }
+  function rocket() { go(); m.ply.scale.setScalar(1); m.show('rocket'); at(0, 1, 0, 4.4, 3.4, [.1, .35, 1]); m.rocket.scale.setScalar(.9); anim(1.4, k => m.lay(m.rocket, 0, TY + .14 + (1 - ease(k)) * .8, .4, ease(k) * Math.PI * 2 + .35), () => finish(6, 'a', '底座、尾翼、身體、噴嘴都是你做的！銼磨記三件事：銼刀要有木柄、碎屑用毛刷、砂紙順著木紋。')); }
 }
 
 /* ---------- 每一格畫面 ---------- */
@@ -280,15 +330,15 @@ function tick(dt, clock) {
   if (press) press.step(dt); if (auto) auto(dt); if (zoom) zoom.step(dt); if (wob) wob(clock);
   if (knob) for (const g of navigator.getGamepads?.() || []) if (g && g.axes.length > 1) { const y = g.axes[1]; if (Math.abs(y) > .12) knob?.move(y * dt * 2.4); }
   if (speed.max) { speed.v = lerp(speed.v, speed.m / Math.max(dt, .004), 1 - Math.exp(-dt * 5)); speed.m = 0; fill('mS', speed.v / speed.max, speed.v > speed.max * .65); if (speed.v > speed.max) { const f = speed.boom; watch(0); f(); } }
-  m.st.rpm = lerp(m.st.rpm, knob && (A.fret.visible || A.fold.visible || A.hack.visible) ? Math.min(3, speed.v * .5) : 0, 1 - Math.exp(-dt * 12));
+  m.st.rpm = lerp(m.st.rpm, knob && (A.saw.visible || A.fret.visible || A.fold.visible || A.hack.visible) ? Math.min(3, speed.v * .5) : 0, 1 - Math.exp(-dt * 12));
   if (m.left.visible) m.left.position.lerp(hp, 1 - Math.exp(-dt * 10));
 }
 function reset() { anims = []; drop(); press = wob = zoom = auto = null; watch(0); m.ply.scale.setScalar(1); m.rest0(); }
 
 run({
-  name: NAME, model: '手線鋸、折鋸、弓形鋸、銼刀、砂紙', key: 'zzz-sawfile-1', scale: 1, machine: m, stages, parts, wear, self, quiz, afterWear: tie, play: [fretsaw, folding, hacksaw, filing], tick, reset, hum: r => 90 + r * 40,
-  hello: '我想自己做一架小火箭！要鋸尾翼、鋸木條、鋸鋁管，再把邊邊磨光滑。陪我一起做，也一起學會保護自己的手。',
-  metAll: '八樣東西都認識了！三把鋸子切的方向不一樣，等一下會用到。下一關先把自己穿戴好。',
+  name: NAME, model: '手鋸、手線鋸、折鋸、弓形鋸、銼刀、砂紙', key: 'zzz-sawfile-2', scale: 1, machine: m, stages, parts, wear, self, quiz, afterWear: tie, play: [handsaw, fretsaw, folding, hacksaw, filing], tick, reset, hum: r => 90 + r * 40,
+  hello: '我想自己做一架小火箭！要鋸底座、尾翼、木條和鋁管，再把邊邊磨光滑。陪我一起做，也一起學會保護自己的手。',
+  metAll: '九樣東西都認識了！四把鋸子長得不一樣，等一下會用到。下一關先把自己穿戴好。',
   onPart: id => { m.rest0(); if (id) m.show(id); },
   front: [V(-.1, 1.15, -.5), 7.6, 4, [0, .55, 1]], launch: [V(0, 1.6, -1.2), 5.8, 4.4, [0, .3, 1]], whole: [V(-.1, 1, 0), 7.2, 3.6, [0, .8, 1]],
   test: { get knob() { return knob; }, get anims() { return anims; }, speed, m }

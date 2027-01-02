@@ -4,7 +4,7 @@ import * as T from 'three';
 import { makeHand } from './hand.js';
 import { mat, V } from './zzz-model.js';
 
-export const TY = .9, BLADE = V(0, TY + .17, 2.25), CUTX = -3.25, TUBE = V(0, TY + 1.02, 0), TCUT = .74, VTOP = TY + 1.16;
+export const TY = .9, BLADE = V(0, TY + .17, 2.25), CUTX = -3.25, SAWX = -3.35, TUBE = V(0, TY + 1.02, 0), TCUT = .74, VTOP = TY + 1.16;
 const DEG = Math.PI / 180, DARK = mat('#2B3037', { roughness: .55 }), ORG = mat('#E8922E'), STEEL = mat('#B9C0C9', { roughness: .28, metalness: .75 }), ALU = mat('#DDE2E8', { roughness: .32, metalness: .55 }), IRON = mat('#56606D', { roughness: .5, metalness: .35 }), WHITE = mat('#F4F4F2', { roughness: .6 }), WOOD = mat('#C98F52', { roughness: .7, clearcoat: 0 }), RAW = mat('#E9C48F', { roughness: .8, clearcoat: 0 }), SKIN = mat('#DDA77F', { roughness: .7, clearcoat: 0 }), NAIL = mat('#F3CDB4', { roughness: .4, clearcoat: .4 }), CUT = mat('#4A3016', { roughness: 1, clearcoat: 0 }), SANDP = mat('#9A5B3C', { roughness: 1, clearcoat: 0 });
 const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; };
 const box = (w, h, d, m, x, y, z) => mesh(new T.BoxGeometry(w, h, d), m, x, y, z);
@@ -24,6 +24,7 @@ const teeth = (z0, z1, p, h, dir) => { const a = []; const n = Math.round((z1 - 
 
 /* ---------- 手：每把工具的粗細不一樣，握法各自算過（組裝工具教學/手勢工具/solve.mjs）。桿子沿 z 軸，拇指朝 -z ---------- */
 const POSE = {
+  grip: { f: [[-1, 52, 77, 47], [-4, 72, 83, 42], [-3, 77, 81, 39], [0, 75, 77, 25]], t: [46, 29, -28, 22, 65], e: [-61.5, 18.9, -120.9], w: [.375, .53, .39] }, // 整隻手握住手鋸的木柄
   fret: { f: [[0, 50, 82, 44], [1, 75, 79, 54], [2, 84, 73, 51], [5, 82, 66, 30]], t: [34, 25, -1, 15, 20], e: [-59.9, 14.4, -112.3], w: [0.352, 0.534, 0.34] },
   fold: { f: [[-5, 39, 75, 54], [4, 60, 83, 51], [1, 70, 81, 46], [3, 67, 81, 22]], t: [31, 29, 0, 14, 19], e: [-57.4, 2.3, -99.6], w: [0.293, 0.562, 0.439] },
   hack: { f: [[1, 52, 85, 48], [1, 77, 83, 50], [1, 87, 76, 50], [2, 88, 68, 35]], t: [36, 21, 5, 19, 22], e: [-59.2, 11.6, -111.1], w: [0.324, 0.524, 0.346] },
@@ -61,6 +62,13 @@ export function makeTools() {
 
   /* 左手：平放，原點在手掌中心、離桌面 .09 */
   const left = grp(grab('flat', Q(), V(-.5, .32, .85), true)); left.children[0].position.set(0, -.09, .62); left.children[0].visible = true; left.visible = false; root.add(left);
+
+  /* 手鋸（雙面鋸）：原點在鋸身中間的下緣。下面是細齒，翻過來是粗齒。sheath 是護套 */
+  const saw = part.saw = add('saw', grp()), sIn = grp(), sheath = box(.07, .82, 2.5, ORG, 0, .37, -.02); saw.add(sIn);
+  { const pts = []; for (let i = 0; i < 60; i++) { const z = -1.2 + i * .04; pts.push([z, .035], [z + .035, 0]); } pts.push([1.2, .035]); for (let i = 0; i < 24; i++) { const z = 1.2 - i * .1; pts.push([z, .74], [z - .09, .66]); } pts.push([-1.2, .66]);
+    sIn.add(plate(pts, .016, STEEL), box(.05, .3, .5, STEEL, 0, .36, 1.35), sheath); const h = rod(.12, .1, 2.2, WOOD, 0, .36, 2.6); h.scale.y = 1.35; sIn.add(h, rod(.115, .115, .5, ORG, 0, .36, 1.85), rod(.135, .135, .06, DARK, 0, .36, 3.7)); saw.fist = hold(saw, 'grip', 0, .36, 2.6, Q(), V(.42, .54, .67)); }
+  /* 底座的木板：左邊那一段要鋸掉 */
+  const board = add('board', grp()), bL = slab(2.35, .2, .9, RAW, woodX), bR = slab(.95, .2, .9, RAW, woodX), bK = box(.03, 1, .91, CUT), bM = box(.014, .004, .9, DARK); board.add(bL, bR, bK, bM);
 
   /* 手線鋸：原點在鋸條中間，鋸條沿 y 軸，齒朝 -z，握把在正下方 */
   const fret = part.fret = add('fret', grp()), TH = 2.45, blade = grp(), slack = grp();
@@ -101,16 +109,19 @@ export function makeTools() {
   const brush = part.brush = add('brush', grp(box(.34, .12, 1.25, WOOD, 0, .24, .95), box(.36, .16, .95, WOOD, 0, .24, 0), box(.3, .2, .88, mat('#E9DFC6', { roughness: 1 }), 0, .08, 0)));
   const chips = add('chips', grp()); for (let i = 0; i < 46; i++) { const a = i * 2.4, r = .12 + (i % 13) * .07, c = box(.05, .018, .02, i % 2 ? STEEL : ALU, Math.cos(a) * r * 1.5, .012, Math.sin(a) * r); c.rotation.set(0, a * 3, .3); chips.add(c); }
   /* 完成的小火箭 */
-  const rocket = add('rocket', grp(box(.36, 1.5, .36, RAW, 0, 1.15, 0), mesh(new T.ConeGeometry(.27, .5, 4).rotateY(Math.PI / 4), ORG, 0, 2.15, 0))); { const n = hollow(.42); n.position.y = 0; rocket.add(n); for (let i = 0; i < 4; i++) { const f = flatShape(finShape(), .07, [woodV, RAW]), p = grp(f); f.rotation.set(0, 0, 0); f.scale.setScalar(.62); f.geometry = f.geometry.clone().rotateX(Math.PI / 2).translate(-CX, -CV, -.035); f.position.set(-.16, .42, 0); p.rotation.y = i * Math.PI / 2; rocket.add(p); } }
+  const rocket = add('rocket', grp(box(1.7, .12, 1.4, RAW, 0, -.07, 0), box(.36, 1.5, .36, RAW, 0, 1.15, 0), mesh(new T.ConeGeometry(.27, .5, 4).rotateY(Math.PI / 4), ORG, 0, 2.15, 0))); { const n = hollow(.42); n.position.y = 0; rocket.add(n); for (let i = 0; i < 4; i++) { const f = flatShape(finShape(), .07, [woodV, RAW]), p = grp(f); f.rotation.set(0, 0, 0); f.scale.setScalar(.62); f.geometry = f.geometry.clone().rotateX(Math.PI / 2).translate(-CX, -CV, -.035); f.position.set(-.16, .42, 0); p.rotation.y = i * Math.PI / 2; rocket.add(p); } }
 
   /* 木屑和金屬屑 */
   const N = 90, dust = new T.InstancedMesh(new T.BoxGeometry(.03, .025, .03), mat('#ffffff', { roughness: .8, clearcoat: 0 }), N), D = Array.from({ length: N }, () => ({ l: 0, x: 0, y: -9, z: 0, vx: 0, vy: 0, vz: 0 })), M = new T.Matrix4(), CC = [new T.Color('#E9C48F'), new T.Color('#C9D0D8')]; for (let i = 0; i < N; i++) dust.setColorAt(i, CC[0]); dust.frustumCulled = false; root.add(dust); let di = 0;
 
   const at = (o, x, y, z) => () => o.localToWorld(V(x, y, z));
   const m = {
-    root, left, cradle, part, st, all, fret, pin, ply, fold, stick, vise, pipe, post, hack, file, sand, brush, chips, rocket, screw, jaw, pinClamps, stickClamps,
-    lift(h) { root.position.y = h; legs.scale.y = 1 + h; }, show(...n) { for (const k in all) all[k].visible = n.includes(k); for (const t of [fret, fold, hack, file, sand]) t.fist.visible = false; hack.left.visible = file.left.visible = left.visible = false; },
+    root, left, cradle, part, st, all, saw, sIn, sheath, board, boardOff: bR, fret, pin, ply, fold, stick, vise, pipe, post, hack, file, sand, brush, chips, rocket, screw, jaw, pinClamps, stickClamps,
+    lift(h) { root.position.y = h; legs.scale.y = 1 + h; }, show(...n) { for (const k in all) all[k].visible = n.includes(k); for (const t of [saw, fret, fold, hack, file, sand]) t.fist.visible = false; hack.left.visible = file.left.visible = left.visible = false; },
     lay(o, x, y, z, ry = 0, rx = 0, rz = 0) { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); return o; },
+    /* 手鋸：翻面、木板鋸了多少 */
+    flip(f) { sIn.rotation.z = f ? Math.PI : 0; sIn.position.set(0, f ? .74 : 0, 0); },
+    sawn(d) { const h = Math.max(.001, d * .2); bL.position.set(SAWX + 1.175, TY + .1, 1.15); bK.visible = d > 0; bK.scale.y = h; bK.position.set(SAWX, TY + .204 - h / 2, 1.15); bR.position.set(SAWX - .475, TY + .1, 1.15); bR.rotation.set(0, 0, 0); bM.position.set(SAWX, TY + .203, 1.15); bM.visible = d < .02; },
     /* 手線鋸：齒的方向、鋸條鬆緊 */
     fretBlade(down, tight) { blade.b.rotation.x = Math.PI / 2 * (down ? -1 : 1); blade.b.rotation.z = down ? Math.PI : 0; blade.visible = tight; slack.visible = !tight; },
     snap(on) { blade.visible = !on; }, hackBlade(fwd, tight) { hB.rotation.y = fwd ? 0 : Math.PI; hB.visible = tight; hS.visible = !tight; },
@@ -123,12 +134,12 @@ export function makeTools() {
     spit(x, y, z, metal) { const r = () => Math.random() - .5; di = (di + 1) % N; dust.setColorAt(di, CC[metal ? 1 : 0]); dust.instanceColor.needsUpdate = true; Object.assign(D[di], { l: 1, x, y, z: z + r() * .2, vx: r() * .8, vy: .2 + Math.random() * .4, vz: r() }); },
     /* 全部排在桌上（縮小一點才放得下） */
     rest0() {
-      m.lift(0); m.show('fret', 'pin', 'fold', 'vise', 'hack', 'file', 'sand', 'brush'); const s = (o, k) => o.scale.setScalar(k); s(fret, .62); s(pin, .55); s(vise, .72); s(hack, .66); s(fold, .62); s(file, .66); s(sand, .62); s(brush, .7); m.fretBlade(true, true); m.hackBlade(true, true); m.handle(true); m.openFold(1);
-m.lay(fret, -1.5, TY + .06, -1.45, 0, 0, -Math.PI / 2); m.lay(pin, .4, TY, -2); m.lay(vise, 2.2, TY, -.75); m.lay(hack, -1.7, TY + .06, .5, Math.PI / 2, 0, Math.PI / 2); m.lay(fold, -2.1, TY + .06, 1.28, Math.PI / 2, 0, Math.PI / 2); m.lay(file, .57, TY + .09, .46, Math.PI / 2); m.lay(sand, 2.5, TY, .85, .1); m.lay(brush, .75, TY, 1.2, Math.PI / 2);
+      m.lift(0); sheath.visible = false; m.show('saw', 'fret', 'pin', 'fold', 'vise', 'hack', 'file', 'sand', 'brush'); const s = (o, k) => o.scale.setScalar(k); s(saw, .46); s(fret, .62); s(pin, .55); s(vise, .72); s(hack, .66); s(fold, .62); s(file, .66); s(sand, .62); s(brush, .7); m.fretBlade(true, true); m.hackBlade(true, true); m.handle(true); m.openFold(1);
+m.flip(0); sIn.rotation.z = Math.PI / 2; m.lay(saw, -.05, TY + .04, -.34, Math.PI / 2); m.lay(fret, -1.5, TY + .06, -1.45, 0, 0, -Math.PI / 2); m.lay(pin, .4, TY, -2); m.lay(vise, 2.2, TY, -.75); m.lay(hack, -1.7, TY + .06, .5, Math.PI / 2, 0, Math.PI / 2); m.lay(fold, -2.1, TY + .06, 1.28, Math.PI / 2, 0, Math.PI / 2); m.lay(file, .57, TY + .09, .46, Math.PI / 2); m.lay(sand, 2.5, TY, .85, .1); m.lay(brush, .75, TY, 1.2, Math.PI / 2);
     },
-    ready() { for (const o of [fret, pin, vise, hack, fold, file, sand, brush]) o.scale.setScalar(1); fold.rotation.set(0, 0, 0); fIn.rotation.set(0, 0, 0); fIn.position.set(0, 0, 0); m.lay(vise, 0, TY, 0); jaw.position.z = 0; },
+    ready() { m.flip(0); sheath.visible = false; for (const o of [saw, fret, pin, vise, hack, fold, file, sand, brush]) o.scale.setScalar(1); fold.rotation.set(0, 0, 0); fIn.rotation.set(0, 0, 0); fIn.position.set(0, 0, 0); m.lay(vise, 0, TY, 0); jaw.position.z = 0; },
     step(dt) { D.forEach((p, i) => { if (p.l > 0) { p.l -= dt * .8; p.x += p.vx * dt; p.z += p.vz * dt; p.vy -= dt * 5; p.y = Math.max(.02, p.y + p.vy * dt); } M.makeTranslation(p.x, p.l > 0 ? p.y : -99, p.z); dust.setMatrixAt(i, M); }); dust.instanceMatrix.needsUpdate = true; bendAll(); }
   };
-  m.pos = { fret: at(fret, 0, -.4, 1.1), pin: at(pin, 0, .1, -1.6), fold: at(fold, 0, .2, .7), hack: at(hack, 0, .4, .2), vise: at(vise, 0, .6, .1), file: at(file, 0, 0, .5), sand: at(sand, 0, .2, 0), brush: at(brush, 0, .2, .4) }; m.pos.pin = at(pin, 0, .1, 1.6);
+  m.pos = { saw: at(saw, 0, .2, 1), fret: at(fret, 0, -.4, 1.1), pin: at(pin, 0, .1, -1.6), fold: at(fold, 0, .2, .7), hack: at(hack, 0, .4, .2), vise: at(vise, 0, .6, .1), file: at(file, 0, 0, .5), sand: at(sand, 0, .2, 0), brush: at(brush, 0, .2, .4) }; m.pos.pin = at(pin, 0, .1, 1.6);
   m.pinShape = () => pin; m.rest0(); return m;
 }

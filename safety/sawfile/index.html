@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>鋸切與銼磨任務</title>
-<meta name="description" content="手線鋸、折鋸、弓形鋸、虎鉗、銼刀和砂紙的 3D 互動安全教學。太空人小零和阿Z 帶學生做一架小火箭：用手線鋸鋸出尾翼、用折鋸鋸木條、用虎鉗夾住鋁管再鋸斷、銼掉毛邊、用砂紙磨光，最後做小考並拿到通過卡。手機和電腦都能玩。">
+<meta name="description" content="手鋸、手線鋸、折鋸、弓形鋸、虎鉗、銼刀和砂紙的 3D 互動安全教學。太空人小零和阿Z 帶學生做一架小火箭：用手鋸鋸出底座、用手線鋸鋸出尾翼、用折鋸鋸木條、用虎鉗夾住鋁管再鋸斷、銼掉毛邊、用砂紙磨光，最後做小考並拿到通過卡。手機和電腦都能玩。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
@@ -28,7 +28,7 @@ h1{background:#E6E9EED9;border-radius:8px;padding:2px 10px;margin-left:-10px;fon
 .tagline::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:var(--ink)}
 .tagline.flat::after{display:none}
 #panel{display:flex;flex-direction:column;background:var(--ink);height:100%;overflow:hidden}
-#steps{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px 14px 0}
+#steps{flex:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:8px 14px 0}
 #steps button{border:0;background:none;padding:0 0 6px;min-height:44px;font-size:13px;color:var(--gray);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;align-items:stretch;text-align:center;white-space:nowrap}
 #steps i{height:7px;border-radius:4px;background:#4A5058}
 #steps .ok i{background:var(--o);box-shadow:0 0 10px #E8922E99}#steps [aria-current]{color:#fff;font-weight:700}#steps [aria-current]:not(.ok) i{background:#fff}
@@ -93,10 +93,12 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
 <dialog id="info" aria-labelledby="ih">
 <h2 id="ih">給老師：內容來源與待確認</h2>
 <p>這是試玩版，給學生使用前請老師先看過。它是課前練習，通過不代表可以自己使用工具。</p>
+<h3>手鋸（從「手工具」搬過來）</h3>
+<ul><li>先固定木板、手指靠在鋸子旁邊輕推幾下做出淺溝、最後扶住另一塊、套護套、不伸出桌邊：<a href="https://www.mext.go.jp/a_menu/shotou/zukou/nokogiri/inclass/index.htm" target="_blank" rel="noopener">日本文部科學省：鋸子</a>（日文）。這份也允許請同學幫忙壓或用腳踩住，網頁只教用夾具</li><li>粗齒順木紋、細齒切斷木紋，鋸子放斜、用整段來鋸：一般做法，沒有逐條找到出處</li><li>遊戲裡是往回拉才切的雙面鋸。教室的鋸子不同時，請學生看齒尖自己判斷</li></ul>
 <h3>手線鋸</h3>
 <ul><li>鋸齒朝握把：<a href="https://technologystudent.com/equip1/coping1.htm" target="_blank" rel="noopener">technologystudent.com</a>（英文）</li><li>用 V 形缺口托住木板、鋸條要拉緊、不硬推也不硬扭，不然會斷：<a href="https://www.woodsmith.com/article/perfect-cuts-with-coping-fret-saws-coping-saw/" target="_blank" rel="noopener">Woodsmith</a>（英文）</li></ul>
 <h3>折鋸</h3>
-<ul><li>打開後確認卡緊、不用就折起來、卡住時不硬推也不扭握柄：<a href="https://silkysaws.com/safety-use" target="_blank" rel="noopener">Silky 鋸子使用安全</a>（英文）</li><li>木條要先夾緊、淺溝怎麼鋸，在「手工具安全任務」的手鋸關</li><li>快鋸斷時，空著的手扶住要掉的那一塊，動作放輕：<a href="https://www.finehomebuilding.com/project-guides/framing/cutting-with-a-handsaw" target="_blank" rel="noopener">Fine Homebuilding</a>（英文）、<a href="https://www.mext.go.jp/a_menu/shotou/zukou/nokogiri/inclass/index.htm" target="_blank" rel="noopener">日本文部科學省 鋸子教學</a>（日文）。從下面托住，是畫面選用的做法</li></ul>
+<ul><li>打開後確認卡緊、不用就折起來、卡住時不硬推也不扭握柄：<a href="https://silkysaws.com/safety-use" target="_blank" rel="noopener">Silky 鋸子使用安全</a>（英文）</li><li>快鋸斷時，空著的手扶住要掉的那一塊，動作放輕：<a href="https://www.finehomebuilding.com/project-guides/framing/cutting-with-a-handsaw" target="_blank" rel="noopener">Fine Homebuilding</a>（英文）、<a href="https://www.mext.go.jp/a_menu/shotou/zukou/nokogiri/inclass/index.htm" target="_blank" rel="noopener">日本文部科學省 鋸子教學</a>（日文）。從下面托住，是畫面選用的做法</li></ul>
 <h3>弓形鋸和虎鉗</h3>
 <ul><li>鋸金屬時齒朝前、往前推才切；日式的木工鋸是往回拉才切，兩種方向不同：<a href="https://www.finepowertools.com/hand-tools/hacksaw-blade-direction/" target="_blank" rel="noopener">Fine Power Tools</a>（英文）。木工鋸也有往前推的款式，這裡教的是往回拉的折鋸</li><li>齒數是 2.54 公分有幾顆齒：<a href="https://openwa.pressbooks.pub/intromachining1/chapter/wa5-2/" target="_blank" rel="noopener">Introduction to Machining 5.2</a>（英文）。薄管用細齒：<a href="https://aimsindustrial.com.au/blogs/product-guides/hacksaw-blade-guide-tpi-materials-and-how-to-choose-the-right-blade" target="_blank" rel="noopener">AIMS 鋸條說明</a>（英文）</li><li>鋸齒朝前、往前推才用力、不扭鋸條：<a href="https://www.uab.edu/ehs/images/docs/gen/UAB_Shop_Safety_Manual_Final.pdf" target="_blank" rel="noopener">阿拉巴馬大學伯明罕分校工場安全手冊</a>（英文）</li><li>兩手拿、從慣用手那一側鋸、快斷時放慢、材料夾緊且少伸出來：<a href="https://tte-lisa.ac.uk/wp-content/uploads/vle_content/hs/sop/Handtools.pdf" target="_blank" rel="noopener">英國 TTE 手工具作業規範</a>（英文）</li><li>靠近鋸切的地方夾、一秒不超過一下、用整條鋸條：<a href="https://sites.google.com/education.nsw.gov.au/stage5metal/year-9/modules/8-hacksaws-and-their-use" target="_blank" rel="noopener">澳洲新南威爾斯州九年級金工教材</a>（英文）</li></ul>
 <h3>銼刀</h3>
