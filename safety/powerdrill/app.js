@@ -1,7 +1,7 @@
 // 手電鑽任務：題目文字和操作關卡。共用的部分在 core.js，模型在 tools.js。
 import { $, V, clamp, lerp, el, T, cam, R, look, ctl, act, mood, put, say, ctrl, btn, opts, go, bad, good, pin, clearPins, later, finish, beep, crack, run } from './core.js';
 import { makeTools, TY, BH, BK, LEG, HX, HZ } from './tools.js';
-import { lens, show } from './lens.js';
+import { lens, show, ventLens } from './lens.js';
 import { why } from './why.js';
 
 /* ---------- 題目與文字：要改內容改這一段 ---------- */
@@ -80,6 +80,10 @@ const STORE = [
   ['放在窗邊曬太陽', '', '電池怕熱，曬太陽會壞掉，也可能有危險。']
 ];
 const quiz = [
+  ['手電鑽的散熱孔為什麼要清？', ['馬達才不會太熱', '轉起來比較好看', '會變輕'], '塞住了，熱就跑不掉。'],
+  ['清手電鑽的時候，可以用什麼？', ['毛刷和乾布', '水和洗碗精', '酒精和汽油'], '水和酒精會弄壞機器。'],
+  ['手電鑽的電池燙燙的，要怎麼辦？', ['先放涼，再充電', '馬上充電', '放進冰箱'], '太燙的時候充電，會傷電池。'],
+  ['電池膨脹了，要怎麼辦？', ['不要用，馬上告訴老師', '壓平再用', '丟進垃圾桶'], '膨脹的電池可能會起火。'],
   ['換鑽頭以前，第一步要做什麼？', ['把電池拿下來', '按一下扳機試試看', '用手抓住夾頭'], '沒有電，機器才不會突然轉起來。'],
   ['用手電鑽的時候，為什麼不戴棉手套？', ['會被鑽頭捲進去', '會弄髒手套', '手會流汗'], '手套一被捲住，手也會一起被拉進去。'],
   ['鑽木板的時候，木板要怎麼固定？', ['用夾具夾在桌上', '用手壓在洞的旁邊', '請同學用手扶著'], '沒有夾住，木板會跟著鑽頭一起轉，打到手。'],
@@ -122,13 +126,13 @@ function sequence(list, done) {
   const draw = () => ctrl(opts(list.map(q => btn(q.t, () => { if (busy || q.need >= 0 && q.need < n) return; if (q.need != n) return bad(typeof q.why == 'function' ? q.why(n) : q.why); n++; busy = true; draw(); q.act(() => { busy = false; if (n == total) { ctrl(); done(); } }); }, q.need >= 0 && q.need < n ? '做好了' : '', q.need >= 0 && q.need < n)))); draw();
 }
 /* 拖曳：手指在桌面上滑多少，工具就動多少。也可以用按鈕、方向鍵、搖桿 */
-function drag(move, keys, tip, top) {
-  knob = { move, keys }; ctl.enabled = false; $('stage').classList.add('drag');
+function drag(move, keys, tip, top, axis = 'z') {
+  knob = { move, keys, axis }; ctl.enabled = false; $('stage').classList.add('drag');
   ctrl(...(top || []), el('p', { className: 'tip', textContent: tip }), el('div', { className: 'nudge' + (keys.length < 2 ? ' one' : '') }, ...keys.map(([t, , d]) => { let h = 0; const b = btn(t, () => { }), stop = () => clearInterval(h); b.onpointerdown = e => { b.setPointerCapture(e.pointerId); stop(); knob?.move(d); h = setInterval(() => { if (!knob || !b.isConnected) return stop(); knob.move(d); }, 60); }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = stop; b.onclick = e => { if (!e.detail) knob?.move(d); }; return b; })));
 }
 const drop = () => { knob = grab = null; ctl.enabled = true; $('stage').classList.remove('drag'); };
 const ray = new T.Raycaster(), flat = new T.Plane(V(0, 1, 0), -TY - .1), hit = V(0, 0, 0), cv = R.domElement;
-const where = e => { const r = cv.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam); return ray.ray.intersectPlane(flat, hit) ? hit.z : null; };
+const where = e => { const r = cv.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam); return ray.ray.intersectPlane(flat, hit) ? hit[knob?.axis || 'z'] : null; };
 cv.addEventListener('pointerdown', e => { if (knob && !grab) { const z = where(e); if (z !== null) { grab = { z, id: e.pointerId }; cv.setPointerCapture(e.pointerId); } } });
 cv.addEventListener('pointermove', e => { if (!grab || grab.id != e.pointerId || !knob) return; const z = where(e); if (z === null) return; const d = z - grab.z; grab.z = z; knob.move(d); });
 for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => { if (grab?.id == e.pointerId) grab = null; });
@@ -274,15 +278,27 @@ function tidy() {
       { t: '拿下電池', need: 0, why: '', act: d => anim(.8, k => m.battery(0, 0, -ease(k) * 1.1), d) },
       { t: '用濕布把鑽頭弄涼', need: -1, why: '手會碰到鑽頭，濕布也會讓它生鏽。放著等它自己變涼就好。', act: d => d() },
       { t: '等鑽頭變涼', need: 1, why: '要先拿下電池，再等它變涼。', act: d => { const P = pin('還很燙', () => m.drill.localToWorld(V(0, .3, 0)), null, 40); later(() => { clearPins(); beep(440); d(); }, 1400); } }
-    ], () => { good('a', '鑽頭放回盒子裡了。電池要放在哪裡？'); go(); ask(STORE, () => { anim(.9, k => { m.battery(0, 0, -1.1 + Math.sin(k * 3) * .1, 0); m.batt.visible = k < .95; }, () => { m.charger.visible = true; go('清桌上的木屑', clean); }); }); }); }
-  function clean() { go(); m.batt.visible = false; m.show('board', 'legs', 'screws', 'bits', 'pile', 'charger', 'brush', 'drill'); m.batt.visible = false; m.lay(m.brush, .75, TY, .1, .3); at(-.3, .2, .4, 4.8, 3, [.1, 1, .8]); say('c', 'normal', '桌上還有木屑，要怎麼清？'); ask(SWEEP, () => anim(1.5, k => { m.lay(m.brush, -.9 + k * 1.1, TY + .03, 1.0 + Math.sin(k * 20) * .06, .25); m.pile.position.x = -.5 + Math.max(0, k - .25) * .8; m.pile.scale.setScalar(Math.max(.01, 2.2 * (1 - Math.max(0, k - .6) * 2.5))); }, () => { m.pile.visible = false; go('看看完成的作品', final); })); }
-  function final() { go(); ctrl(); m.pile.scale.setScalar(1); m.show('board', 'legs', 'screws', 'rocket'); deck(1, 0, -.65); at(0, 1, -.1, 4.4, 3.2, [.15, .4, 1]); anim(1.3, k => m.lay(m.rocket, 0, DECK + .08 + (1 - ease(k)) * .8, 0, ease(k) * Math.PI * 2), () => finish(5, 'a', '小火箭有自己的展示台了！收拾記三件事：等它停下來、電池先拿掉、鑽頭等涼了再拿。')); }
+    ], () => { good('a', '鑽頭放回盒子裡了。電池要放在哪裡？'); go(); ask(STORE, () => { anim(.9, k => { m.battery(0, 0, -1.1 + Math.sin(k * 3) * .1, 0); m.batt.visible = k < .95; }, () => { m.charger.visible = true; go('清手電鑽', care); }); }); }); }
+  /* 清手電鑽：刷散熱孔、擦外面 */
+  function care() {
+    const X0 = -1.0, Z0 = -.12, TX = X0 + 2.1, TYY = TY + .69, NEAR = () => at(.75, .3, .05, 3.5, 2.6, [.1, 1, .8]), rest = () => { m.lay(m.brush, 2.35, TY, -.25, .05); m.brush.fist.visible = false; m.lay(m.cloth, 2.3, TY, -1.3, .1); m.cloth.fist.visible = false; };
+    go(); m.show('drill', 'board', 'legs', 'screws', 'bits', 'pile', 'charger', 'brush', 'cloth');  m.batt.visible = false; m.grit(1); rest(); anim(.6, k => m.side(lerp(.1, X0, ease(k)), lerp(-.45, Z0, ease(k))));
+    at(.2, .2, 0, 5.4, 3.2, [0, 1, .7]); say('c', 'normal', '電池拿掉了，按到扳機也不會轉，可以安心清手電鑽。先看看要注意什麼。'); study('care', '換我來清', brushIt);
+    function brushIt() {
+      const z = zoom = ventLens(); let u = 0, g = 1, over = false; NEAR(); m.brush.fist.visible = true; const place = () => m.lay(m.brush, TX + u, TYY, Z0, .5), upd = () => { z.set(g); fill('m1', 1 - g); }; place(); go(); say('a', 'focus', '用毛刷左右刷，把散熱孔和機身上的木屑刷下來。');
+      drag(d => { if (over) return; const o = u; u = clamp(u + clamp(d, -.2, .2), -.5, .4); const mv = Math.abs(u - o); if (!mv) return; g = Math.max(0, g - mv * .22); place(); m.grit(g); if (Math.random() < .5) m.spit(TX + u, TYY, Z0 + .2, 1); upd();
+        if (g < .04) { over = true; m.grit(0); z.set(0); drop(); zoom = null; rest(); ctrl(z.el); good('c', '散熱孔通了！最後用乾布把外面擦一擦。'); go('用乾布擦', wipeIt); } }, [['← 往左', 'ArrowLeft', -.14], ['往右 →', 'ArrowRight', .14]], '在畫面上左右滑，或按住下面的按鈕。', [z.el, el('div', { className: 'meter' }, '刷乾淨了多少', el('div', {}, el('i', { id: 'm1' })))], 'x'); upd();
+    }
+    function wipeIt() { go(); ctrl(); NEAR(); say('a', 'normal', '只用乾的布。水、酒精和汽油都不可以用，會弄壞機器。'); m.cloth.fist.visible = true; anim(2.4, k => m.lay(m.cloth, TX - .15 + Math.sin(k * 16) * .2, TYY + (1 - ease(Math.min(1, k * 5))) * .8, Z0 + .1, .15), () => { rest(); good('a', '亮晶晶！下次用的時候，馬達也不會太熱。'); ctrl(why('vent')); go('清桌上的木屑', clean); }); }
+  }
+  function clean() { go(); ctrl(); m.grit(0); m.batt.visible = false; m.show('board', 'legs', 'screws', 'bits', 'pile', 'charger', 'brush', 'drill'); m.batt.visible = false; m.side(.1, -.45); m.lay(m.brush, .75, TY, .3, .3); at(-.3, .2, .4, 4.8, 3, [.1, 1, .8]); say('c', 'normal', '桌上還有木屑，要怎麼清？'); ask(SWEEP, () => { m.brush.fist.visible = true; anim(1.5, k => { m.lay(m.brush, -.9 + k * 1.1, TY + .03, 1.0 + Math.sin(k * 20) * .06, .25); m.pile.position.x = -.5 + Math.max(0, k - .25) * .8; m.pile.scale.setScalar(Math.max(.01, 2.2 * (1 - Math.max(0, k - .6) * 2.5))); }, () => { m.pile.visible = false; m.brush.fist.visible = false; go('看看完成的作品', final); }); }); }
+  function final() { go(); ctrl(); m.pile.scale.setScalar(1); m.show('board', 'legs', 'screws', 'rocket'); deck(1, 0, -.65); at(0, 1, -.1, 4.4, 3.2, [.15, .4, 1]); anim(1.3, k => m.lay(m.rocket, 0, DECK + .08 + (1 - ease(k)) * .8, 0, ease(k) * Math.PI * 2), () => finish(5, 'a', '小火箭有自己的展示台了！收拾記三件事：先拿掉電池、鑽頭涼了再拿、清乾淨才收。')); }
 }
 
 /* ---------- 每一格畫面 ---------- */
 function tick(dt, clock) {
   for (const a of [...anims]) { if (!anims.includes(a)) continue; a.t += dt; const k = Math.min(1, a.t / a.sec); a.f(k); if (k >= 1) { anims = anims.filter(q => q != a); a.done?.(); } }
-  if (knob) for (const g of navigator.getGamepads?.() || []) if (g && g.axes.length > 1) { const y = g.axes[1]; if (Math.abs(y) > .12) knob?.move(y * dt * 2.4); }
+  if (knob) for (const g of navigator.getGamepads?.() || []) if (g && g.axes.length > 1) { const y = g.axes[knob.axis == 'x' ? 0 : 1]; if (Math.abs(y) > .12) knob?.move(y * dt * 2.4); }
   if (auto) auto(dt); if (sim) sim(dt); if (zoom) zoom.step(dt); m.st.rpm = Math.min(3, Math.abs(m.st.spin) / 8);
 }
 function reset() { anims = []; drop(); zoom = auto = sim = null; m.st.spin = 0; for (const o of [m.board, m.legs, m.screws]) { o.position.set(0, 0, 0); o.scale.setScalar(1); } m.pile.scale.setScalar(1); for (const k in m.loose) m.loose[k].visible = true; m.rest0(); }

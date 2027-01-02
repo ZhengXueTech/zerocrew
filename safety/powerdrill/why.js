@@ -8,6 +8,8 @@ const rect = (x, y, w, h, c, more = '') => `<rect x="${x}" y="${y}" width="${w}"
 const DIST = [5, 10, 15, 20], PIL = [['沒有導孔：螺絲把木頭撐開，裂了', 0], ['三分之二：木頭不裂，螺紋也咬得住', 12], ['跟螺絲一樣粗：螺紋咬不到木頭，鎖不緊', 20]];
 const wob = (x, y, w, c) => `<path d="M${x} ${y}q${w / 4} -4 ${w / 2} 0t${w / 2} 0" fill="none" stroke="${c}" stroke-width="2"/>`;
 
+const BL = '#3F8FD0';
+
 export const CARDS = {
   jaws: { q: '夾頭為什麼有三個爪子？', label: '有幾個爪子頂住鑽頭', min: 1, max: 3, v: 1,
     fig: v => { const off = [0, [26, 0], [0, 20], [0, 0]][v], A = v == 1 ? [180] : v == 2 ? [180, 0] : [210, 330, 90]; return `<circle cx="150" cy="65" r="60" fill="#4A515C"/><circle cx="150" cy="65" r="46" fill="#24282E"/><line x1="150" y1="57" x2="150" y2="73" stroke="${RED}" stroke-width="2"/><line x1="142" y1="65" x2="158" y2="65" stroke="${RED}" stroke-width="2"/>` + A.map(a => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return `<rect x="-7" y="-46" width="14" height="33" fill="${M}" transform="translate(150 65) rotate(${a + 90})"/>`; }).join('') + `<circle cx="${150 + off[0]}" cy="${65 + off[1]}" r="13" fill="${O}"/>`; },
@@ -36,7 +38,11 @@ export const CARDS = {
   clutch: { q: '為什麼會喀喀喀，然後就不轉了？', label: '扭力環的數字', min: 0, max: 4, v: 1,
     fig: v => { const lim = 30 + v * 48, need = 150, ok = lim >= need; return rect(30, 30, 240, 26, '#C9CED6') + rect(30, 30, Math.min(240, lim), 26, ok ? O : B) + `<line x1="${30 + need}" y1="22" x2="${30 + need}" y2="66" stroke="${RED}" stroke-width="4"/>` + text(30 + need, 16, '鎖到底要的力氣', RED) + text(30, 84, v == 4 ? '螺絲頭陷進去了' : ok ? '螺絲頭貼平了' : '還沒到底就停了', INK, 'start') + rect(190, 102, 90, 24, W) + `<polygon points="${222},${ok ? 102 : 84} ${248},${ok ? 102 : 84} ${240},${ok ? 110 : 92} ${230},${ok ? 110 : 92}" fill="${M}" stroke="${INK}"/>` + rect(232, ok ? 110 : 92, 6, ok ? 14 : 30, M) + (v == 4 ? rect(190, 102, 90, 9, W) : ''); },
     read: v => ['數字 1：很快就喀喀喀，螺絲還凸出來', '數字 5：還是不夠力', '數字 9：還差一點點', '數字 13：到底才停，剛剛好', '數字 17：太大力，螺絲頭會陷進木頭'][v],
-    t: '扭力環裡面有彈簧。轉動要用的力氣超過設定，它就滑開、發出喀喀聲，螺絲不會再往下走。', deep: '扭力就是轉動的力矩。每一種機器的數字不一樣，木頭和螺絲也不同，所以要先從小的數字試，再慢慢加。圖上的數字只是舉例。' }
+    t: '扭力環裡面有彈簧。轉動要用的力氣超過設定，它就滑開、發出喀喀聲，螺絲不會再往下走。', deep: '扭力就是轉動的力矩。每一種機器的數字不一樣，木頭和螺絲也不同，所以要先從小的數字試，再慢慢加。圖上的數字只是舉例。' },
+  vent: { q: '散熱孔塞住了，會怎樣？', label: '孔塞住幾個', min: 0, max: 4, v: 1,
+    fig: v => { let s = rect(60, 24, 180, 84, ['#F6D9A8', '#F6C48A', '#F3A765', '#EE8346', '#DD5630'][v]) + `<circle cx="150" cy="66" r="26" fill="${INK}"/>` + text(150, 71, '馬達', '#fff'); for (let i = 0; i < 4; i++) { const y = 34 + i * 19, c = i < v; s += rect(54, y, 12, 11, c ? '#8A6A42' : '#fff') + rect(234, y, 12, 11, c ? '#8A6A42' : '#fff') + (c ? '' : arrow(14, y + 5, 52, y + 5, BL, 3) + arrow(248, y + 5, 288, y + 5, RED, 3)); } return s; },
+    read: v => ['全部通：冷空氣進去，熱空氣出來', '塞住一個：還好', '塞住一半：馬達變熱', '塞住三個：馬達很燙', '全部塞住：馬達可能燒壞'][v],
+    t: '馬達轉動會發熱。裡面有小風扇，把冷空氣吸進來，把熱空氣送出去。孔被木屑塞住，熱就跑不掉。', deep: '電流通過銅線會發熱，轉軸摩擦也會發熱。這裡用「空氣流動」把熱帶走，叫「對流」。圖上的顏色是示意，不是量出來的溫度。' }
 };
 /* 做出一張或幾張小卡，放進面板 */
 export const why = (...ids) => el('div', { className: 'whys' }, ...ids.map(id => {

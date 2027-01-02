@@ -18,6 +18,8 @@ const rbox = (w, h, d, r, m, x, y, z) => { const s = new T.Shape(), a = w / 2, b
 
 /* ---------- 手：握法用程式算過（組裝工具教學/手勢工具/solve.mjs）。握把沿 z 軸，食指扣扳機 ---------- */
 const POSE = {
+  file: { f: [[-3, 41, 79, 46], [1, 68, 80, 49], [1, 81, 72, 48], [4, 80, 67, 22]], t: [34, 16, 11, 29, 22], e: [-55.3, 4.4, -100.7], w: [0.311, 0.532, 0.414] },   // 握住毛刷
+  press: { f: [[5, 20.9, 38, 20], [1, 16.9, 42, 22], [-3, 18.3, 42, 22], [-8, 28.7, 38, 20]], t: [36, 21.6, -10, 8, 16], e: [4, 0, 0], w: [0, .47, 0] },   // 手指壓著布
   grip: { f: [[0, -10, 83, 53], [-2, 54, 86, 44], [0, 61, 75, 45], [0, 54, 55, 34]], t: [42, 18, -19, 25, 60], e: [-66.9, 7, -88.3], w: [.344, .71, .368] }, // 右手握住握把，食指扣扳機
   cup: { f: [[-1, 24, 65, 40], [2, 22, 64, 38], [0, 19, 61, 39], [-1, 0, 51, 31]], t: [45, 45, 0, 25, 26], e: [7, 11.1, .4], w: [.085, .051, .807] },           // 左手從下面托住電池
   flat: { f: [[3, -2.6, 14, 7], [1, -2.7, 15, 8], [-2, -2.7, 15, 8], [-5, -2.1, 14, 7]], t: [22, -1.9, 0, 8, 10], e: [-2, 0, 0], w: [0, .2, 0] }
@@ -92,7 +94,11 @@ export function makeTools() {
   /* 螺絲：原點在頭的上面 */
   const SL = .42, mkScrew = () => { const g = grp(lathe([[.0, 0], [.075, 0], [.07, -.014], [.03, -.06], [.027, -SL + .07], [0, -SL]], STEEL, 24), box(.08, .004, .016, DARK, 0, .001, 0), box(.016, .004, .08, DARK, 0, .001, 0)), p = []; for (let i = 0; i <= 120; i++) { const a = i / 120 * 7 * Math.PI * 2, y = -.1 - i / 120 * (SL - .15); p.push(V(Math.cos(a) * .032, y, Math.sin(a) * .032)); } g.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p), 240, .007, 5), STEEL)); return g; };
   const screws = add('screws', grp()); for (let i = 0; i < 4; i++) screws.add(mkScrew()); const cup4 = part.cup4 = add('tin', grp(lathe([[0, 0], [.34, 0], [.36, .03], [.36, .2], [.33, .2], [.33, .04], [0, .04]], IRON))); for (let i = 0; i < 6; i++) { const s = mkScrew(); s.rotation.set(Math.PI / 2 - .25, i * 1.1, 0, 'YXZ'); s.position.set(Math.sin(i * 1.1) * .18, .12, Math.cos(i * 1.1) * .18); s.scale.setScalar(.85); cup4.add(s); }
-  const brush = add('brush', grp(box(.34, .12, 1.25, WOOD, 0, .24, .95), box(.36, .16, .95, WOOD, 0, .24, 0), box(.3, .2, .88, mat('#E9DFC6', { roughness: 1 }), 0, .08, 0)));
+  /* 毛刷和乾布：刷毛、布在原點，握把朝 +z 並往上翹 */
+  const brush = add('brush', grp(box(.3, .22, .8, mat('#E9DFC6', { roughness: 1, clearcoat: 0 }), 0, .11, 0), rbox(.36, .14, .9, .05, WOOD, 0, .29, 0))); { const h = grp(mesh(new T.CylinderGeometry(.125, .1, 1.5, 32).rotateX(Math.PI / 2), WOOD, 0, 0, .75), mesh(new T.SphereGeometry(.125, 20, 14), WOOD, 0, 0, 1.5)); h.position.set(0, .3, .4); h.rotation.x = -.55; brush.add(h); brush.fist = hold(h, 'file', 0, 0, .93, Q(), V(.42, .15, .9)); }
+  const CLOTH = mat('#F2EFE6', { roughness: 1, clearcoat: 0 }), cloth = add('cloth', grp(rbox(1.1, .95, .05, .08, CLOTH, 0, .025, .02), rbox(1.0, .84, .04, .07, CLOTH, .03, .065, .03))); for (const c of cloth.children.slice()) c.rotation.x = -Math.PI / 2; cloth.fist = hold(cloth, 'press', 0, .1, 1.2, Q(), V(.35, .5, .9));
+  /* 卡在機身和散熱孔上的木屑 */
+  const nz = i => { const x = Math.sin(i * 127.1) * 43758.5; return x - Math.floor(x); }, grit = grp(); for (let i = 0; i < 70; i++) { const a = nz(i) * 3.2 - 1.6 + Math.PI, y = .9 + nz(i + 50); grit.add(mesh(new T.SphereGeometry(.018 + nz(i + 7) * .022, 7, 5), mat('#C9A26A', { roughness: 1, clearcoat: 0 }), Math.cos(a) * .325, y, Math.sin(a) * .325)); } body.add(grit); grit.visible = false;
   const charger = add('charger', grp(rbox(1.0, .9, .22, .08, DARK, 0, .11, 0), box(.5, .04, .06, mat('#8CC83C', { emissive: '#8CC83C', emissiveIntensity: .6 }), 0, .2, .47))); charger.children[0].rotation.x = -Math.PI / 2;
   const rocket = add('rocket', grp(lathe([[.0, 0], [.2, 0], [.24, .12], [.26, .7], [.2, 1.05], [.1, 1.3], [0, 1.42]], WHITE), lathe([[.215, 1.0], [.1, 1.305], [0, 1.43]], ORG), cyl(.16, .2, .1, DARK, 0, -.03, 0))); rocket.children[1].scale.set(1.03, 1, 1.03); { const w = mesh(new T.SphereGeometry(.1, 24, 16), DARK, 0, .78, .2); w.scale.z = .6; rocket.add(w, mesh(new T.TorusGeometry(.1, .022, 10, 30), ORG, 0, .78, .235)); const s = new T.Shape([[.18, .05], [.5, -.16], [.5, .12], [.22, .5]].map(q => new T.Vector2(...q))); for (let i = 0; i < 3; i++) { const f = mesh(new T.ExtrudeGeometry(s, { depth: .05, bevelEnabled: false }).translate(0, 0, -.025), ORG), p = grp(f); p.rotation.y = i * Math.PI * 2 / 3 + Math.PI / 6; rocket.add(p); } }
   const left = hold(root, 'flat', 0, 0, 0, Q(), V(-.5, .32, .85), true);
@@ -102,8 +108,9 @@ export function makeTools() {
 
   const at = (o, x, y, z) => () => o.localToWorld(V(x, y, z)), FLAT = basis(V(0, -1, 0), V(1, 0, 0), V(0, 0, 1)), STAND = basis(V(1, 0, 0), V(0, 0, 1), V(0, -1, 0));
   const m = {
-    root, left, part, st, all, drill, rotor, batt, fist, cup, board, back, legs, clamps, pile, split, screws, brush, tray, loose, charger, rocket, holes,
-    show(...n) { for (const k in all) all[k].visible = n.includes(k); fist.visible = cup.visible = left.visible = false; },
+    root, left, part, st, all, drill, rotor, batt, fist, cup, board, back, legs, clamps, pile, split, screws, brush, cloth, tray, loose, charger, rocket, holes,
+    show(...n) { for (const k in all) all[k].visible = n.includes(k); fist.visible = cup.visible = left.visible = brush.fist.visible = cloth.fist.visible = false; },
+    grit(k) { grit.visible = k > 0; grit.children.forEach((c, i) => { c.visible = i < k * 70; }); },
     lay(o, x, y, z, ry = 0, rx = 0, rz = 0) { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); return o; },
     /* 鑽頭朝下拿著：尖端在 (x, y, z) */
     down(x, y, z, yaw = 0, lean = 0) { drill.position.set(x, y, z); drill.rotation.set(0, yaw, lean, 'YXZ'); },
@@ -131,10 +138,10 @@ export function makeTools() {
     spit(x, y, z, n = 1) { for (; n > 0; n--) { const a = Math.random() * 6.28, v = .25 + Math.random() * .5; di = (di + 1) % N; Object.assign(D[di], { l: 1.4, x, y, z, vx: Math.cos(a) * v, vy: .25 + Math.random() * .5, vz: Math.sin(a) * v, f: y - .01 }); } },
     /* 全部排在桌上 */
     rest0() {
-      m.show('drill', 'bits', 'clamps', 'back', 'board', 'tin'); for (const o of [drill, tray, clamps, back, board, cup4]) o.scale.setScalar(1); m.tool('wood'); m.jawFit(); m.ring(5); m.rev(1); m.gear(2); m.trig(0); m.battery(0); m.bores(0); m.tape(null); rotor.rotation.y = 0; batt.visible = true;
+      m.grit(0); m.show('drill', 'bits', 'clamps', 'back', 'board', 'tin'); for (const o of [drill, tray, clamps, back, board, cup4]) o.scale.setScalar(1); m.tool('wood'); m.jawFit(); m.ring(5); m.rev(1); m.gear(2); m.trig(0); m.battery(0); m.bores(0); m.tape(null); rotor.rotation.y = 0; batt.visible = true;
       drill.scale.setScalar(.9); drill.quaternion.copy(STAND); drill.position.set(-.15, TY + 1.86 * .9, -1.5); m.lay(tray, 1.9, TY, .95, -.15); back.scale.setScalar(.6); m.lay(back, 2.0, TY, -1.05, .1); board.scale.setScalar(.6); m.lay(board, -2, TY, -1.15, -.1); m.lay(clamps, 0, 0, 0); clamps.children.forEach((c, i) => { c.scale.setScalar(.8); c.position.set(-2.7, TY + .13, -.15 + i * .8); c.rotation.set(0, 0, Math.PI / 2); }); m.lay(cup4, .55, TY, 1.15);
     },
-    ready() { for (const o of [drill, tray, clamps, back, board, cup4]) o.scale.setScalar(1); for (const c of clamps.children) { c.rotation.set(0, 0, 0); c.scale.setScalar(1); } m.lay(back, 0, TY, 0); m.lay(board, 0, TY + BK, 0); m.lay(legs, 0, TY, 0); m.battery(0); m.trig(0); m.tape(null); m.pilots(4); rotor.rotation.y = 0; split.visible = false; },
+    ready() { m.grit(0); for (const o of [drill, tray, clamps, back, board, cup4]) o.scale.setScalar(1); for (const c of clamps.children) { c.rotation.set(0, 0, 0); c.scale.setScalar(1); } m.lay(back, 0, TY, 0); m.lay(board, 0, TY + BK, 0); m.lay(legs, 0, TY, 0); m.battery(0); m.trig(0); m.tape(null); m.pilots(4); rotor.rotation.y = 0; split.visible = false; },
     step(dt) { rotor.rotation.y -= dt * st.spin; D.forEach((p, i) => { if (p.l > 0) { p.l -= dt; p.vy -= dt * 4; p.y += p.vy * dt; if (p.y < p.f) { p.y = p.f; p.vx *= .8; p.vz *= .8; p.vy = 0; } p.x += p.vx * dt; p.z += p.vz * dt; } M.makeRotationY(i); M.setPosition(p.x, p.l > 0 ? p.y : -99, p.z); dust.setMatrixAt(i, M); }); dust.instanceMatrix.needsUpdate = true; bendAll(); }
   };
   st.spin = 0;

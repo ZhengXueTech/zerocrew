@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>科技教室安全任務</title>
-<meta name="description" content="科技教室安全互動教學的入口頁。學生掃 QR code 進來，先選年級，再從十個 3D 教學裡選一個：防護與應變、尺規畫線、手工具、鋸切與銼磨、組裝工具、手電鑽、線鋸機、鑽床、砂帶圓盤機、3D 列印機。老師可以按按鈕把 QR code 放大投影。炭灰底、淺灰圖卡、金橘色，有太空人小零和阿Z。">
+<meta name="description" content="科技教室安全互動教學的入口頁。學生掃 QR code 進來，先選年級，再從十二個 3D 教學裡選一個：防護與應變、尺規畫線、手工具、鋸切與銼磨、組裝工具、電路工具、工具保養、手電鑽、線鋸機、鑽床、砂帶圓盤機、3D 列印機。老師可以按按鈕把 QR code 放大投影。炭灰底、淺灰圖卡、金橘色，有太空人小零和阿Z。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
@@ -39,7 +39,7 @@ dialog .q{height:min(90vh,52vw);aspect-ratio:1}.q svg{display:block;width:100%;h
 .dz{color:var(--o);font-size:34px}.cnt{display:flex;gap:18px;font:900 clamp(40px,6vw,84px)/1 "Big Shoulders Stencil Display",sans-serif;margin-top:auto;color:#fff}.cnt i{font-style:normal}.cnt i:nth-child(1){color:#4A515C}.cnt i:nth-child(2){color:#7A808A}
 .side strong{font-size:clamp(32px,5vw,76px);font-weight:900;line-height:1.18;margin-top:10px}.side p{font-size:clamp(17px,1.9vw,28px);margin:10px 0 24px}.side img{position:absolute;right:0;top:0;height:42%;width:auto}
 .side button{align-self:start;background:none;color:#fff;border-color:#6A727D}
-@media(min-width:900px){.basic{grid-template-columns:repeat(3,minmax(0,1fr))}.basic h3{font-size:24px}.basic p{font-size:17px}#basic,#mach{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:900px){.basic{grid-template-columns:repeat(3,minmax(0,1fr))}.basic h3{font-size:24px}.basic p{font-size:17px}#mach{grid-template-columns:repeat(4,minmax(0,1fr))}#basic{grid-template-columns:repeat(3,minmax(0,1fr))}#basic h3{font-size:21px}#basic p{font-size:16px}}
 @media(max-width:699px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:8px;padding-block:14px}header p{font-size:16px;margin-top:8px}header button{display:none}.brand{padding-top:10px}.brand b{font-size:20px}h2{margin-top:20px;font-size:20px}.g{gap:10px}.t{padding:10px 12px 12px}h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.pic img{transition:none}}
 .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px;padding:6px;border-radius:14px;background:#1B1F24}
@@ -54,7 +54,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}#
 </style></head><body>
 <header><div class="in brand"><a class="home" href="../" aria-label="Zero Crew，回社團首頁"><svg aria-hidden="true" viewBox="0 0 200 310"><polygon points="36,170 8,236 40,220" fill="#7A808A"/><polygon points="164,170 192,236 160,220" fill="#7A808A"/><rect x="34" y="20" width="132" height="220" rx="66" fill="none" stroke="#24282E" stroke-width="24"/><g fill="#8A4F12"><polygon points="68,78 132,78 132,96 90,164 132,164 132,182 68,182 68,164 110,96 68,96" transform="translate(8 8)"/><polygon points="68,78 132,78 132,96 90,164 132,164 132,182 68,182 68,164 110,96 68,96" transform="translate(6 6)"/><polygon points="68,78 132,78 132,96 90,164 132,164 132,182 68,182 68,164 110,96 68,96" transform="translate(4 4)"/><polygon points="68,78 132,78 132,96 90,164 132,164 132,182 68,182 68,164 110,96 68,96" transform="translate(2 2)"/></g><polygon points="68,78 132,78 132,96 90,164 132,164 132,182 68,182 68,164 110,96 68,96" fill="#E8922E"/><path d="M76 256 Q100 316 124 256 Q100 276 76 256 Z" fill="#E8922E"/><path d="M90 256 Q100 290 110 256 Q100 266 90 256 Z" fill="#FFD9A8"/></svg><span><b>ZERO CREW</b><small>← 回社團首頁</small></span></a><span>ZZZ SPACE</span></div><div class="in hero">
 <div><h1><span>科技教室</span><span>安全任務</span></h1>
-<p>先選年級，再選一個任務開始闖關。七關都過，就有通過卡。</p>
+<p>先選年級，再選一個任務開始闖關。每一關都過，就有通過卡。</p>
 <button id="show" type="button">放大 QR code 投影</button></div>
 <img src="img/duo.webp" width="1100" height="743" alt="小零噴著火焰飛起來，阿Z 在旁邊揮手">
 </div></header>
@@ -81,9 +81,11 @@ const basic = [
   ['handtools', '手工具', '圍裙、美工刀、手鋸、熱熔膠槍、電烙鐵'],
   ['sawfile', '鋸切與銼磨', '手線鋸、折鋸、弓形鋸、銼刀和砂紙'],
   ['assembly', '組裝工具', '起子、鎚子、鉗子、六角板手'],
+  ['circuit', '電路工具', '三用電錶、剝線、焊接、顧烙鐵頭'],
+  ['care', '工具保養', '健檢、防鏽、清銼刀、清大機器'],
 ];
 const mach = [
-  ['powerdrill', '手電鑽', '換鑽頭、鑽孔、鎖螺絲'],
+  ['powerdrill', '手電鑽', '換鑽頭、鑽孔、鎖螺絲、清潔'],
   ['scrollsaw', '線鋸機', '推木板，切出曲線'],
   ['drill', '鑽床', '夾好材料，再鑽孔'],
   ['sander', '砂帶圓盤機', '把木頭邊緣磨平'],
@@ -92,8 +94,8 @@ const center = [['printer', '3D 列印機', '開始列印，再把作品取下�
 // 各年級清單上有、但還沒有任務的工具
 const TODO = {
   7: ['手搖鑽', '電烙燒筆'],
-  8: ['手搖鑽', '鋼剪', '剝線鉗', '扳手', '刻磨機', '熱風槍', '直線加熱器', '吸錫器', '三用電錶'],
-  9: ['剝線鉗', '刻磨機', '吸錫器', '三用電錶'],
+  8: ['手搖鑽', '鋼剪', '扳手', '刻磨機', '熱風槍', '直線加熱器'],
+  9: ['刻磨機'],
 };
 const WATCH = { 7: ['帶鋸機', '只看老師操作，學生不動手。'] };
 const NAMES = { 0: '全部', 7: '七年級', 8: '八年級', 9: '九年級' }, $ = i => document.getElementById(i);

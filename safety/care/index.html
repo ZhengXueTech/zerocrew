@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>工具保養任務</title>
+<meta name="description" content="工具保養的 3D 互動教學。太空人小零的工具箱好久沒整理，學生幫忙檢查工具、掛停用牌，把鋼尺擦乾上油、順著齒清銼刀，再認識砂帶機和 3D 列印機怎麼保養，最後做小考並拿到通過卡。手機和電腦都能玩。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#24282E;--deep:#1B1F24;--line:#4A515C;--gray:#B4BAC3;--o:#E8922E;--stage:#E6E9EE}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+#app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 440px}
+#stage{position:relative;background:var(--stage);color:var(--ink);overflow:hidden}
+#stage canvas{display:block;position:absolute;inset:0;touch-action:none}
+.head{position:absolute;left:20px;right:20px;top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;pointer-events:none}
+.head>*{pointer-events:auto}
+h1{background:#E6E9EED9;border-radius:8px;padding:2px 10px;margin-left:-10px;font-size:28px;font-weight:900;line-height:1.2}
+.icon{flex:none;min-width:44px;height:44px;padding:0 12px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;padding:20px}
+#num{position:absolute;inset:0;display:grid;place-content:center;font:900 min(44vh,44vw)/1 "Big Shoulders Stencil Display",sans-serif;color:var(--o);opacity:0;pointer-events:none}
+#num.hit{animation:n .8s ease-out}@keyframes n{0%{opacity:0;transform:scale(1.5)}25%{opacity:.85}100%{opacity:0;transform:scale(.8)}}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--ink);background:var(--o);color:#1B1F24;font-weight:700;white-space:nowrap}
+.tagline{position:absolute;left:0;top:0;padding:4px 12px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;white-space:nowrap;pointer-events:none}
+.tagline::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:var(--ink)}
+.tagline.flat::after{display:none}
+#panel{display:flex;flex-direction:column;background:var(--ink);height:100%;overflow:hidden}
+#steps{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:8px 14px 0}
+#steps button{border:0;background:none;padding:0 0 6px;min-height:44px;font-size:13px;color:var(--gray);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;align-items:stretch;text-align:center;white-space:nowrap}
+#steps i{height:7px;border-radius:4px;background:#4A5058}
+#steps .ok i{background:var(--o);box-shadow:0 0 10px #E8922E99}#steps [aria-current]{color:#fff;font-weight:700}#steps [aria-current]:not(.ok) i{background:#fff}
+#body{flex:1;overflow-y:auto;padding:16px 20px 12px;overscroll-behavior:contain}
+.talk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.talk canvas{width:92px;height:92px;border-radius:12px;background:var(--stage)}
+.talk b{display:block;color:var(--o);line-height:1.3;margin-bottom:2px}.talk p{font-size:17px}
+.talk.bad canvas{background:#F0C9BE}.talk.good canvas{background:#F6DDBB}
+#ctrl{margin-top:16px;display:grid;gap:10px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts.one{grid-template-columns:1fr}
+.opt{min-height:52px;padding:8px 12px;border:1px solid #6A727D;border-radius:8px;background:none;text-align:left;line-height:1.35;font-weight:700}
+.opt small{display:block;font-size:14px;font-weight:400;color:var(--gray)}
+.opt:hover{background:#2F353D}.opt[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}.opt[aria-pressed=true] small{color:#4A515C}
+.opt:disabled{opacity:.5;cursor:default}
+.opt.right{border-color:var(--o);box-shadow:inset 0 0 0 1px var(--o)}
+label.sl{display:grid;gap:4px;font-weight:700}label.sl small{font-weight:400;color:var(--gray);font-size:14px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
+#go{flex:none;padding:10px 20px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.go{min-height:52px;border:0;border-radius:10px;background:var(--o);color:#1B1F24;font-weight:900;font-size:18px;padding:0 16px}.go:hover{background:#F2A448}.go:disabled{background:#4A5058;color:#B4BAC3;cursor:default}
+.link{background:none;border:0;min-height:44px;text-decoration:underline;color:var(--gray);text-underline-offset:3px}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
+.meter{font-weight:700;font-size:15px}.meter div{height:14px;border-radius:7px;background:#4A5058;overflow:hidden;margin:4px 0 12px}.meter div i{display:block;height:100%;width:0;background:#fff;border-radius:7px}.meter div i.hot{background:#F0704E}.meter .p i{background:var(--o)}
+#pad{position:relative;width:150px;height:150px;border-radius:20px;background:var(--deep);border:2px solid var(--line);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#pad i{position:absolute;left:47px;top:47px;width:52px;height:52px;border-radius:50%;background:var(--o);pointer-events:none}
+#pad span{position:absolute;font-size:13px;color:var(--gray);left:0;right:0;text-align:center;top:6px;pointer-events:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.two .meter div{margin-bottom:0}.tip{font-size:15px;color:var(--gray)}#stage.drag canvas{cursor:grab}
+.nudge{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.nudge.one{grid-template-columns:1fr}.nudge .opt,.trig{text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}.trig{min-height:64px;font-size:18px}
+#ctrl .tin div b{left:46.6%;width:26.7%}.zone div{position:relative;height:24px}.zone div b{position:absolute;left:40%;width:35%;top:0;bottom:0;border:3px solid #fff;border-radius:6px}
+.pass{border-radius:14px;background:#fff;color:var(--ink);padding:18px 20px;border-top:10px solid var(--o)}
+.pass h2{font-size:26px;font-weight:900;line-height:1.25}.pass dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.pass dt{color:#5B626C}.pass dd{margin:0;font-weight:700}
+.pass p{margin-top:12px;font-size:15px}
+#info{position:fixed;inset:0;margin:auto;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:14px;padding:22px;background:#fff;color:var(--ink);overflow-y:auto}
+#info::backdrop{background:#0009}#info h2{font-size:24px;font-weight:900}#info h3{font-size:17px;margin:18px 0 4px}#info ul{margin:0;padding-left:1.3em}#info a{color:#A85A12}#info .go{margin-top:18px;width:100%}
+@media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#panel{height:auto;max-height:56dvh}.head{left:14px;right:14px;top:10px}h1{font-size:21px}#body{padding:12px 16px 6px}#go{padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+.talk{grid-template-columns:68px minmax(0,1fr);gap:12px}.talk canvas{width:68px;height:68px}.talk p{font-size:16px;line-height:1.5}#ctrl{margin-top:12px;gap:8px}#steps{padding:4px 10px 0}.opt{min-height:48px;padding:6px 10px}}
+@media(max-width:860px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:1fr}#panel{height:100%;max-height:none}}
+@media(prefers-reduced-motion:reduce){#num.hit{animation-duration:.8s;transform:none}}
+.whys{display:grid;gap:10px}.why{border:1px solid #6A727D;border-radius:10px;background:#2F353D}.why summary{min-height:48px;padding:10px 14px;cursor:pointer;font-weight:700;line-height:1.4}.why summary b{color:var(--o);margin-right:6px}.why[open]{padding-bottom:12px}
+.why>:not(summary){margin:0 14px 10px}.why svg{display:block;width:100%;max-height:220px;border-radius:8px;background:var(--stage)}.why .rd{font-weight:700}.why label{display:block;font-size:14px;color:var(--gray)}.why input{height:36px}.why p{font-size:16px}.why>.deep{margin-bottom:0}.deep summary{padding:8px 0;min-height:44px;font-size:15px;color:var(--gray);text-decoration:underline;text-underline-offset:3px}.deep p{font-size:15px;color:#DDE1E7}
+.lens{border:1px solid #6A727D;border-radius:10px;overflow:hidden;background:#2F353D}.lens canvas{display:block;width:100%;height:auto;aspect-ratio:300/112}.lens p{padding:8px 12px;font-size:16px;line-height:1.45;min-height:62px}.opts.auto .opt{text-align:center}.opts.auto .go{font-size:16px;padding:0 8px}.lens p b{display:block;color:#F2A448;font-size:14px}.lens p.new{animation:fact 1.6s ease-out}@keyframes fact{0%{background:#8A4F12}100%{background:#2F353D00}}
+@media(max-width:860px){.lens p{padding:6px 10px;font-size:15px;min-height:56px}#panel:has(.lens){max-height:64dvh}#panel:has(.lens) .tip{display:none}#panel:has(.lens) .talk{grid-template-columns:44px minmax(0,1fr)}#panel:has(.lens) .talk canvas{width:44px;height:44px;border-radius:8px}#panel:has(.lens) .talk b{display:none}#panel:has(.lens) .talk p{font-size:15px;line-height:1.4}}
+.seg{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:center;font-weight:700}.seg .opt{text-align:center;padding:6px 4px}.meter.zone div{position:relative}.meter.zone b{position:absolute;left:25%;width:50%;top:0;bottom:0;border:2px solid #fff;border-radius:6px}.meter.zone i{background:#F2A448}
+.back{display:flex;align-items:center;justify-content:center;white-space:pre;text-decoration:none}.head h1{margin:0 auto 0 0}
+.again{display:none;flex:none;margin:0 20px calc(14px + env(safe-area-inset-bottom));min-height:48px;align-items:center;justify-content:center;border:2px solid #6A727D;border-radius:10px;color:#fff;font-weight:700;text-decoration:none}
+#panel:has(.pass) .again{display:flex}#panel:has(.pass) #go{padding-bottom:10px}
+@media(max-width:860px){.head{gap:6px}.back{padding:0;font-size:20px}.back span{display:none}.again{margin-inline:16px}#panel:has(.pass){max-height:66dvh}}
+@media(max-width:860px) and (orientation:landscape){#panel:has(.pass){max-height:none}}
+.credit{display:none;margin-top:12px;text-align:center;font-size:14px;color:#fff}.credit span{display:inline-block}#body:has(.link) .credit{display:block}
+#contact{display:none;margin-top:4px;flex-direction:column;align-items:center;font-size:14px;color:var(--gray)}#body:has(.link) #contact:not([hidden]){display:flex}#contact a{display:inline-flex;align-items:center;min-height:36px;color:var(--o);overflow-wrap:anywhere}
+</style>
+<script type="importmap">{"imports":{"three":"../lib/three.js","three/addons/environments/RoomEnvironment.js":"../lib/RoomEnvironment.js","three/addons/controls/OrbitControls.js":"../lib/OrbitControls.js"}}</script>
+</head><body>
+<div id="app">
+<section id="stage" aria-label="工具保養 3D 舞台">
+<div id="wait">正在把工具擺上桌…</div>
+<div id="pins"></div><div id="num" aria-hidden="true"></div>
+<div class="head"><a class="icon back" href="../" aria-label="回任務選單">←<span> 任務選單</span></a><h1>工具保養任務</h1><button class="icon" id="snd" aria-pressed="false">聲音：關</button></div>
+</section>
+<section id="panel"><nav id="steps" aria-label="關卡"></nav>
+<div id="body"><div class="talk" id="talk"><canvas id="av" width="184" height="184"></canvas><div aria-live="polite"><b id="who"></b><p id="txt"></p></div></div><div id="ctrl"></div><p class="credit"><span>開發：何政學（新北市立中正國中）</span></p><p id="contact" hidden></p></div>
+<div id="go"></div><a class="again" href="../">← 回任務選單，選下一個</a></section>
+</div>
+<dialog id="info" aria-labelledby="ih">
+<h2 id="ih">給老師：內容來源與待確認</h2>
+<p>這是試玩版，給學生使用前請老師先看過。它是課前練習，通過不代表可以自己使用工具。</p>
+<h3>這裡教的是什麼</h3>
+<ul><li>前面各份教學只零星提過幾句保養（刷木屑、換砂帶、換鋸條），這一份把手工具和大機器的保養集中起來教</li><li>學生動手的：健康檢查和掛停用牌、鋼尺和鉗子防鏽、清銼刀</li><li>只認識、由老師做的：換鋸條和砂帶、用清潔膠條、拆機器、3D 列印機上油</li></ul>
+<h3>健康檢查和停用</h3>
+<ul><li>壞掉的工具要停用、掛上「不要使用」的牌子，鎚頭要牢、電線不可以破皮：<a href="https://www.osha.gov/sites/default/files/2018-11/fy14_sh-27638-sh4_Hand-and-Power-Tools-Pre-Test.pdf" target="_blank" rel="noopener">OSHA 手工具與電動工具測驗</a>、<a href="https://www.uab.edu/ehs/images/docs/gen/UAB_Shop_Safety_Manual_Final.pdf" target="_blank" rel="noopener">UAB 工場安全手冊</a>（都是英文）。後者也寫了裂掉的鎚柄不可以用膠帶纏</li></ul>
+<h3>防鏽</h3>
+<ul><li>用完刷掉灰塵、把金屬擦乾淨、薄薄一層油或蠟，鋸子掛起來或套起來，收在乾燥的地方：<a href="https://www.axminstertools.com/ideas-advice/hand-tool-maintenance/" target="_blank" rel="noopener">Axminster 手工具保養</a>（英文）</li><li>鐵碰到水和氧才會生鏽、油要薄、多的要擦掉、不要讓濕布碰著金屬：<a href="https://www.woodsmith.com/article/preventing-rust/" target="_blank" rel="noopener">Woodsmith 防鏽</a>（英文）</li></ul>
+<h3>銼刀</h3>
+<ul><li>順著齒的方向刷、不可以敲虎鉗、不可以上油、要裝好木柄、分開收：<a href="https://constructionmanuals.tpub.com/14256/css/Care-of-Files-187.htm" target="_blank" rel="noopener">美軍 TM 9-243 手工具手冊</a>（英文）</li><li>先塗粉筆防塞、不建議上油、銼刀不要互相碰：<a href="https://www.wonkeedonkeetools.co.uk/files/maintenance-and-care-files" target="_blank" rel="noopener">Wonkee Donkee 銼刀保養</a>（英文）</li></ul>
+<h3>大機器</h3>
+<ul><li>電烙鐵的保養在「電路工具」任務的收工關，手電鑽和電池的保養在「手電鑽」任務的收拾關</li><li>砂帶要在轉動時用清潔膠條清，所以這裡寫由老師做：<a href="https://www.thisoldhouse.com/woodworking/21019310/keeping-sanding-belts-clean" target="_blank" rel="noopener">This Old House</a>、<a href="https://www.empireabrasives.com/blog/how-to-clean-sanding-belts-and-tips-to-extend-belt-life/" target="_blank" rel="noopener">Empire Abrasives</a>（英文）</li><li>3D 列印機的碳棒不可以上油、Z 軸螺桿約三個月清潔並上潤滑脂：<a href="https://wiki.bambulab.com/en/x1/maintenance/basic-maintenance" target="_blank" rel="noopener">Bambu Lab X1 保養</a>；底板用溫水和洗碗精洗、拿旁邊：<a href="https://wiki.bambulab.com/en/filament-acc/acc/pei-plate-clean-guide" target="_blank" rel="noopener">PEI 底板清潔</a>（都是英文）</li></ul>
+<h3>「為什麼？」小卡</h3>
+<ul><li>慣性、生鏽、油膜、塞齒、潤滑，共五張。是一般的科學說明，圖是示意圖，沒有照實際數字畫</li></ul>
+<h3>對應課綱</h3>
+<ul><li>工具的使用和保養：生 P-Ⅳ-5、生 P-Ⅳ-6；氧化和生鏽：自然 Jc-Ⅳ。哪一段對應哪一條是 Claude 配的，請老師確認</li></ul>
+<h3>一般做法，沒有逐條找到出處</h3>
+<ul><li>鉗子轉軸滴一滴油再開關五、六次、保養時不戴棉手套、不用嘴吹碎屑、先換停用牌再通知老師</li><li>擦的次數、進度條和時間是遊戲設計，不是量出來的數字</li></ul>
+<h3>需要老師補充</h3>
+<ul><li>教室有哪些保養用品：防鏽油（哪一種）、銼刀刷、清潔膠條、停用牌或停用箱</li><li>沾過油的布放在哪裡。有些油（像亞麻仁油）的布揉成一團可能自己發熱起火，畫面上寫交給老師收</li><li>哪些保養要讓學生做、哪些由老師做，跟「誰來做」那一題一不一樣</li></ul>
+<button class="go" id="close">關閉</button>
+</dialog>
+<script src="../../config.js"></script>
+<script>
+// 聯絡資料讀社團首頁的 config.js，只在開場畫面顯示；讀不到就不顯示。
+{
+  const c = typeof SITE == 'undefined' ? {} : SITE.contact || {}, box = document.getElementById('contact');
+  if (c.tel) { const s = document.createElement('span'); s.textContent = c.tel; box.append(s); }
+  for (const m of [].concat(c.mail || []).filter(Boolean)) { const a = document.createElement('a'); a.href = 'mailto:' + m; a.textContent = m; box.append(a); }
+  box.hidden = !box.childNodes.length;
+}
+</script>
+<script type="module" src="app.js"></script>
+</body></html>

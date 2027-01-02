@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>電路工具任務</title>
+<meta name="description" content="電路工具的 3D 互動教學。小火箭的燈不亮了，太空人小零和阿Z 帶學生用三用電錶量電池、找出斷掉的電線，用剝線鉗剝新電線，再用吸錫器拆掉舊焊點、用電烙鐵焊上新電線，把燈修好，最後照顧烙鐵頭，再做小考並拿到通過卡。手機和電腦都能玩。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#24282E;--deep:#1B1F24;--line:#4A515C;--gray:#B4BAC3;--o:#E8922E;--stage:#E6E9EE}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+#app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 440px}
+#stage{position:relative;background:var(--stage);color:var(--ink);overflow:hidden}
+#stage canvas{display:block;position:absolute;inset:0;touch-action:none}
+.head{position:absolute;left:20px;right:20px;top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;pointer-events:none}
+.head>*{pointer-events:auto}
+h1{background:#E6E9EED9;border-radius:8px;padding:2px 10px;margin-left:-10px;font-size:28px;font-weight:900;line-height:1.2}
+.icon{flex:none;min-width:44px;height:44px;padding:0 12px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;padding:20px}
+#num{position:absolute;inset:0;display:grid;place-content:center;font:900 min(44vh,44vw)/1 "Big Shoulders Stencil Display",sans-serif;color:var(--o);opacity:0;pointer-events:none}
+#num.hit{animation:n .8s ease-out}@keyframes n{0%{opacity:0;transform:scale(1.5)}25%{opacity:.85}100%{opacity:0;transform:scale(.8)}}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--ink);background:var(--o);color:#1B1F24;font-weight:700;white-space:nowrap}
+.tagline{position:absolute;left:0;top:0;padding:4px 12px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;white-space:nowrap;pointer-events:none}
+.tagline::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:var(--ink)}
+.tagline.flat::after{display:none}
+#panel{display:flex;flex-direction:column;background:var(--ink);height:100%;overflow:hidden}
+#steps{flex:none;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;padding:8px 14px 0}
+#steps button{border:0;background:none;padding:0 0 6px;min-height:44px;font-size:13px;color:var(--gray);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;align-items:stretch;text-align:center;white-space:nowrap}
+#steps i{height:7px;border-radius:4px;background:#4A5058}
+#steps .ok i{background:var(--o);box-shadow:0 0 10px #E8922E99}#steps [aria-current]{color:#fff;font-weight:700}#steps [aria-current]:not(.ok) i{background:#fff}
+#body{flex:1;overflow-y:auto;padding:16px 20px 12px;overscroll-behavior:contain}
+.talk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.talk canvas{width:92px;height:92px;border-radius:12px;background:var(--stage)}
+.talk b{display:block;color:var(--o);line-height:1.3;margin-bottom:2px}.talk p{font-size:17px}
+.talk.bad canvas{background:#F0C9BE}.talk.good canvas{background:#F6DDBB}
+#ctrl{margin-top:16px;display:grid;gap:10px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts.one{grid-template-columns:1fr}
+.opt{min-height:52px;padding:8px 12px;border:1px solid #6A727D;border-radius:8px;background:none;text-align:left;line-height:1.35;font-weight:700}
+.opt small{display:block;font-size:14px;font-weight:400;color:var(--gray)}
+.opt:hover{background:#2F353D}.opt[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}.opt[aria-pressed=true] small{color:#4A515C}
+.opt:disabled{opacity:.5;cursor:default}
+.opt.right{border-color:var(--o);box-shadow:inset 0 0 0 1px var(--o)}
+label.sl{display:grid;gap:4px;font-weight:700}label.sl small{font-weight:400;color:var(--gray);font-size:14px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--o)}
+#go{flex:none;padding:10px 20px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.go{min-height:52px;border:0;border-radius:10px;background:var(--o);color:#1B1F24;font-weight:900;font-size:18px;padding:0 16px}.go:hover{background:#F2A448}.go:disabled{background:#4A5058;color:#B4BAC3;cursor:default}
+.link{background:none;border:0;min-height:44px;text-decoration:underline;color:var(--gray);text-underline-offset:3px}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
+.meter{font-weight:700;font-size:15px}.meter div{height:14px;border-radius:7px;background:#4A5058;overflow:hidden;margin:4px 0 12px}.meter div i{display:block;height:100%;width:0;background:#fff;border-radius:7px}.meter div i.hot{background:#F0704E}.meter .p i{background:var(--o)}
+#pad{position:relative;width:150px;height:150px;border-radius:20px;background:var(--deep);border:2px solid var(--line);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#pad i{position:absolute;left:47px;top:47px;width:52px;height:52px;border-radius:50%;background:var(--o);pointer-events:none}
+#pad span{position:absolute;font-size:13px;color:var(--gray);left:0;right:0;text-align:center;top:6px;pointer-events:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.two .meter div{margin-bottom:0}.tip{font-size:15px;color:var(--gray)}#stage.drag canvas{cursor:grab}
+.nudge{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.nudge.one{grid-template-columns:1fr}.nudge .opt,.trig{text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}.trig{min-height:64px;font-size:18px}
+#ctrl .tin div b{left:46.6%;width:26.7%}.zone div{position:relative;height:24px}.zone div b{position:absolute;left:40%;width:35%;top:0;bottom:0;border:3px solid #fff;border-radius:6px}
+.pass{border-radius:14px;background:#fff;color:var(--ink);padding:18px 20px;border-top:10px solid var(--o)}
+.pass h2{font-size:26px;font-weight:900;line-height:1.25}.pass dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.pass dt{color:#5B626C}.pass dd{margin:0;font-weight:700}
+.pass p{margin-top:12px;font-size:15px}
+#info{position:fixed;inset:0;margin:auto;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:14px;padding:22px;background:#fff;color:var(--ink);overflow-y:auto}
+#info::backdrop{background:#0009}#info h2{font-size:24px;font-weight:900}#info h3{font-size:17px;margin:18px 0 4px}#info ul{margin:0;padding-left:1.3em}#info a{color:#A85A12}#info .go{margin-top:18px;width:100%}
+@media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#panel{height:auto;max-height:56dvh}.head{left:14px;right:14px;top:10px}h1{font-size:21px}#body{padding:12px 16px 6px}#go{padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+.talk{grid-template-columns:68px minmax(0,1fr);gap:12px}.talk canvas{width:68px;height:68px}.talk p{font-size:16px;line-height:1.5}#ctrl{margin-top:12px;gap:8px}#steps{padding:4px 10px 0}.opt{min-height:48px;padding:6px 10px}}
+@media(max-width:860px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:1fr}#panel{height:100%;max-height:none}}
+@media(prefers-reduced-motion:reduce){#num.hit{animation-duration:.8s;transform:none}}
+.whys{display:grid;gap:10px}.why{border:1px solid #6A727D;border-radius:10px;background:#2F353D}.why summary{min-height:48px;padding:10px 14px;cursor:pointer;font-weight:700;line-height:1.4}.why summary b{color:var(--o);margin-right:6px}.why[open]{padding-bottom:12px}
+.why>:not(summary){margin:0 14px 10px}.why svg{display:block;width:100%;max-height:220px;border-radius:8px;background:var(--stage)}.why .rd{font-weight:700}.why label{display:block;font-size:14px;color:var(--gray)}.why input{height:36px}.why p{font-size:16px}.why>.deep{margin-bottom:0}.deep summary{padding:8px 0;min-height:44px;font-size:15px;color:var(--gray);text-decoration:underline;text-underline-offset:3px}.deep p{font-size:15px;color:#DDE1E7}
+.lens{border:1px solid #6A727D;border-radius:10px;overflow:hidden;background:#2F353D}.lens canvas{display:block;width:100%;height:auto;aspect-ratio:300/112}.lens p{padding:8px 12px;font-size:16px;line-height:1.45;min-height:62px}.opts.auto .opt{text-align:center}.opts.auto .go{font-size:16px;padding:0 8px}.lens p b{display:block;color:#F2A448;font-size:14px}.lens p.new{animation:fact 1.6s ease-out}@keyframes fact{0%{background:#8A4F12}100%{background:#2F353D00}}
+@media(max-width:860px){.lens p{padding:6px 10px;font-size:15px;min-height:56px}#panel:has(.lens){max-height:64dvh}#panel:has(.lens) .tip{display:none}#panel:has(.lens) .talk{grid-template-columns:44px minmax(0,1fr)}#panel:has(.lens) .talk canvas{width:44px;height:44px;border-radius:8px}#panel:has(.lens) .talk b{display:none}#panel:has(.lens) .talk p{font-size:15px;line-height:1.4}}
+.seg{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:center;font-weight:700}.seg .opt{text-align:center;padding:6px 4px}.meter.zone div{position:relative}.meter.zone b{position:absolute;left:25%;width:50%;top:0;bottom:0;border:2px solid #fff;border-radius:6px}.meter.zone i{background:#F2A448}
+.back{display:flex;align-items:center;justify-content:center;white-space:pre;text-decoration:none}.head h1{margin:0 auto 0 0}
+.again{display:none;flex:none;margin:0 20px calc(14px + env(safe-area-inset-bottom));min-height:48px;align-items:center;justify-content:center;border:2px solid #6A727D;border-radius:10px;color:#fff;font-weight:700;text-decoration:none}
+#panel:has(.pass) .again{display:flex}#panel:has(.pass) #go{padding-bottom:10px}
+@media(max-width:860px){.head{gap:6px}.back{padding:0;font-size:20px}.back span{display:none}.again{margin-inline:16px}#panel:has(.pass){max-height:66dvh}}
+@media(max-width:860px) and (orientation:landscape){#panel:has(.pass){max-height:none}}
+.credit{display:none;margin-top:12px;text-align:center;font-size:14px;color:#fff}.credit span{display:inline-block}#body:has(.link) .credit{display:block}
+#contact{display:none;margin-top:4px;flex-direction:column;align-items:center;font-size:14px;color:var(--gray)}#body:has(.link) #contact:not([hidden]){display:flex}#contact a{display:inline-flex;align-items:center;min-height:36px;color:var(--o);overflow-wrap:anywhere}
+</style>
+<script type="importmap">{"imports":{"three":"../lib/three.js","three/addons/environments/RoomEnvironment.js":"../lib/RoomEnvironment.js","three/addons/controls/OrbitControls.js":"../lib/OrbitControls.js"}}</script>
+</head><body>
+<div id="app">
+<section id="stage" aria-label="電路工具 3D 舞台">
+<div id="wait">正在把電錶擺上桌…</div>
+<div id="pins"></div><div id="num" aria-hidden="true"></div>
+<div class="head"><a class="icon back" href="../" aria-label="回任務選單">←<span> 任務選單</span></a><h1>電路工具任務</h1><button class="icon" id="snd" aria-pressed="false">聲音：關</button></div>
+</section>
+<section id="panel"><nav id="steps" aria-label="關卡"></nav>
+<div id="body"><div class="talk" id="talk"><canvas id="av" width="184" height="184"></canvas><div aria-live="polite"><b id="who"></b><p id="txt"></p></div></div><div id="ctrl"></div><p class="credit"><span>開發：何政學（新北市立中正國中）</span></p><p id="contact" hidden></p></div>
+<div id="go"></div><a class="again" href="../">← 回任務選單，選下一個</a></section>
+</div>
+<dialog id="info" aria-labelledby="ih">
+<h2 id="ih">給老師：內容來源與待確認</h2>
+<p>這是試玩版，給學生使用前請老師先看過。它是課前練習，通過不代表可以自己使用工具。</p>
+<h3>這裡教的是哪一種</h3>
+<ul><li>要自己轉檔位的數位三用電錶（三個插孔：10A、VΩ、COM）。外形是自己畫的，不是某一台的樣子。另外教有指針的電錶：選檔位、看刻度、量 Ω 前歸零。教室兩種都有（老師 2027-01-02 提供）。自動換檔的沒有教</li><li>有一排洞的手動剝線鉗，洞旁邊寫公釐；手壓彈簧式的吸錫器</li><li>只量兩顆乾電池（3 V）。沒有教量電流，也不教量牆上的插座</li></ul>
+<h3>三用電錶</h3>
+<ul><li>黑棒插 COM、紅棒插 V 孔、檔位選比電壓大的、碰反只會出現負號、量不到會出現 1 或 OL、測通路和電阻以前先關電源並拿下電池、零件分開量：<a href="https://www.ifixit.com/Guide/How+to+Use+a+Multimeter/25632" target="_blank" rel="noopener">iFixit 三用電錶教學</a>（英文）</li><li>黑棒固定在 COM、大電流才用 10A 孔、電壓並聯量、電阻和嗶嗶檔要先斷電：<a href="https://uptogo.com.tw/?p=1240467" target="_blank" rel="noopener">三用電錶教學</a>（中文）</li><li>量電阻時切斷電源、換檔位先移開測試線、用完轉到 OFF：<a href="https://physcourse.thu.edu.tw/~mengwen/exp-electronics/about_multimeter.pdf" target="_blank" rel="noopener">東海大學實驗講義</a>（中文）</li><li>先讓兩支測試棒互碰，聽有沒有嗶：<a href="https://tomshardware.com/how-to/use-a-multimeter-in-electronic-circuits" target="_blank" rel="noopener">Tom’s Hardware</a>（英文）</li><li>手指在護環後面、線破皮就不用：<a href="https://www.manualslib.com/manual/1021038/Fluke-106.html?page=4" target="_blank" rel="noopener">Fluke 106 說明書</a>（英文）</li><li>會不會傷電錶：數位電錶量電池時碰反，只會出現負號（iFixit、<a href="https://cdn.velleman.eu/downloads/1/dvm830gbnlfresd.pdf" target="_blank" rel="noopener">Velleman DVM830 說明書</a>（英文））；指針電錶碰反，指針會往左撞，可能撞彎：<a href="https://www.arhfoundation.org/analog-multimeter-probe-polarity-guide" target="_blank" rel="noopener">指針電錶的正負極</a>（英文）</li><li>從大的檔位往小的轉：<a href="https://physexp.thu.edu.tw/~mengwen/exp-electronics/about_YF1000.pdf" target="_blank" rel="noopener">東海大學 YF-1000 講義</a>（中文）、<a href="https://www.electronics-notes.com/articles/test-methods/meters/how-to-use-multimeter.php" target="_blank" rel="noopener">Electronics Notes</a>（英文，也提到指針電錶碰反可能受傷）、Velleman DVM830 說明書。Velleman 這份說明書也寫了 10A 孔沒有保險絲，選電流檔或電阻檔時不可以接到有電的地方</li><li>指針電錶：先看指針有沒有在 0、量 Ω 前把兩支測試棒碰在一起歸零、不知道多大先用最大檔、換檔位先拿開測試棒、有電的電路不可以量電阻：<a href="https://hardwarecity.com.sg/uploads/product/1633596688_SANWA%20YX-360TRF%20MANUAL.pdf" target="_blank" rel="noopener">三和 YX360TRF 說明書</a>（英文）。這份說明書也寫，指針電錶在 Ω 檔時，兩支測試棒的正負會跟平常相反，量二極體要注意，學生版沒有教</li></ul>
+<h3>剝線鉗</h3>
+<ul><li>洞要跟線一樣粗、切到銅絲就剪掉重來、不要剝太長、細銅絲扭成一股、先確定沒有電：<a href="https://www.thisoldhouse.com/electrical/22215546/how-to-strip-electrical-wire" target="_blank" rel="noopener">This Old House</a>（英文）</li><li>單芯線和絞線的差別，麵包板用單芯線、常常動的地方用絞線：<a href="https://learn.sparkfun.com/tutorials/working-with-wire/stranded-vs-solid-core-wire" target="_blank" rel="noopener">SparkFun</a>（英文）、<a href="https://forum.digikey.com/t/solid-wire-stranded-wire/52632" target="_blank" rel="noopener">DigiKey</a>（中文）</li></ul>
+<h3>吸錫器和焊接</h3>
+<ul><li>先壓下活塞、加熱到焊錫融化、吸嘴盡量靠近、按下時會震動要抓穩、壓幾下活塞清出裡面的錫：<a href="https://www.ifixit.com/Guide/How+to+Use+a+Desoldering+Pump/142538" target="_blank" rel="noopener">iFixit 吸錫器教學</a>（英文）</li><li>大約兩秒融化、不超過四秒、化不開加一點新焊錫、沒吸乾淨就重做、戴護目鏡：<a href="https://www.makeuseof.com/how-to-use-a-solder-sucker/" target="_blank" rel="noopener">MakeUseOf</a>（英文）。一融化就拿開烙鐵、吸嘴蓋住焊點、按按鈕，是照這篇的順序；<a href="https://www.circuitspecialists.com/solder-sucker-desoldering-pump" target="_blank" rel="noopener">Circuit Specialists</a> 也這樣寫。<a href="https://www.wiltronics.com.au/wiltronics-knowledge-base/desoldering-pump-or-solder-wick-how-to-use-both/" target="_blank" rel="noopener">Wiltronics</a> 則是烙鐵留到開始吸，再一起拿開。兩種都可以，重點是吸的時候焊錫要完全融化。焊錫變橘色是為了看清楚畫的，真的焊錫是變亮、會流動</li><li>涼了再把零件拿下來：<a href="https://kitronik.co.uk/blogs/resources/how-to-remove-solder-kitronik-university" target="_blank" rel="noopener">Kitronik</a>（英文）</li><li>戴護目鏡、通風、用肥皂洗手、廢焊錫另外收：<a href="https://ehs.stanford.edu/wp-content/uploads/Soldering-Safety-Fact-Sheet.pdf" target="_blank" rel="noopener">史丹佛大學 焊接安全</a>（英文）</li><li>烙鐵同時碰銅片和電線、先加熱兩到三秒、先拿開焊錫再拿開烙鐵、冷卻時不要動、用濕海綿清烙鐵頭、縮成圓珠要重新加熱：<a href="https://zh.ifixit.com/Guide/%E5%A6%82%E4%BD%95%E7%84%8A%E6%8E%A5%E5%92%8C%E6%8B%86%E7%84%8A/750" target="_blank" rel="noopener">iFixit 焊接教學</a>（中文）</li><li>焊錫太多、太少、不夠熱、還沒硬就動到，各要怎麼補救：<a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering?view=all" target="_blank" rel="noopener">Adafruit 焊接教學</a>（英文）</li></ul>
+<h3>收工：照顧烙鐵頭</h3>
+<ul><li>濕海綿擦乾淨後馬上上錫、收起來以前也要上錫、不可以用銼刀磨、溫度不要太高：<a href="https://forum.digikey.com/t/how-to-clean-tin-and-maintain-soldering-iron-tip/2006" target="_blank" rel="noopener">DigiKey 烙鐵頭保養</a>（英文）。關掉以前在尖端留一小團焊錫：上面的 iFixit 焊接教學</li><li>拔插頭以後等它涼再收，是一般做法。教室如果用鋼絲球清烙鐵頭，請跟學生說明</li></ul>
+<h3>「為什麼？」小卡</h3>
+<p>有八張小卡，接在動作後面，點開才會看到，不看也能過關。</p>
+<ul><li>電池串聯、短路、通路和斷路、歐姆定律、導線粗細、大氣壓力、潤濕、氧化物不傳熱。是一般的物理說明，圖是示意圖</li><li>LED 用 2 V、電阻用 100 歐姆當例子，算出來大約 10 毫安。不是量某一顆燈的結果</li></ul>
+<h3>對應課綱</h3>
+<ul><li>電壓、電流和電阻：自然 Kc-Ⅳ-7；用電安全：自然 Mc-Ⅳ-6；電與控制：生 A-Ⅳ-5；機具操作：生 P-Ⅳ-6。哪一段對應哪一條是 Claude 配的，請老師確認。八年級還沒學過歐姆定律，可以先看圖</li></ul>
+<h3>一般做法，沒有逐條找到出處</h3>
+<ul><li>指針電錶要從正上方看、指針太靠左就換小檔位、單芯線刮傷要重剝、剝 0.7 公分、先看外皮再聽嗶、不戴棉手套拿小零件、手鍊戒指先拿下、電池拿下來才焊接、絞線先扭緊再焊、吸錫器不可以用嘴吹</li><li>力氣條、溫度條和時間是遊戲設計，不是量出來的數字。電路和電池畫得比較大，方便看清楚</li></ul>
+<h3>需要老師補充</h3>
+<ul><li>教室指針電錶的檔位和插孔，跟畫面的一不一樣（畫面是直流 250、50、10、2.5）</li><li>剝線鉗上面寫的是公釐還是 AWG，平常用多粗的電線，是單芯線還是絞線</li><li>廢焊錫放在哪裡、焊錫有沒有含鉛</li><li>焊接時用電風扇、開窗，還是有抽風設備</li></ul>
+<button class="go" id="close">關閉</button>
+</dialog>
+<script src="../../config.js"></script>
+<script>
+// 聯絡資料讀社團首頁的 config.js，只在開場畫面顯示；讀不到就不顯示。
+{
+  const c = typeof SITE == 'undefined' ? {} : SITE.contact || {}, box = document.getElementById('contact');
+  if (c.tel) { const s = document.createElement('span'); s.textContent = c.tel; box.append(s); }
+  for (const m of [].concat(c.mail || []).filter(Boolean)) { const a = document.createElement('a'); a.href = 'mailto:' + m; a.textContent = m; box.append(a); }
+  box.hidden = !box.childNodes.length;
+}
+</script>
+<script type="module" src="app.js"></script>
+</body></html>

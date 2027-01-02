@@ -54,7 +54,25 @@ export function lens(kind) {
 const driver = (x, y, w) => { box(M, x - w / 2, -4, w, y - 22); poly(M, x - w / 2, y - 26, x + w / 2, y - 26, x + w * .22, y - 8, x + w * .1, y, x - w * .1, y, x - w * .22, y - 8); };
 /* 側面的手電鑽（簡圖），鑽頭朝左，跟大圖一樣 */
 const gun = (on) => { const c = k => on == k ? O : '#8A929D'; box('#6A727D', 24, 40, 34, 8); poly('#4A515C', 56, 38, 82, 28, 82, 60, 56, 50); box(c('ring'), 84, 25, 24, 38); box('#AEB6C0', 110, 22, 92, 44); poly('#AEB6C0', 146, 66, 182, 66, 190, 104, 154, 104); box('#4A515C', 142, 100, 66, 14); box(c('trig'), 138, 68, 9, 16); box(c('rev'), 152, 58, 18, 11); box(c('gear'), 140, 14, 24, 9); };
+/* 收拾那一關用的圖：毛刷、電池、散熱孔 */
+const line = (c, w, ...p) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke(); }, spun = (x, y, r, f) => { g.save(); g.translate(x, y); g.rotate(r); f(); g.restore(); }, no = (x, y, r) => { line(RED, 5, x - r, y - r, x + r, y + r); line(RED, 5, x + r, y - r, x - r, y + r); };
+const brushI = (x, y, rot) => spun(x, y, rot, () => { box('#C98F52', -9, -46, 18, 30); box('#C98F52', -16, -18, 32, 10); for (let i = 0; i < 7; i++) line('#C9A24A', 2, -14 + i * 4.6, -8, -14 + i * 4.6, 6); });
+const batI = (x, y, lv, c = '#56606D') => { box(c, x - 30, y - 18, 60, 38); box(O, x - 30, y - 24, 60, 8); for (let i = 0; i < 4; i++) box(i < lv ? '#8CC83C' : '#39414B', x - 24 + i * 12.5, y - 6, 10, 16); };
+/* 散熱孔：dust 是塞了多少（0～1） */
+const vents = (dust, t) => { box(O, 60, 22, 180, 84); dot(INK, 150, 64, 27); spun(150, 64, t * 5, () => { for (let i = 0; i < 4; i++) { g.rotate(Math.PI / 2); box('#8A929D', -3, 6, 6, 17); } }); for (let i = 0; i < 4; i++) { const y = 30 + i * 19; for (const x of [56, 232]) { box('#fff', x, y, 12, 12); for (let j = 0; j < 6; j++) if (rnd(i * 6 + j + x) < dust) dot('#8A6A42', x + 2 + rnd(j + x) * 8, y + 2 + rnd(j + i + 9) * 8, 4); } if (dust < .25 + i * .2) { const q = mod(t * 1.6 + i * .3, 1) * 8; arrow(18 + q, y + 6, 14, BLUE); arrow(252 + q, y + 6, 14, RED); } } };
+/* 拿毛刷清散熱孔時的小畫面 */
+export function ventLens() {
+  const cv = el('canvas', { width: 900, height: H * 3, ariaHidden: 'true' }), p = el('p', { textContent: '孔通了，冷空氣（藍色）才進得去，熱空氣（紅色）才出得來。' }), ctx = cv.getContext('2d'); let d = 1, t = 0;
+  const draw = () => { g = ctx; g.setTransform(3, 0, 0, 3, 0, 0); g.textBaseline = 'alphabetic'; box(BG, 0, 0, 300, H); vents(d, t); word('馬達', 150, 103, '#fff', 13); };
+  return { el: el('div', { className: 'lens' }, cv, p), set(v) { d = v; draw(); }, step(dt) { t += dt; draw(); } };
+}
 export const SHOW = {
+  care: [
+    ['手電鑽上面有散熱孔。木屑塞住它，馬達的熱跑不出來，會越來越燙。', t => { const d = mod(t, 6) < 3 ? 1 : 0; vents(d, t); word('馬達', 150, 103, '#fff', 13); tag(d ? '塞住了，好燙！' : '通了，涼涼的', !d); }],
+    ['用毛刷刷，不要用嘴巴吹，灰塵會飛進眼睛。也不要用手撥，木屑裡有小木刺。', t => { const u = Math.sin(t * 3); box('#56606D', 20, 70, 260, 16); for (let i = 0; i < 9; i++) box('#C9A26A', 150 + i * 13 + u * 5, 62 - rnd(i) * 7, 7, 7); brushI(130 + u * 14, 62, -.25); dot('#DDA77F', 40, 36, 14); arrow(58, 38, 18, BLUE); no(56, 36, 18); }],
+    ['電池不要用到完全沒電才充，也不要充飽了還一直充。燙燙的時候，先放涼再充電。', t => { const i = Math.floor(mod(t, 6) / 2); [[0, '用到沒電', RED], [2, '剩一點就充', '#3F7D3A'], [4, '充飽就拿下', '#3F7D3A']].forEach(([l, n, c], k) => { const x = 52 + k * 98; if (k == i) box('#fff', x - 44, 20, 88, 90); batI(x, 58, k == 2 ? Math.min(4, Math.floor(mod(t, 2) * 3)) : l); word(n, x, 102, c, 13); }); }],
+    ['電池不用的時候，從機器拿下來，收在乾燥、不會太熱的地方。摔壞、膨脹、發燙的電池，馬上告訴老師。', t => { batI(70, 58, 3); word('乾燥、陰涼', 70, 102, '#3F7D3A', 14); const k = 1 + Math.sin(t * 3) * .06; spun(222, 58, 0, () => { g.scale(k, k * 1.1); batI(0, 0, 1, '#8A5A4A'); line(INK, 2.5, -20, -16, -6, 0, -14, 14); }); word('膨脹、發燙：找老師', 222, 102, RED, 14); }]
+  ],
   bits: [
     ['銀色這支是木工鑽頭。中間有一根小尖刺，可以先刺住木頭，鑽木頭最好用。', t => { bitAt(110, 88, 44, t); if (mod(t, 1.2) < .8) { g.strokeStyle = O; g.lineWidth = 3; g.beginPath(); g.arc(110, 84, 14, 0, 7); g.stroke(); } word('中間的尖刺', 200, 88, '#8A4F12', 15); }],
     ['金色這支是鑽金屬用的，前面像一個矮矮的圓錐。也可以鑽木頭，但是一開始比較容易滑走。', t => { bitAt(110, 88, 44, t, BR, false); word('矮矮的尖頭', 200, 88, INK, 15); }],
